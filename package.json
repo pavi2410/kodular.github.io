@@ -8,7 +8,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:unit": "node --test",
+    "test": "astro build && node --test"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.3.1",
