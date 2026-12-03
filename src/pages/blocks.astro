@@ -1,16 +1,199 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Section from '../components/shared/Section.astro';
+import PathBadge from '../components/shared/PathBadge.astro';
+import Faq from '../components/shared/Faq.astro';
+import Stat from '../components/ui/Stat.astro';
+
+const creatorUrl = 'https://creator.kodular.io/';
+
+const faq = [
+  {
+    q: 'Do I have to use AI to build with Kodular?',
+    a: 'No. The block editor is a complete path on its own. AI is optional and stays out of the way until you open it.',
+  },
+  {
+    q: 'Can I import an existing project?',
+    a: 'Yes. Import a .aia project or a .ais screen, and it opens in the same editor.',
+  },
+  {
+    q: 'What can extensions do?',
+    a: 'Extensions add components and behavior beyond the built-in catalog. Import them from a file or URL.',
+  },
+  {
+    q: 'Are monetization extensions included?',
+    a: 'Monetization extensions require Max. Existing legacy Premium subscribers keep their current access.',
+  },
+  {
+    q: 'Can I test changes without rebuilding?',
+    a: 'Yes. The Companion streams designer and block changes to the running app, so most edits show up live.',
+  },
+];
 ---
 
 <Layout
   title="Blocks and extensions"
-  description="Build Android app logic with visual blocks, 200+ components, and extensions in Kodular."
+  description="Build Android app logic with visual blocks, 200+ palette components, extensions, and live testing in Kodular."
   path="/blocks"
 >
-  <section class="section-y bg-paper">
-    <div class="mx-auto max-w-7xl px-6 pt-16">
-      <h1 class="hero-display font-bold">Logic you can see.</h1>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Page in progress.</p>
-    </div>
-  </section>
+  <main>
+    <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
+      <div class="pointer-events-none absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-blocks/10 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <PathBadge path="blocks" />
+          <h1 class="hero-display mt-5 font-bold text-balance">Logic you can see.</h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            Snap event handlers, conditions, and procedures together. Kodular's block editor is a
+            complete way to build — and every AI change lands here too.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={creatorUrl}
+              class="rounded-full bg-blocks px-7 py-3 text-base font-semibold text-ink shadow-lg shadow-blocks/25 transition hover:-translate-y-0.5"
+            >
+              Open the block editor
+            </a>
+            <a
+              href="/ai"
+              class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-ai-from hover:text-ai-from"
+            >
+              See Kodular AI
+            </a>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-2xl shadow-ink/10">
+          <img
+            src="/images/creator/creator_blocks_light.png"
+            alt="Kodular block editor with event handlers and logic blocks"
+            class="w-full rounded-2xl"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <Section
+      tone="white"
+      eyebrow="What you get"
+      title="A complete visual toolkit."
+      intro="The block editor is backed by a large component catalog and generated blocks for every component you place."
+    >
+      <div class="grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
+        <Stat value="200+ palette components" label="across 20 categories" />
+        <Stat value="174 built-in block definitions" label="plus generated component blocks" />
+        <Stat value="1,000+ component methods" label="ready to call" />
+        <Stat value="700+ events" label="to handle" />
+      </div>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {[
+          { title: '20 categories', body: 'User interface, layout, sensors, media, maps, connectivity, storage, Google, social, advertising, and more.' },
+          { title: '18 builder languages', body: 'Use the editor in the language you already work in.' },
+          { title: 'Companion testing', body: 'Connect the Companion to see designer and block changes on the running app.' },
+        ].map((item) => (
+          <article class="rounded-2xl border border-hairline bg-paper p-6">
+            <h3 class="text-lg font-semibold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section
+      tone="paper"
+      eyebrow="AI when you want it"
+      title="Ask for the wiring. Keep the control."
+      intro="Advise answers questions without changing anything. Edit proposes changes you can apply or reject."
+    >
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="text-lg leading-relaxed">
+            When a block is tedious to assemble, ask Kodular AI to wire it. The reply renders the
+            generated blocks in the chat — drag them into the canvas, then edit every field yourself.
+          </p>
+          <ul class="mt-6 space-y-3">
+            {[
+              'Advise mode is read-only.',
+              'Edit mode shows proposed Added, Changed, Removed, and Navigation changes before they land.',
+              'Every applied change is summarized per screen.',
+            ].map((item) => (
+              <li class="flex gap-3 text-ink">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-blocks"></span>
+                <span class="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-hairline bg-white p-6 shadow-xl shadow-ink/10">
+          <div class="rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-paper/80">
+            <p class="text-paper/40">AI reply · event handler</p>
+            <p class="mt-4"><span class="text-blocks">when</span> Button1.Click</p>
+            <p class="pl-4"><span class="text-ai-to">set</span> Label1.Text <span class="text-ai-to">to</span> "Hello"</p>
+          </div>
+          <p class="mt-4 text-sm text-muted">
+            Drag this card into the Blocks canvas; the canvas flashes green and the blocks become
+            editable.
+          </p>
+        </div>
+      </div>
+    </Section>
+
+    <Section
+      tone="white"
+      eyebrow="Extensions"
+      title="Extend the catalog."
+      intro="Bring your own components and screens without leaving the project."
+    >
+      <div class="grid gap-5 md:grid-cols-3">
+        {[
+          { title: 'Import from file or URL', body: 'Add an extension to the project and use its blocks like any built-in component.' },
+          { title: '.aia and .ais', body: 'Import a full project or a single screen, and export your work when you need a copy.' },
+          { title: 'Monetization extensions', body: 'Available on Max. Existing legacy Premium subscribers keep their current access.' },
+        ].map((item) => (
+          <article class="rounded-2xl border border-hairline bg-paper p-6">
+            <h3 class="text-lg font-semibold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section
+      tone="paper"
+      eyebrow="Community"
+      title="Build with people who have done it before."
+      intro="Kodular has years of shared projects, extensions, and answers behind it."
+    >
+      <div class="flex flex-wrap gap-3">
+        {[
+          { href: 'https://community.kodular.io', label: 'Community forum' },
+          { href: 'https://docs.kodular.io', label: 'Documentation' },
+          { href: 'https://blog.kodular.io', label: 'Blog' },
+          { href: 'https://github.com/Kodular', label: 'GitHub' },
+        ].map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            class="rounded-full border border-hairline bg-white px-5 py-2.5 text-sm font-medium transition hover:border-blocks hover:text-blocks"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </Section>
+
+    <section class="section-y bg-white">
+      <div class="mx-auto max-w-7xl px-6">
+        <Faq items={faq} />
+        <p class="mt-10 text-center text-muted">
+          Want to just describe it?
+          <a href="/ai" class="font-semibold text-ai-from">Meet Kodular AI →</a>
+        </p>
+      </div>
+    </section>
+  </main>
 </Layout>
