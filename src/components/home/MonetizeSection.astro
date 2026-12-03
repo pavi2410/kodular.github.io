@@ -1,0 +1,39 @@
+---
+const points = [
+  "44 advertising components across nine ad networks",
+  "Revenue events, adaptive banners, and server-side verification",
+  "Consent and privacy controls built into the ad components",
+];
+---
+
+<section class="section-y bg-ink text-paper">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1fr_0.9fr]">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-400">Monetize</p>
+      <h2 class="section-display mt-5 font-bold text-balance">Monetize, included with Max.</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-paper/70">
+        Add ads and in-app purchases without a separate activation fee. Monetize is part of Max.
+      </p>
+      <ul class="mt-7 space-y-4">
+        {points.map((point) => (
+          <li class="flex gap-3">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-blocks"></span>
+            <span class="leading-relaxed text-paper/85">{point}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/pricing" class="mt-8 inline-flex items-center gap-2 font-semibold text-blocks">
+        See plans
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      {["AdMob / Google Ad Manager", "AppLovin", "Meta Audience Network", "Unity Ads", "Tapjoy", "Start.io", "Pangle", "Yandex Mobile Ads", "Torox"].map((network) => (
+        <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-paper/80">
+          {network}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

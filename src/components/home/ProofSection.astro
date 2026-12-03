@@ -1,0 +1,45 @@
+---
+import testimonials from "../../data/testimonials.yml";
+import featuredon from "../../data/featuredon.yml";
+import Stat from "../ui/Stat.astro";
+
+const picks = testimonials.slice(0, 3);
+---
+
+<section class="section-y bg-white">
+  <div class="mx-auto max-w-7xl px-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Proof</p>
+    <h2 class="section-display mt-5 max-w-3xl font-bold text-balance">
+      Millions of people have built with Kodular.
+    </h2>
+
+    <div class="mt-10 grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
+      <Stat value="2.2M+" label="active developers" />
+      <Stat value="5.2M+" label="apps created" />
+      <Stat value="1.4M+" label="daily users in apps" />
+      <Stat value="200+" label="countries" />
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {picks.map((item) => (
+        <figure class="rounded-3xl border border-hairline bg-paper p-7">
+          <blockquote class="leading-relaxed text-ink">“{item.text}”</blockquote>
+          <figcaption class="mt-5 text-sm text-muted">
+            <span class="font-semibold text-ink">{item.name}</span>
+            <span class="mx-1">·</span>
+            <span>{item.username}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
+      <span class="font-semibold uppercase tracking-[0.16em]">Featured on</span>
+      {featuredon.map((item) => (
+        <a href={item.url} target="_blank" rel="noreferrer" class="hover:text-primary-500">
+          {item.name}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

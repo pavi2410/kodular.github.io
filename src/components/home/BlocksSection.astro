@@ -1,0 +1,34 @@
+---
+import Stat from "../ui/Stat.astro";
+---
+
+<section class="section-y bg-paper">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blocks">Block editor</p>
+        <h2 class="section-display mt-5 font-bold text-balance">Logic you can see.</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+          Snap event handlers, conditions, and procedures together. Every block the AI writes lands
+          here, ready for you to read and change.
+        </p>
+
+        <div class="mt-9 grid grid-cols-2 gap-6">
+          <Stat value="200+" label="components" />
+          <Stat value="174" label="block definitions" />
+          <Stat value="1,000+" label="component methods" />
+          <Stat value="700+" label="events" />
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-2xl shadow-ink/10">
+        <img
+          src="/images/creator/creator_blocks_light.png"
+          alt="Kodular block editor showing event handlers and logic blocks"
+          class="w-full rounded-2xl"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+const reads = [
+  "Live variables while the app runs",
+  "Current component properties",
+  "Recent app logs",
+];
+---
+
+<section class="section-y bg-white">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+    <div class="order-2 lg:order-1">
+      <div class="rounded-3xl border border-hairline bg-ink p-6 font-mono text-sm leading-relaxed text-paper/80 shadow-2xl shadow-ink/20">
+        <p class="text-paper/40">Kodular Companion · connected</p>
+        <div class="mt-5 space-y-3">
+          <p><span class="text-blocks">variable</span> score = 42</p>
+          <p><span class="text-blocks">Label1.Text</span> = "Nice work!"</p>
+          <p><span class="text-ai-to">log</span> Screen1.Initialize</p>
+          <p><span class="text-ai-to">log</span> Notifier.LogError · empty list</p>
+        </div>
+        <div class="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 text-paper">
+          <p class="text-xs uppercase tracking-[0.16em] text-paper/40">Kodular AI</p>
+          <p class="mt-2 text-sm">
+            The crash is from reading the list before it loads. Add a length check before
+            selecting an item.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Debug live</p>
+      <h2 class="section-display mt-5 font-bold text-balance">Find the bug while the app runs.</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        Connect the Companion and Kodular AI can read the live app state instead of guessing from
+        screenshots.
+      </p>
+      <ul class="mt-7 space-y-4">
+        {reads.map((item) => (
+          <li class="flex gap-3 text-ink">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-blocks"></span>
+            <span class="leading-relaxed">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

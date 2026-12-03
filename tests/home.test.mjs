@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { htmlFor, textOf } from "./helpers.mjs";
+
+test("hero states the dual-path promise", () => {
+  const html = htmlFor("/");
+  const text = textOf(html);
+  assert.match(text, /Blocks or AI\. Same app\./);
+  assert.match(text, /Build it with blocks\. Or just ask\./);
+  assert.equal((html.match(/href="https:\/\/creator\.kodular\.io\/"/g) || []).length >= 2, true);
+});
+
+test("capability numbers are present", () => {
+  const text = textOf(htmlFor("/"));
+  for (const claim of ["200+ components", "174 block definitions", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {
+    assert.match(text, new RegExp(claim.replace("+", "\\+")), `missing ${claim}`);
+  }
+});
+
+test("proof reuses the about-page figures", () => {
+  const text = textOf(htmlFor("/"));
+  for (const claim of ["2.2M+", "5.2M+", "1.4M+", "200+ countries"]) {
+    assert.match(text, new RegExp(claim.replace("+", "\\+")), `missing ${claim}`);
+  }
+});
+
+test("home has six FAQ items", () => {
+  assert.equal((htmlFor("/").match(/<details/g) || []).length, 6);
+});
+
+test("home does not leak retired copy", () => {
+  const html = htmlFor("/");
+  assert.doesNotMatch(textOf(html), /5MB|€15|iOS/);
+  assert.doesNotMatch(html, /max5k|max10k/);
+});

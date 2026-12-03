@@ -1,41 +1,67 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DualHero from '../components/home/DualHero.astro';
+import OneProject from '../components/home/OneProject.astro';
+import AiSection from '../components/home/AiSection.astro';
+import DebugSection from '../components/home/DebugSection.astro';
+import BlocksSection from '../components/home/BlocksSection.astro';
+import ShipSection from '../components/home/ShipSection.astro';
+import MonetizeSection from '../components/home/MonetizeSection.astro';
+import ProofSection from '../components/home/ProofSection.astro';
+import PricingTeaser from '../components/home/PricingTeaser.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import Faq from '../components/shared/Faq.astro';
 
-// Import home section components
-import Hero from '../components/home/Hero.astro';
-import GetStarted from '../components/home/GetStarted.astro';
-import CreatorGallery from '../components/home/CreatorGallery.astro';
-import CreatorFlow from '../components/home/CreatorFlow.astro';
-import CreatorFeatures from '../components/home/CreatorFeatures.astro';
-import FeaturedOn from '../components/home/FeaturedOn.astro';
-import Testimonials from '../components/home/Testimonials.astro';
-import SectionDivider from '../components/shared/SectionDivider.astro';
+const faq = [
+  {
+    q: "Do I need to know how to code?",
+    a: "No. Start with the block editor or describe a screen to Kodular AI. Both paths work in the same project, so you can move between them whenever you want.",
+  },
+  {
+    q: "Can I edit what the AI builds?",
+    a: "Yes. AI changes land in the real project. Open the Blocks view, inspect every block, and edit it like any other block you wrote yourself.",
+  },
+  {
+    q: "What happens to my blocks?",
+    a: "Nothing is replaced or exported. Your blocks stay in the same project, whether the AI wrote them or you did.",
+  },
+  {
+    q: "Do I need AI credits?",
+    a: "AI actions use credits. Free includes 100 per month, Pro includes 500, and Max includes 2,000 to 10,000. Purchased top-ups never expire.",
+  },
+  {
+    q: "Is AI included in the free plan?",
+    a: "Yes. Every plan includes Kodular AI credits. Plan Mode and Monetize are Max features.",
+  },
+  {
+    q: "Can I still use extensions?",
+    a: "Yes. Import extensions from a file or URL. Monetization extensions require Max, and legacy Premium keeps its existing access.",
+  },
+];
 ---
 
-<Layout title="Build apps with blocks or AI" description="Build native Android apps with visual blocks or AI — both in the same project." path="/">
-	<Hero />
-	
-	<GetStarted />
-	<SectionDivider />
-	
-	
-	<CreatorGallery />
-	<SectionDivider />
-	
-	<CreatorFlow />
-	<SectionDivider />
-	
-	<CreatorFeatures />
-	<SectionDivider />
-	
-	<FeaturedOn />
-	<SectionDivider />
-	
-	<Testimonials />
-</Layout>
+<Layout
+  title="Build apps with blocks or AI"
+  description="Build native Android apps with visual blocks or AI — both in the same project. 200+ components, live testing, and publishing."
+  path="/"
+>
+  <main>
+    <DualHero />
+    <OneProject />
+    <AiSection />
+    <DebugSection />
+    <BlocksSection />
+    <ShipSection />
+    <MonetizeSection />
+    <ProofSection />
+    <PricingTeaser />
 
-<style>
-#getstarted {
-	scroll-margin-top: 100px;
-}
-</style>
+    <section class="section-y bg-white">
+      <div class="mx-auto max-w-7xl px-6">
+        <Faq items={faq} />
+      </div>
+    </section>
+
+    <FinalCta />
+  </main>
+</Layout>

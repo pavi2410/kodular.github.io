@@ -1,0 +1,104 @@
+---
+import PathBadge from "../shared/PathBadge.astro";
+
+const creatorUrl = "https://creator.kodular.io/";
+---
+
+<section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-primary-100/50 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-40 h-[26rem] w-[26rem] rounded-full bg-blocks/10 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1.05fr_1fr]">
+    <div class="animate-reveal">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">
+        Blocks or AI. Same app.
+      </p>
+      <h1 class="hero-display mt-5 font-bold text-balance">
+        Build it with blocks. Or just ask.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        Kodular is the app builder where visual logic and AI share one project — prompt a screen,
+        then open the blocks and see exactly what happened.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={creatorUrl}
+          data-cta="ai"
+          class="rounded-full bg-ai-from px-7 py-3 text-base font-semibold text-white shadow-lg shadow-ai-from/25 transition hover:-translate-y-0.5 hover:bg-ai-to"
+        >
+          Start with AI
+        </a>
+        <a
+          href={creatorUrl}
+          data-cta="blocks"
+          class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:border-blocks hover:text-blocks"
+        >
+          Start with blocks
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-2">
+        <PathBadge path="ai" label="Kodular AI" />
+        <PathBadge path="blocks" label="Block editor" />
+      </div>
+    </div>
+
+    <div class="relative">
+      <input class="sr-only" type="radio" name="hero-path" id="hero-ai" checked />
+      <input class="sr-only" type="radio" name="hero-path" id="hero-blocks" />
+
+      <div class="hero-switch mb-4 inline-flex rounded-full border border-hairline bg-white p-1">
+        <label for="hero-ai" class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium text-muted">
+          AI view
+        </label>
+        <label for="hero-blocks" class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium text-muted">
+          Blocks view
+        </label>
+      </div>
+
+      <div class="hero-panel hero-panel-ai overflow-hidden rounded-3xl border border-hairline bg-white shadow-2xl shadow-ink/10">
+        <img
+          src="/images/creator/creator_light.png"
+          alt="Kodular AI chat building a screen inside Creator"
+          class="w-full"
+          loading="eager"
+        />
+      </div>
+
+      <div class="hero-panel hero-panel-blocks overflow-hidden rounded-3xl border border-hairline bg-white shadow-2xl shadow-ink/10">
+        <img
+          src="/images/creator/creator_blocks_light.png"
+          alt="Kodular block editor with a button clicked event handler"
+          class="w-full"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-2xl border border-hairline bg-white px-4 py-3 shadow-xl sm:flex">
+        <span class="h-2 w-2 rounded-full bg-blocks"></span>
+        <span class="text-sm font-medium">Drag AI blocks into the canvas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-panel-blocks {
+    display: none;
+  }
+
+  #hero-blocks:checked ~ .hero-panel-ai {
+    display: none;
+  }
+
+  #hero-blocks:checked ~ .hero-panel-blocks {
+    display: block;
+  }
+
+  #hero-ai:checked ~ .hero-switch label[for="hero-ai"],
+  #hero-blocks:checked ~ .hero-switch label[for="hero-blocks"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+</style>
