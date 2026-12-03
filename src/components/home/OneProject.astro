@@ -1,5 +1,6 @@
 ---
 import Section from "../shared/Section.astro";
+import HeroLoop from "../media/HeroLoop.astro";
 
 const cards = [
   {
@@ -23,6 +24,10 @@ const cards = [
   title="One project, two ways to work."
   intro="Start with a prompt or start with a block. Every path lands in the same editable project."
 >
+  <div class="mb-8 max-w-2xl">
+    <HeroLoop />
+  </div>
+
   <div class="grid gap-5 md:grid-cols-3">
     {cards.map((card, index) => (
       <article class="rounded-3xl border border-hairline bg-paper p-7">

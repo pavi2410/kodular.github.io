@@ -1,0 +1,114 @@
+---
+export interface Props {
+  src?: string;
+  webm?: string;
+  poster: string;
+  alt: string;
+  caption?: string;
+  aspect?: "16/9" | "4/3";
+}
+
+const { src, webm, poster, alt, caption, aspect = "16/9" } = Astro.props;
+const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-video";
+---
+
+<figure>
+  <div
+    class:list={[
+      "group relative overflow-hidden rounded-3xl border border-hairline bg-ink",
+      aspectClass,
+    ]}
+    data-demo
+  >
+    <video
+      class="demo-video h-full w-full object-cover"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={poster}
+      aria-label={alt}
+    >
+      {webm && <source src={webm} type="video/webm" />}
+      {src && <source src={src} type="video/mp4" />}
+    </video>
+
+    <img
+      class="demo-poster absolute inset-0 h-full w-full object-cover"
+      src={poster}
+      alt={alt}
+      loading="lazy"
+    />
+
+    <button
+      type="button"
+      data-play-demo
+      class="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink shadow-lg backdrop-blur"
+    >
+      Play demo
+    </button>
+  </div>
+  {caption && <figcaption class="mt-3 text-sm text-muted">{caption}</figcaption>}
+</figure>
+
+<script is:inline>
+  (() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+
+    document.querySelectorAll("[data-demo]").forEach((demo) => {
+      const video = demo.querySelector(".demo-video");
+      const button = demo.querySelector("[data-play-demo]");
+      if (!video || !button) return;
+
+      const start = () => {
+        demo.dataset.playing = "true";
+        button.hidden = true;
+        video.play().catch(() => {});
+      };
+
+      button.addEventListener("click", start);
+      if (reduced || saveData) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              demo.dataset.playing = "true";
+              button.hidden = true;
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+
+      observer.observe(video);
+    });
+  })();
+</script>
+
+<style>
+  .demo-poster {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-video {
+      display: none;
+    }
+    .demo-poster {
+      display: block;
+    }
+  }
+
+  [data-demo][data-playing="true"] .demo-video {
+    display: block;
+  }
+
+  [data-demo][data-playing="true"] .demo-poster {
+    display: none;
+  }
+</style>

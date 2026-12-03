@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
 import Faq from '../components/shared/Faq.astro';
+import DemoVideo from '../components/media/DemoVideo.astro';
+import { DEMOS } from '../data/demos.js';
 
 const creatorUrl = 'https://creator.kodular.io/';
 
@@ -110,17 +112,11 @@ const faq = [
           </div>
         </div>
 
-        <div class="relative overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-2xl shadow-ink/10">
-          <img
-            src="/images/creator/creator_light.png"
-            alt="Kodular AI building a screen in the editor"
-            class="w-full rounded-2xl"
-            loading="eager"
-          />
-          <div class="absolute bottom-7 left-7 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper">
-            12s demo
-          </div>
-        </div>
+        <DemoVideo
+          poster={DEMOS.promptToScreen.poster}
+          alt="Kodular AI building a screen from a prompt"
+          caption="Prompt to layout, then open the blocks behind it."
+        />
       </div>
     </section>
 
