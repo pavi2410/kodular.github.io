@@ -1,0 +1,35 @@
+---
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  tone?: "paper" | "white" | "ink";
+  class?: string;
+}
+
+const { id, eyebrow, title, intro, tone = "paper", class: className } = Astro.props;
+
+const tones = {
+  paper: "bg-paper text-ink",
+  white: "bg-white text-ink",
+  ink: "bg-ink text-paper",
+};
+---
+
+<section id={id} class:list={["section-y", tones[tone], className]}>
+  <div class="mx-auto w-full max-w-7xl px-6">
+    {(eyebrow || title || intro) && (
+      <header class="mb-10 max-w-3xl">
+        {eyebrow && (
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-500">
+            {eyebrow}
+          </p>
+        )}
+        {title && <h2 class="section-display font-bold text-balance">{title}</h2>}
+        {intro && <p class="mt-4 text-lg leading-relaxed text-muted">{intro}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>
