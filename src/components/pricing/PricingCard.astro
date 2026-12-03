@@ -1,0 +1,146 @@
+---
+import { PRICING_HREF } from "../../data/plans.js";
+
+interface PlanPrice {
+  monthly: string;
+  yearlyPerMonth: string;
+  yearlyTotal: string | null;
+  yearlyHook: string | null;
+}
+
+interface Variant {
+  key: string;
+  label: string;
+  credits: number;
+  price: PlanPrice;
+  badge: string | null;
+}
+
+interface Props {
+  kind: "free" | "pro" | "max";
+  plan: Variant;
+  maxVariants?: Variant[];
+}
+
+const { kind, plan, maxVariants = [] } = Astro.props;
+
+const creatorUrl = "https://creator.kodular.io/";
+
+const variantId = (key: string) =>
+  key === "max" ? "max-2k" : key === "max5k" ? "max-5k" : "max-10k";
+
+const shared = "flex flex-col rounded-3xl border bg-white p-7";
+---
+
+<article
+  class:list={[
+    shared,
+    kind === "max" ? "border-primary-500 shadow-xl shadow-primary-500/10" : "border-hairline",
+  ]}
+>
+  <div class="flex items-center justify-between gap-3">
+    <h2 class="text-lg font-semibold">{plan.label}</h2>
+    {kind === "max" && (
+      <span class="rounded-full bg-primary-500 px-3 py-1 text-xs font-semibold text-white">Recommended</span>
+    )}
+  </div>
+
+  {kind === "free" && (
+    <div class="mt-5">
+      <p class="flex items-baseline gap-1">
+        <span class="text-4xl font-bold">€0</span>
+        <span class="text-sm text-muted">forever</span>
+      </p>
+      <p class="mt-2 text-sm text-muted">100 AI credits / month</p>
+    </div>
+  )}
+
+  {kind === "pro" && (
+    <div class="mt-5">
+      <div class="billing-yearly">
+        <p class="flex items-baseline gap-1">
+          <span class="text-4xl font-bold">€{plan.price.yearlyPerMonth}</span>
+          <span class="text-sm text-muted">/mo</span>
+        </p>
+        <p class="mt-2 text-sm text-muted">billed €{plan.price.yearlyTotal} / year</p>
+      </div>
+      <div class="billing-monthly">
+        <p class="flex items-baseline gap-1">
+          <span class="text-4xl font-bold">€{plan.price.monthly}</span>
+          <span class="text-sm text-muted">/mo</span>
+        </p>
+        <p class="mt-2 text-sm text-muted">billed monthly</p>
+      </div>
+      <p class="mt-2 text-sm text-muted">500 AI credits / month</p>
+    </div>
+  )}
+
+  {kind === "max" &&
+    maxVariants.map((variant) => (
+      <div class="max-variant mt-5" data-variant={variantId(variant.key)}>
+        <div class="flex flex-wrap items-baseline gap-2">
+          <p class="billing-yearly flex items-baseline gap-1">
+            <span class="text-4xl font-bold">€{variant.price.yearlyPerMonth}</span>
+            <span class="text-sm text-muted">/mo</span>
+          </p>
+          <p class="billing-monthly flex items-baseline gap-1">
+            <span class="text-4xl font-bold">€{variant.price.monthly}</span>
+            <span class="text-sm text-muted">/mo</span>
+          </p>
+          {variant.badge && (
+            <span class="rounded-full bg-primary-500/10 px-2.5 py-1 text-xs font-semibold text-primary-500">
+              {variant.badge}
+            </span>
+          )}
+        </div>
+        <p class="mt-2 text-sm text-muted billing-yearly">
+          billed €{variant.price.yearlyTotal} / year
+        </p>
+        <p class="mt-2 text-sm text-muted billing-monthly">billed monthly</p>
+        <p class="mt-2 text-sm font-medium">
+          {variant.credits.toLocaleString("en-US")} AI credits / month
+        </p>
+      </div>
+    ))}
+
+  <ul class="mt-6 space-y-2.5 text-sm text-muted">
+    {kind === "free" && (
+      <>
+        <li>10 projects</li>
+        <li>10MB assets</li>
+        <li>5 extensions per project</li>
+        <li>Ads while building</li>
+        <li>Backups every 24h, kept 7 days</li>
+      </>
+    )}
+    {kind === "pro" && (
+      <>
+        <li>Unlimited projects, assets, and extensions</li>
+        <li>No ads while building</li>
+        <li>Credit top-ups</li>
+        <li>Backups every 24h, kept 30 days</li>
+      </>
+    )}
+    {kind === "max" && (
+      <>
+        <li>Unlimited projects, assets, and extensions</li>
+        <li>No ads while building</li>
+        <li>Monetize: 44 advertising components across nine networks</li>
+        <li>Plan Mode and credit top-ups</li>
+        <li>Backups every 1h, kept 30 days</li>
+      </>
+    )}
+  </ul>
+
+  <a
+    href={kind === "free" ? creatorUrl : PRICING_HREF}
+    class:list={[
+      "mt-7 rounded-full px-5 py-2.5 text-center text-sm font-semibold transition",
+      kind === "max"
+        ? "bg-primary-500 text-white hover:bg-primary-600"
+        : "border border-hairline text-ink hover:border-primary-500 hover:text-primary-500",
+    ]}
+  >
+    {kind === "free" ? "Start free" : kind === "pro" ? "Choose Pro" : "Choose Max"}
+  </a>
+</article>

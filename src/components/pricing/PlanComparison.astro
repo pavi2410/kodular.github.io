@@ -1,0 +1,71 @@
+---
+import { FREE, PRO, MAX_VARIANTS } from "../../data/plans.js";
+
+const max = MAX_VARIANTS[0];
+
+const groups = [
+  {
+    title: "Kodular AI",
+    rows: [
+      ["AI credits", `${FREE.credits} / month`, `${PRO.credits} / month`, "2,000 / 5,000 / 10,000"],
+      ["Credit top-ups", FREE.features.topUps, PRO.features.topUps, max.features.topUps],
+      ["Plan Mode", FREE.features.planMode, PRO.features.planMode, max.features.planMode],
+    ],
+  },
+  {
+    title: "Project limits",
+    rows: [
+      ["Projects", FREE.limits.projects, PRO.limits.projects, max.limits.projects],
+      ["Assets", FREE.limits.assets, PRO.limits.assets, max.limits.assets],
+      ["Extensions per project", FREE.limits.extensions, PRO.limits.extensions, max.limits.extensions],
+    ],
+  },
+  {
+    title: "Monetization",
+    rows: [
+      ["Monetization components", FREE.features.monetization, PRO.features.monetization, max.features.monetization],
+      ["Monetization extensions", FREE.features.monetization, PRO.features.monetization, max.features.monetization],
+      ["Monetize", FREE.features.monetize, PRO.features.monetize, max.features.monetize],
+    ],
+  },
+  {
+    title: "Development",
+    rows: [
+      ["Ads while building", FREE.features.ads, PRO.features.ads, max.features.ads],
+      ["Screen backups", FREE.features.backups, PRO.features.backups, max.features.backups],
+    ],
+  },
+];
+---
+
+<div class="overflow-x-auto rounded-2xl border border-hairline">
+  <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+    <thead>
+      <tr class="border-b border-hairline bg-paper">
+        <th class="p-4 font-semibold">Feature</th>
+        <th class="p-4 font-semibold">Free</th>
+        <th class="p-4 font-semibold">Pro</th>
+        <th class="p-4 font-semibold">Max</th>
+      </tr>
+    </thead>
+    <tbody>
+      {groups.map((group) => (
+        <>
+          <tr class="border-b border-hairline bg-paper/60">
+            <td colspan="4" class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              {group.title}
+            </td>
+          </tr>
+          {group.rows.map(([label, free, pro, maxValue]) => (
+            <tr class="border-b border-hairline last:border-0">
+              <td class="p-4 font-medium">{label}</td>
+              <td class="p-4 text-muted">{free}</td>
+              <td class="p-4 text-muted">{pro}</td>
+              <td class="p-4 text-muted">{maxValue}</td>
+            </tr>
+          ))}
+        </>
+      ))}
+    </tbody>
+  </table>
+</div>
