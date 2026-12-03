@@ -1,5 +1,34 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Section from '../components/shared/Section.astro';
+import Faq from '../components/shared/Faq.astro';
+import Stat from '../components/ui/Stat.astro';
+import { COMPARISON } from '../data/comparison.js';
+
+const creatorUrl = 'https://creator.kodular.io/';
+
+const faq = [
+  {
+    q: 'Is Kodular free?',
+    a: 'Yes. The Free plan includes 100 AI credits per month, 10 projects, 10MB of assets, and 5 extensions per project.',
+  },
+  {
+    q: 'Can AI build an Android app?',
+    a: 'Kodular AI builds screens, components, and blocks inside a real project. You can then edit the blocks and publish a native Android app to Google Play.',
+  },
+  {
+    q: 'Kodular vs Thunkable?',
+    a: 'Thunkable leads with AI and a code editor. Kodular keeps a full visual block editor and lets AI edit the same project, so you are never forced into code or a black box.',
+  },
+  {
+    q: 'Do I need to know how to code?',
+    a: 'No. Use the block editor or describe what you want to Kodular AI. Both paths work without writing code.',
+  },
+  {
+    q: 'Can I edit AI-generated blocks?',
+    a: 'Yes. AI changes land in the same Blocks workspace, fully editable. You can inspect the generated YAIL, change any field, or replace a block.',
+  },
+];
 ---
 
 <Layout
@@ -7,10 +36,120 @@ import Layout from '../layouts/Layout.astro';
   description="Two ways to build, one project: how Kodular compares to other app builders."
   path="/why-kodular"
 >
-  <section class="section-y bg-paper">
-    <div class="mx-auto max-w-7xl px-6 pt-16">
-      <h1 class="hero-display font-bold">Two ways to build. One project.</h1>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Page in progress.</p>
-    </div>
-  </section>
+  <main>
+    <section class="relative overflow-hidden bg-paper pb-14 pt-28 lg:pt-36">
+      <div class="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-primary-100/60 blur-3xl"></div>
+      <div class="mx-auto max-w-5xl px-6 text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Why Kodular</p>
+        <h1 class="hero-display mt-5 font-bold text-balance">
+          Two ways to build. One project. No dead ends.
+        </h1>
+        <p class="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted">
+          Most tools make you choose: AI or visual editing, speed or control. Kodular builds native
+          Android apps with both — and keeps the result in one project you can always open.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href={creatorUrl}
+            class="rounded-full bg-primary-500 px-7 py-3 text-base font-semibold text-white transition hover:bg-primary-600"
+          >
+            Start free
+          </a>
+          <a
+            href="/pricing"
+            class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-primary-500 hover:text-primary-500"
+          >
+            See pricing
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-y bg-white">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="max-w-3xl">
+          <h2 class="section-display font-bold">No dead ends.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-muted">
+            AI is a starting point, not a locked box. When a generated screen needs a change, open
+            the blocks and make it. When the app grows, add extensions instead of switching tools.
+            Everything stays in the same project.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {[
+            { title: 'Start fast', body: 'Prompt a screen and get a working layout, components, and blocks.' },
+            { title: 'Stay in control', body: 'Open the Blocks view and edit every generated block.' },
+            { title: 'Ship further', body: 'Add extensions, test with the Companion, and publish to Google Play.' },
+          ].map((item) => (
+            <article class="rounded-2xl border border-hairline bg-paper p-6">
+              <h3 class="text-lg font-semibold">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-y bg-paper">
+      <div class="mx-auto max-w-7xl px-6">
+        <h2 class="section-display font-bold">How Kodular compares.</h2>
+        <p class="mt-3 max-w-2xl text-muted">
+          A side-by-side look at the buying criteria, as of {COMPARISON.verifiedOn}.
+        </p>
+
+        <div class="mt-8 overflow-x-auto rounded-2xl border border-hairline bg-white">
+          <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-hairline bg-paper">
+                <th class="p-4 font-semibold">Criterion</th>
+                <th class="p-4 font-semibold">Kodular</th>
+                <th class="p-4 font-semibold">Thunkable</th>
+                <th class="p-4 font-semibold">App Inventor</th>
+                <th class="p-4 font-semibold">Bubble</th>
+                <th class="p-4 font-semibold">Lovable</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON.rows.map((row) => (
+                <tr class="border-b border-hairline last:border-0">
+                  <td class="p-4 font-medium">{row.label}</td>
+                  <td class="p-4 font-medium text-ink">{row.kodular}</td>
+                  <td class="p-4 text-muted">{row.thunkable}</td>
+                  <td class="p-4 text-muted">{row.appInventor}</td>
+                  <td class="p-4 text-muted">{row.bubble}</td>
+                  <td class="p-4 text-muted">{row.lovable}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 text-xs leading-relaxed text-muted">
+          Competitor details verified {COMPARISON.verifiedOn} (as of this page). Sources:
+          <a href={COMPARISON.sources.thunkable} target="_blank" rel="noreferrer" class="underline">Thunkable</a>,
+          <a href={COMPARISON.sources.appInventor} target="_blank" rel="noreferrer" class="underline">App Inventor</a>,
+          <a href={COMPARISON.sources.bubble} target="_blank" rel="noreferrer" class="underline">Bubble</a>,
+          <a href={COMPARISON.sources.lovable} target="_blank" rel="noreferrer" class="underline">Lovable</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-y bg-white">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
+          <Stat value="2.2M+" label="active developers" />
+          <Stat value="5.2M+" label="apps created" />
+          <Stat value="1.4M+" label="daily users in apps" />
+          <Stat value="200+" label="countries" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-y bg-paper">
+      <div class="mx-auto max-w-7xl px-6">
+        <Faq items={faq} />
+      </div>
+    </section>
+  </main>
 </Layout>
