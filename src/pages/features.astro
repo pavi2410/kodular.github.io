@@ -1,5 +1,118 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FeatureCard from '../components/ui/FeatureCard.astro';
+
+const creatorUrl = 'https://creator.kodular.io/';
+
+const groups = [
+  {
+    title: 'Build',
+    intro: 'Two paths, one project.',
+    cards: [
+      {
+        title: 'Kodular AI',
+        body: '23 tools across Advise, Edit, and Plan modes. Build layouts, wire blocks, explain components, and plan multi-screen work.',
+        href: '/ai',
+      },
+      {
+        title: 'Block editor',
+        body: '174 built-in block definitions plus generated blocks for 200+ palette components.',
+        href: '/blocks',
+      },
+      {
+        title: 'Designer',
+        body: 'Arrange components visually, set properties, and preview the screen as you build.',
+        href: '/blocks',
+      },
+      {
+        title: 'Extensions',
+        body: 'Import third-party components from a file or URL and use their blocks like built-ins.',
+        href: '/blocks',
+      },
+    ],
+  },
+  {
+    title: 'Test',
+    intro: 'See it running before you ship it.',
+    cards: [
+      {
+        title: 'Companion live testing',
+        body: 'Stream designer and block changes to the running app on your device.',
+        href: '/blocks',
+      },
+      {
+        title: 'Live debug with AI',
+        body: 'Let Kodular AI read live variables, component properties, and recent logs to trace a bug.',
+        href: '/ai',
+      },
+      {
+        title: 'Visual reads',
+        body: 'Capture the Designer mock preview or the Companion screen when a layout looks wrong.',
+        href: '/ai',
+      },
+    ],
+  },
+  {
+    title: 'Ship',
+    intro: 'From project to Play Store.',
+    cards: [
+      {
+        title: 'Native Android builds',
+        body: 'Compile a real Android app from the same project you designed and tested.',
+      },
+      {
+        title: 'Publishing',
+        body: 'Publish to Google Play when the app is ready.',
+      },
+      {
+        title: 'Screen backups',
+        body: 'Automatic backups with restore and an AI-written summary of what changed.',
+      },
+    ],
+  },
+  {
+    title: 'Earn',
+    intro: 'Monetize without a separate activation fee.',
+    cards: [
+      {
+        title: 'Monetize',
+        body: '44 advertising components across nine networks, with revenue events, adaptive banners, SSV, and privacy controls. Included with Max.',
+        href: '/pricing',
+      },
+      {
+        title: 'Monetization components',
+        body: 'Use Kodular’s built-in monetization components in your projects. Available on Max.',
+        href: '/pricing',
+      },
+      {
+        title: 'Monetization extensions',
+        body: 'Use third-party monetization extensions on Max. Legacy Premium keeps its existing access.',
+        href: '/pricing',
+      },
+    ],
+  },
+  {
+    title: 'Plans',
+    intro: 'Credits and limits that scale with the build.',
+    cards: [
+      {
+        title: 'AI credits',
+        body: '100 credits on Free, 500 on Pro, and 2,000 to 10,000 on Max, every month.',
+        href: '/pricing',
+      },
+      {
+        title: 'Top-ups',
+        body: 'Buy extra credits in packs. Top-up credits never expire.',
+        href: '/pricing',
+      },
+      {
+        title: 'Project limits',
+        body: 'Unlimited projects, assets, and extensions on Pro and Max.',
+        href: '/pricing',
+      },
+    ],
+  },
+];
 ---
 
 <Layout
@@ -7,10 +120,50 @@ import Layout from '../layouts/Layout.astro';
   description="Everything in Kodular: AI, blocks, live testing, publishing, backups, and monetization."
   path="/features"
 >
-  <section class="section-y bg-paper">
-    <div class="mx-auto max-w-7xl px-6 pt-16">
-      <h1 class="hero-display font-bold">A complete app platform.</h1>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Page in progress.</p>
+  <main>
+    <section class="bg-paper pb-12 pt-28 lg:pt-36">
+      <div class="mx-auto max-w-7xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Features</p>
+        <h1 class="hero-display mt-5 max-w-4xl font-bold text-balance">A complete app platform.</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Where AI prompts, visual blocks, live testing, and publishing come together in one
+          project.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={creatorUrl}
+            class="rounded-full bg-primary-500 px-7 py-3 text-base font-semibold text-white transition hover:bg-primary-600"
+          >
+            Start free
+          </a>
+          <a
+            href="/pricing"
+            class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-primary-500 hover:text-primary-500"
+          >
+            See pricing
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-paper pb-20">
+      <div class="mx-auto max-w-7xl space-y-14 px-6">
+        {groups.map((group) => (
+          <section>
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 class="text-2xl font-bold">{group.title}</h2>
+                <p class="mt-1 text-muted">{group.intro}</p>
+              </div>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {group.cards.map((card) => (
+                <FeatureCard title={card.title} body={card.body} href={card.href} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
     </div>
-  </section>
+  </main>
 </Layout>
