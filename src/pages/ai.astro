@@ -1,16 +1,284 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Section from '../components/shared/Section.astro';
+import PathBadge from '../components/shared/PathBadge.astro';
+import Faq from '../components/shared/Faq.astro';
+
+const creatorUrl = 'https://creator.kodular.io/';
+
+const modes = [
+  {
+    name: 'Advise',
+    body: 'Ask what a component does or why a build is failing. Advise is read-only, so nothing changes until you decide.',
+  },
+  {
+    name: 'Edit',
+    body: 'Let Kodular AI make changes in the open screen. Review each proposed change before it lands, or allow all edits.',
+  },
+  {
+    name: 'Plan',
+    body: 'Plan Mode researches the project and proposes a multi-screen execution plan before writing anything. Max only.',
+  },
+];
+
+const steps = [
+  { title: 'Describe', body: 'Say what the screen or feature should do, in plain language.' },
+  { title: 'Plan', body: 'On Max, Plan Mode turns the request into per-screen steps with dependencies.' },
+  { title: 'Build', body: 'Components, properties, and blocks are created in the real project.' },
+  { title: 'Refine', body: 'Open the Blocks view and edit anything the AI wrote.' },
+];
+
+const examples = [
+  { prompt: 'A habit tracker with a daily streak', result: 'List, labels, and a stored counter with a date check' },
+  { prompt: 'An event check-in screen with a QR scanner', result: 'Scanner, result label, and a local attendee list' },
+  { prompt: 'A store catalog with categories', result: 'Recycler-style list, category filters, and a detail screen' },
+  { prompt: 'A quiz with a score screen', result: 'Question list, answer buttons, and a results screen' },
+  { prompt: 'A login screen with email validation', result: 'Text boxes, validation, and a navigation button' },
+  { prompt: 'A photo journal with captions', result: 'Camera capture, image display, and a saved list' },
+];
+
+const credits = [
+  { name: 'Free', amount: '100', note: 'AI credits / month' },
+  { name: 'Pro', amount: '500', note: 'AI credits / month' },
+  { name: 'Max', amount: '2,000 / 5,000 / 10,000', note: 'AI credits / month, choose your allowance' },
+];
+
+const faq = [
+  {
+    q: 'What can Kodular AI actually do?',
+    a: 'It builds layouts, adds and arranges components, sets properties, writes blocks, explains components, plans features, and reads live app state through the Companion when you connect it.',
+  },
+  {
+    q: 'Does the AI replace my blocks?',
+    a: 'No. It writes into the same project. Open the Blocks view and every change is there to inspect and edit. Nothing is exported to a separate codebase.',
+  },
+  {
+    q: 'What is Plan Mode?',
+    a: 'Plan Mode is a Max feature. It proposes a multi-screen plan, waits for your approval, then builds up to 5 screens in parallel with one agent per screen.',
+  },
+  {
+    q: 'How do credits work?',
+    a: 'AI actions use credits. Free includes 100 per month, Pro includes 500, and Max includes 2,000, 5,000, or 10,000. Purchased top-ups never expire.',
+  },
+  {
+    q: 'Can I use Kodular AI on the free plan?',
+    a: 'Yes. Every plan includes monthly credits. Plan Mode and Monetize are Max features.',
+  },
+];
+
 ---
 
 <Layout
   title="Kodular AI"
-  description="Describe a screen and Kodular AI builds the layout, components, and blocks — then you edit them."
+  description="Describe a screen and Kodular AI builds the layout, components, and blocks — then you edit them in the same project."
   path="/ai"
 >
-  <section class="section-y bg-paper">
-    <div class="mx-auto max-w-7xl px-6 pt-16">
-      <h1 class="hero-display font-bold">Kodular AI</h1>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Page in progress.</p>
-    </div>
-  </section>
+  <main>
+    <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
+      <div class="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-ai-from/10 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <PathBadge path="ai" />
+          <h1 class="hero-display mt-5 font-bold text-balance">Describe the app. Kodular builds it.</h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            Kodular AI works inside your project. Ask for a screen and it builds the real layout,
+            components, and blocks — then you keep refining in the same editor.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={creatorUrl}
+              class="rounded-full bg-ai-from px-7 py-3 text-base font-semibold text-white shadow-lg shadow-ai-from/25 transition hover:-translate-y-0.5 hover:bg-ai-to"
+            >
+              Try Kodular AI free
+            </a>
+            <a
+              href="#how-it-works"
+              class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-ai-from hover:text-ai-from"
+            >
+              See how it works
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            {['Habit tracker', 'Event check-in', 'Store catalog'].map((example) => (
+              <a
+                href={creatorUrl}
+                class="rounded-full border border-hairline bg-white px-4 py-2 text-sm text-muted transition hover:border-ai-from hover:text-ai-from"
+              >
+                {example}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-2xl shadow-ink/10">
+          <img
+            src="/images/creator/creator_light.png"
+            alt="Kodular AI building a screen in the editor"
+            class="w-full rounded-2xl"
+            loading="eager"
+          />
+          <div class="absolute bottom-7 left-7 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper">
+            12s demo
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Section
+      id="how-it-works"
+      tone="white"
+      eyebrow="How it works"
+      title="Describe. Plan. Build. Refine."
+      intro="Kodular AI has three modes. You choose how much control it gets."
+    >
+      <div class="grid gap-5 md:grid-cols-4">
+        {steps.map((step, index) => (
+          <article class="rounded-2xl border border-hairline bg-paper p-6">
+            <p class="text-sm font-semibold text-ai-from">0{index + 1}</p>
+            <h3 class="mt-2 text-lg font-semibold">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {modes.map((mode) => (
+          <article class="rounded-2xl border border-hairline p-6">
+            <h3 class="text-lg font-semibold">{mode.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{mode.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-8 max-w-3xl rounded-2xl bg-paper p-5 text-sm leading-relaxed text-muted">
+        23 tools across Advise, Edit, and Plan modes let it look up components, read screens and
+        blocks, change properties, write YAIL blocks, switch screens, and capture the app for
+        visual checks. Plan Mode builds up to 5 screens in parallel.
+      </p>
+    </Section>
+
+    <Section
+      tone="paper"
+      eyebrow="The proof"
+      title="It edits the real project."
+      intro="The AI's work is not hidden in a chat log. It lands in your components and blocks."
+    >
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="text-lg leading-relaxed">
+            Ask for logic and the reply renders the generated blocks right in the chat. Switch
+            between the three views, download it as an image, or drag it straight into the canvas.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {['Show blocks', 'Show formatted YAIL', 'Show raw YAIL'].map((label) => (
+              <span class="rounded-full border border-hairline bg-white px-4 py-2 text-sm font-medium">
+                {label}
+              </span>
+            ))}
+          </div>
+          <p class="mt-6 rounded-2xl border border-blocks/30 bg-blocks/5 p-5 leading-relaxed text-ink">
+            Drag the rendered block image into the Blocks workspace. The canvas flashes green, the
+            blocks insert at your cursor, and they are fully editable — not a read-only preview.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-xl shadow-ink/10">
+          <img
+            src="/images/creator/creator_blocks_light.png"
+            alt="Generated blocks opened in the Kodular block editor"
+            class="w-full rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </Section>
+
+    <Section
+      tone="white"
+      eyebrow="Debug live"
+      title="Read the app, not a screenshot."
+      intro="Connect the Companion and Kodular AI can inspect variables, properties, and logs while the app runs."
+    >
+      <div class="grid gap-5 md:grid-cols-3">
+        {[
+          { title: 'Live variables', body: 'See what a global variable actually holds at the moment something goes wrong.' },
+          { title: 'Component properties', body: 'Check the runtime value of a property instead of assuming the Designer value is live.' },
+          { title: 'Recent logs', body: 'Read the last log entries from the running app and trace the error to a block.' },
+        ].map((item) => (
+          <article class="rounded-2xl border border-hairline bg-paper p-6">
+            <h3 class="text-lg font-semibold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section
+      tone="paper"
+      eyebrow="Credits"
+      title="Simple credits, no surprises."
+      intro="Every plan includes a monthly AI allowance. Top-ups are optional and never expire."
+    >
+      <div class="grid gap-5 md:grid-cols-3">
+        {credits.map((plan) => (
+          <article class="rounded-2xl border border-hairline bg-white p-6">
+            <h3 class="text-lg font-semibold">{plan.name}</h3>
+            <p class="mt-3 text-3xl font-bold">{plan.amount}</p>
+            <p class="mt-1 text-sm text-muted">{plan.note}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-muted">
+        Need more? Top-up packs start at 500 credits for €5.99 and never expire. See
+        <a href="/pricing" class="font-medium text-primary-500"> plans and top-ups</a>.
+      </p>
+    </Section>
+
+    <Section
+      tone="white"
+      eyebrow="Examples"
+      title="Start from a sentence."
+      intro="A few of the requests Kodular AI turns into working screens."
+    >
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {examples.map((example) => (
+          <article class="rounded-2xl border border-hairline bg-paper p-6">
+            <p class="text-sm font-semibold text-ink">“{example.prompt}”</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{example.result}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section
+      tone="paper"
+      eyebrow="Control"
+      title="You stay in charge."
+      intro="AI is a collaborator, not a black box."
+    >
+      <div class="grid gap-5 md:grid-cols-2">
+        {[
+          { title: 'Review before apply', body: 'Proposed changes are grouped as Added, Changed, Removed, and Navigation. Apply or reject them.' },
+          { title: 'Manual or automatic', body: 'Edit mode can ask before each change, or you can allow all edits for a faster session.' },
+          { title: 'Per-screen summaries', body: 'Applied changes roll up per screen, so a multi-screen session stays readable.' },
+          { title: 'Backups included', body: 'Every screen is backed up automatically, and a restore comes with a summary of what changed.' },
+        ].map((item) => (
+          <article class="rounded-2xl border border-hairline bg-white p-6">
+            <h3 class="text-lg font-semibold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <section class="section-y bg-white">
+      <div class="mx-auto max-w-7xl px-6">
+        <Faq items={faq} />
+        <p class="mt-10 text-center text-muted">
+          Prefer to build by hand?
+          <a href="/blocks" class="font-semibold text-blocks">Meet the block editor →</a>
+        </p>
+      </div>
+    </section>
+  </main>
 </Layout>
