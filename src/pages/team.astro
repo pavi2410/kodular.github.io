@@ -24,35 +24,25 @@ interface Acknowledgement {
 ---
 
 <Layout title="Team" description="The team and community moderators who build and support Kodular." path="/team">
-	<section class="relative py-16 bg-white overflow-hidden">
+	<section class="relative overflow-hidden bg-paper pb-20 pt-28">
 		<!-- Background elements -->
 		<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
 			<!-- Subtle grid pattern -->
 			<div class="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
 			
-			<!-- Top-right corner decoration -->
-			<div class="absolute -top-20 -right-20 w-96 h-96">
-				<div class="absolute top-0 right-0 w-full h-full bg-primary-100 rounded-full opacity-20"></div>
-				<div class="absolute top-10 right-10 w-3/4 h-3/4 bg-primary-200 rounded-full opacity-20"></div>
-			</div>
-			
-			<!-- Bottom-left decoration -->
-			<div class="absolute bottom-0 left-0 w-64 h-64 opacity-10">
-				<div class="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.1)_1px,transparent_1px),linear-gradient(to_right,rgba(0,0,0,0.1)_1px,transparent_1px)] bg-[size:16px_16px] transform rotate-12"></div>
-			</div>
 		</div>
 
 		<div class="container mx-auto px-4 relative z-10">
 			<!-- Section heading with modern typography -->
 			<div class="text-center my-16">
-				<span class="inline-block px-3 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-medium mb-3">Our People</span>
-				<h1 class="text-4xl md:text-5xl font-bold text-primary-500 mb-4">Meet Our Amazing Team</h1>
-				<p class="text-xl text-gray-600 max-w-3xl mx-auto">Our team is composed of talented individuals from <a href="https://timezone.io/team/kodular" target="_blank" class="text-primary-500 hover:text-primary-600 underline">several countries around the world</a></p>
+				<span class="mb-3 block text-sm font-semibold text-primary-500">Our people</span>
+				<h1 class="hero-display mb-4 font-bold text-balance">Meet our team</h1>
+				<p class="mx-auto max-w-3xl text-lg leading-relaxed text-muted">Our team is composed of talented individuals from <a href="https://timezone.io/team/kodular" target="_blank" class="text-primary-500 hover:text-primary-600 underline">several countries around the world</a></p>
 			</div>
 			<!-- Team member grid -->
 			<div class="flex flex-wrap justify-center gap-8">
 				{team.map((member: Member) => (
-					<div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100 group w-80">
+					<div class="group w-80 overflow-hidden rounded-lg border border-hairline bg-white">
 						<!-- Member image with overlay effect -->
 						<div class="relative overflow-hidden">
 							<img 
@@ -61,12 +51,6 @@ interface Acknowledgement {
 								alt={member.name} 
 								loading="lazy"
 							/>
-							<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
-								<span class="inline-flex items-center gap-1 text-white text-sm">
-									<span class="joypixels text-lg">:flag_{member.country}:</span>
-									{member.country.toUpperCase()}
-								</span>
-							</div>
 						</div>
 						
 						<!-- Member info -->
@@ -75,7 +59,7 @@ interface Acknowledgement {
 								<a 
 									href={member.website || `https://community.kodular.io/u/${member.username}`} 
 									target="_blank" 
-									class="text-xl font-bold text-gray-800 hover:text-primary-500 transition-colors duration-200"
+									class="text-xl font-bold transition-colors duration-200 hover:text-primary-500"
 								>
 									{member.name}
 								</a>
@@ -86,29 +70,29 @@ interface Acknowledgement {
 							<div class="flex gap-3 mt-4">
 								<a 
 									href={`mailto:${member.email}`} 
-									class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary-50 hover:text-primary-500 transition-colors duration-200"
+									class="flex h-8 w-8 items-center justify-center rounded-md border border-hairline text-muted transition-colors duration-200 hover:border-primary-500 hover:text-primary-500"
 									title="Email"
 								>
-									<i class="fa fa-envelope w-4 h-4"></i>
+									<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
 								</a>
 								
 								<a 
 									href={`https://github.com/${member.github}`} 
 									target="_blank" 
-									class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary-50 hover:text-primary-500 transition-colors duration-200"
+									class="flex h-8 w-8 items-center justify-center rounded-md border border-hairline text-muted transition-colors duration-200 hover:border-primary-500 hover:text-primary-500"
 									title="GitHub"
 								>
-									<i class="fab fa-github"></i>
+									<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
 								</a>
 								
 								{member.twitter && (
 									<a 
 										href={`https://twitter.com/${member.twitter}`} 
 										target="_blank" 
-										class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary-50 hover:text-primary-500 transition-colors duration-200"
+										class="flex h-8 w-8 items-center justify-center rounded-md border border-hairline text-muted transition-colors duration-200 hover:border-primary-500 hover:text-primary-500"
 										title="Twitter"
 									>
-										<i class="fab fa-twitter"></i>
+										<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2.1h3.68l-8.04 9.19L24 23.9h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.1h7.59l5.24 6.93L18.9 2.1zm-1.29 19.6h2.04L6.49 4.16H4.3l13.31 17.54z"/></svg>
 									</a>
 								)}
 								
@@ -116,10 +100,10 @@ interface Acknowledgement {
 									<a 
 										href={`https://instagram.com/${member.instagram}`} 
 										target="_blank" 
-										class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary-50 hover:text-primary-500 transition-colors duration-200"
+										class="flex h-8 w-8 items-center justify-center rounded-md border border-hairline text-muted transition-colors duration-200 hover:border-primary-500 hover:text-primary-500"
 										title="Instagram"
 									>
-										<i class="fab fa-instagram"></i>
+										<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
 									</a>
 								)}
 							</div>
@@ -130,31 +114,27 @@ interface Acknowledgement {
 			<!-- Acknowledgment section divider -->
 			<div class="mt-24 mb-16">
 				<div class="flex items-center justify-center">
-					<div class="h-px bg-gray-200 w-full max-w-xs"></div>
+					<div class="h-px w-full max-w-xs bg-hairline"></div>
 					<div class="px-6">
-						<span class="inline-block px-3 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-medium">Acknowledgments</span>
+						<span class="text-sm font-semibold text-primary-500">Acknowledgments</span>
 					</div>
-					<div class="h-px bg-gray-200 w-full max-w-xs"></div>
+					<div class="h-px w-full max-w-xs bg-hairline"></div>
 				</div>
 			</div>
 		</div>
 
 		<!-- Acknowledgment Section -->
 		<div class="container mx-auto px-4 relative z-10 mb-20">
-			<div class="max-w-4xl mx-auto bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100">
+			<div class="mx-auto max-w-4xl overflow-hidden rounded-lg border border-hairline bg-white">
 				<!-- MIT App Inventor Section -->
-				<div class="bg-gradient-to-r from-primary-600 to-primary-400 p-8 relative">
-					<!-- Decorative elements -->
-					<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mt-12 -mr-12 blur-2xl"></div>
-					<div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -mb-8 -ml-8 blur-xl"></div>
-					
+				<div class="relative bg-primary-600 p-8 text-white">
 					<div class="relative z-10">
 						<h3 class="text-2xl font-bold text-white mb-4">MIT App Inventor</h3>
-						<p class="text-white/90 mb-2">
+						<p class="mb-2 text-white/85">
 							First of all, we have to thank <a href="http://appinventor.mit.edu/explore/our-team.html" target="_blank" class="font-medium text-white hover:text-white/80 underline">App Inventor Team</a>
 							for building that incredible platform. Without them, Kodular would have never existed.
 						</p>
-						<p class="text-white/90">
+						<p class="text-white/85">
 							App Inventor started its development at Google in 2007, until 2010 when it was moved to MIT.
 						</p>
 					</div>
@@ -163,31 +143,31 @@ interface Acknowledgement {
 				<div class="p-8">
 					<!-- Former Team Section -->
 					<div class="mb-8">
-						<h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-							<i class="fa fa-user w-5 h-5 text-primary-500"></i>
+						<h4 class="mb-4 flex items-center gap-2 text-xl font-bold">
+							<svg aria-hidden="true" class="h-5 w-5 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 							Former Team
 						</h4>
 						<ul class="space-y-3">
 						{acknowledgement.filter((u: Acknowledgement) => u.type === 'former').map((u: Acknowledgement) => (
-							<li class="bg-gray-50 p-3 rounded-lg">
-								<span class="font-semibold text-primary-600">{ u.name }</span>: <span class="text-gray-700">{ u.text }</span>
+							<li class="rounded-md bg-paper p-3">
+								<span class="font-semibold text-primary-600">{ u.name }</span>: <span class="text-muted">{ u.text }</span>
 							</li>
 						))}
 						</ul>
 					</div>
 					
-					<div class="h-px bg-gray-200 my-6"></div>
+					<div class="my-6 h-px bg-hairline"></div>
 					
 					<!-- Moderators Section -->
 					<div>
-						<h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-							<i class="fa fa-users w-5 h-5 text-primary-500"></i>
+						<h4 class="mb-4 flex items-center gap-2 text-xl font-bold">
+							<svg aria-hidden="true" class="h-5 w-5 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
 							Moderators
 						</h4>
 						<ul class="space-y-3">
 						{acknowledgement.filter((u: Acknowledgement) => u.type === 'moderator').map((u: Acknowledgement) => (
-							<li class="bg-gray-50 p-3 rounded-lg">
-								<span class="font-semibold text-primary-600">{ u.name }</span>: <span class="text-gray-700">{ u.text }</span>
+							<li class="rounded-md bg-paper p-3">
+								<span class="font-semibold text-primary-600">{ u.name }</span>: <span class="text-muted">{ u.text }</span>
 							</li>
 						))}
 						</ul>
