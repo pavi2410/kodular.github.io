@@ -3,19 +3,20 @@ export interface Props {
   src?: string;
   webm?: string;
   poster: string;
+  posterM?: string;
   alt: string;
   caption?: string;
   aspect?: "16/9" | "4/3";
 }
 
-const { src, webm, poster, alt, caption, aspect = "16/9" } = Astro.props;
+const { src, webm, poster, posterM, alt, caption, aspect = "16/9" } = Astro.props;
 const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-video";
 ---
 
 <figure>
   <div
     class:list={[
-      "group relative overflow-hidden rounded-3xl border border-hairline bg-ink",
+      "group relative overflow-hidden rounded-md border border-hairline bg-ink",
       aspectClass,
     ]}
     data-demo
@@ -33,17 +34,20 @@ const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-video";
       {src && <source src={src} type="video/mp4" />}
     </video>
 
-    <img
-      class="demo-poster absolute inset-0 h-full w-full object-cover"
-      src={poster}
-      alt={alt}
-      loading="lazy"
-    />
+    <picture>
+      {posterM && <source media="(max-width: 660px)" srcSet={posterM} />}
+      <img
+        class="demo-poster absolute inset-0 h-full w-full object-cover"
+        src={poster}
+        alt={alt}
+        loading="lazy"
+      />
+    </picture>
 
     <button
       type="button"
       data-play-demo
-      class="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink shadow-lg backdrop-blur"
+      class="absolute bottom-4 left-4 rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink"
     >
       Play demo
     </button>

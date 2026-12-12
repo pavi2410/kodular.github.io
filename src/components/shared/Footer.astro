@@ -30,7 +30,6 @@ const social = [
   { href: "https://facebook.com/Kodular", label: "Facebook" },
   { href: "https://instagram.com/Kodular", label: "Instagram" },
   { href: "https://github.com/Kodular", label: "GitHub" },
-  { href: "https://telegram.me/Kodular", label: "Telegram" },
 ];
 
 const groups = [
@@ -65,7 +64,7 @@ const groups = [
 
       {groups.map((group) => (
         <div>
-          <h2 class="text-sm font-semibold uppercase tracking-[0.16em] text-paper/50">{group.title}</h2>
+          <h2 class="text-sm font-semibold text-paper/50">{group.title}</h2>
           <ul class="mt-4 space-y-2.5">
             {group.links.map((link) => (
               <li>
@@ -79,17 +78,6 @@ const groups = [
                 </a>
               </li>
             ))}
-            {group.title === "Learn" && (
-              <li>
-                <iframe
-                  src="https://kodular.instatus.com/embed-status/65700731/dark-sm"
-                  width="200"
-                  height="40"
-                  title="Kodular status"
-                  style="border: none;"
-                ></iframe>
-              </li>
-            )}
           </ul>
         </div>
       ))}
@@ -97,6 +85,14 @@ const groups = [
 
     <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-paper/60 sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {new Date().getFullYear()} Kodular. All rights reserved.</p>
+      <iframe
+        src="https://kodular.instatus.com/embed-status/65700731/dark-sm"
+        width="200"
+        height="44"
+        title="Kodular status"
+        scrolling="no"
+        style="border: none; overflow: hidden; display: block; max-width: 100%;"
+      ></iframe>
       <ul class="flex flex-wrap gap-5">
         {social.map((link) => (
           <li>

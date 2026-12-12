@@ -8,6 +8,14 @@ const links = [
 ];
 const creatorUrl = "https://creator.kodular.io/";
 const loginUrl = "https://my.kodular.io";
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const rawPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const currentPath =
+  basePath && (rawPath === basePath || rawPath.startsWith(basePath + "/"))
+    ? rawPath.slice(basePath.length) || "/"
+    : rawPath;
+const isActive = (href: string) =>
+  currentPath === href || (href !== "/" && currentPath.startsWith(href + "/"));
 ---
 
 <nav class="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-xl">
@@ -25,19 +33,28 @@ const loginUrl = "https://my.kodular.io";
 
     <div class="hidden items-center gap-7 lg:flex">
       {links.map((link) => (
-        <a href={link.href} class="text-sm font-medium text-ink/80 transition hover:text-primary-500">
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? "page" : undefined}
+          class:list={[
+            "relative text-sm font-medium transition after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:bg-primary-500 after:transition-transform",
+            isActive(link.href)
+              ? "font-semibold text-primary-500 after:scale-x-100"
+              : "text-ink/80 after:scale-x-0 hover:text-primary-500",
+          ]}
+        >
           {link.label}
         </a>
       ))}
     </div>
 
     <div class="hidden items-center gap-3 lg:flex">
-      <a href={loginUrl} class="rounded-full px-4 py-2 text-sm font-medium text-ink/80 transition hover:bg-ink/5">
+      <a href={loginUrl} class="rounded-md px-4 py-2 text-sm font-medium text-ink/80 transition hover:bg-ink/5">
         Log in
       </a>
       <a
         href={creatorUrl}
-        class="rounded-full bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary-500/20 transition hover:bg-primary-600"
+        class="rounded-md bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-600"
       >
         Start free
       </a>
@@ -60,7 +77,18 @@ const loginUrl = "https://my.kodular.io";
   <noscript>
     <ul class="flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline px-6 py-3 text-sm lg:hidden">
       {links.map((link) => (
-        <li><a href={link.href} class="font-medium text-ink/80">{link.label}</a></li>
+        <li>
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
+            class:list={[
+              "font-medium",
+              isActive(link.href) ? "font-semibold text-primary-500" : "text-ink/80",
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
       ))}
       <li><a href={creatorUrl} class="font-semibold text-primary-500">Start free</a></li>
     </ul>
@@ -73,7 +101,11 @@ const loginUrl = "https://my.kodular.io";
       {links.map((link) => (
         <a
           href={link.href}
-          class="block rounded-xl px-4 py-3 text-xl font-medium text-ink transition hover:bg-ink/5"
+          aria-current={isActive(link.href) ? "page" : undefined}
+          class:list={[
+            "block rounded-md px-4 py-3 text-xl font-medium text-ink transition hover:bg-ink/5",
+            isActive(link.href) && "bg-ink/5 font-semibold text-primary-500",
+          ]}
         >
           {link.label}
         </a>
@@ -83,13 +115,13 @@ const loginUrl = "https://my.kodular.io";
     <div class="mt-auto grid gap-3">
       <a
         href={creatorUrl}
-        class="rounded-full bg-ai-from px-6 py-3 text-center text-base font-semibold text-white"
+        class="btn-primary px-6 py-3 text-center text-base"
       >
         Start with AI
       </a>
       <a
         href={creatorUrl}
-        class="rounded-full border border-blocks px-6 py-3 text-center text-base font-semibold text-blocks"
+        class="btn-secondary px-6 py-3 text-center text-base"
       >
         Start with blocks
       </a>

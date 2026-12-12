@@ -1,6 +1,5 @@
 ---
 import testimonials from "../../data/testimonials.yml";
-import featuredon from "../../data/featuredon.yml";
 import Stat from "../ui/Stat.astro";
 
 const picks = testimonials.slice(0, 3);
@@ -8,7 +7,7 @@ const picks = testimonials.slice(0, 3);
 
 <section class="section-y bg-white">
   <div class="mx-auto max-w-7xl px-6">
-    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Proof</p>
+    <p class="text-sm font-semibold text-primary-500">Proof</p>
     <h2 class="section-display mt-5 max-w-3xl font-bold text-balance">
       Millions of people have built with Kodular.
     </h2>
@@ -22,7 +21,7 @@ const picks = testimonials.slice(0, 3);
 
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {picks.map((item) => (
-        <figure class="rounded-3xl border border-hairline bg-paper p-7">
+        <figure class="rounded-lg border border-hairline bg-paper p-7">
           <blockquote class="leading-relaxed text-ink">“{item.text}”</blockquote>
           <figcaption class="mt-5 text-sm text-muted">
             <span class="font-semibold text-ink">{item.name}</span>
@@ -30,15 +29,6 @@ const picks = testimonials.slice(0, 3);
             <span>{item.username}</span>
           </figcaption>
         </figure>
-      ))}
-    </div>
-
-    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-      <span class="font-semibold uppercase tracking-[0.16em]">Featured on</span>
-      {featuredon.map((item) => (
-        <a href={item.url} target="_blank" rel="noreferrer" class="hover:text-primary-500">
-          {item.name}
-        </a>
       ))}
     </div>
   </div>

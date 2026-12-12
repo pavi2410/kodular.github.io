@@ -1,16 +1,15 @@
 ---
-import PathBadge from "../shared/PathBadge.astro";
+import { B } from "../../utils/base.js";
 
 const creatorUrl = "https://creator.kodular.io/";
 ---
 
 <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
-  <div class="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-primary-100/50 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-40 -left-40 h-[26rem] w-[26rem] rounded-full bg-blocks/10 blur-3xl"></div>
+  <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
   <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1.05fr_1fr]">
     <div class="animate-reveal">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">
+      <p class="text-sm font-semibold text-primary-500">
         Blocks or AI. Same app.
       </p>
       <h1 class="hero-display mt-5 font-bold text-balance">
@@ -25,22 +24,17 @@ const creatorUrl = "https://creator.kodular.io/";
         <a
           href={creatorUrl}
           data-cta="ai"
-          class="rounded-full bg-ai-from px-7 py-3 text-base font-semibold text-white shadow-lg shadow-ai-from/25 transition hover:-translate-y-0.5 hover:bg-ai-to"
+          class="btn-primary px-7 py-3 text-base"
         >
           Start with AI
         </a>
         <a
           href={creatorUrl}
           data-cta="blocks"
-          class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:border-blocks hover:text-blocks"
+          class="btn-secondary px-7 py-3 text-base"
         >
           Start with blocks
         </a>
-      </div>
-
-      <div class="mt-8 flex flex-wrap gap-2">
-        <PathBadge path="ai" label="Kodular AI" />
-        <PathBadge path="blocks" label="Block editor" />
       </div>
     </div>
 
@@ -48,39 +42,49 @@ const creatorUrl = "https://creator.kodular.io/";
       <input class="sr-only" type="radio" name="hero-path" id="hero-ai" checked />
       <input class="sr-only" type="radio" name="hero-path" id="hero-blocks" />
 
-      <div class="hero-switch mb-4 inline-flex rounded-full border border-hairline bg-white p-1">
-        <label for="hero-ai" class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium text-muted">
+      <div class="hero-switch mb-4 inline-flex rounded-md border border-hairline bg-white p-1">
+        <label for="hero-ai" class="cursor-pointer rounded px-4 py-1.5 text-sm font-medium text-muted">
           AI view
         </label>
-        <label for="hero-blocks" class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium text-muted">
+        <label for="hero-blocks" class="cursor-pointer rounded px-4 py-1.5 text-sm font-medium text-muted">
           Blocks view
         </label>
       </div>
 
-      <div class="hero-panel hero-panel-ai overflow-hidden rounded-3xl border border-hairline bg-white shadow-2xl shadow-ink/10">
-        <img
-          src="/images/creator/creator_light.png"
-          alt="Kodular AI chat building a screen inside Creator"
-          class="w-full"
-          width="3164"
-          height="1938"
-          loading="eager"
-        />
+      <div class="hero-panel hero-panel-ai overflow-hidden rounded-md border border-hairline bg-white">
+        <picture>
+          <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-m.jpg`} />
+          <img
+            src={`${B}images/creator/real/hero-habit-designer.jpg`}
+            alt="Kodular Creator Designer showing a real habit tracker app with streak counter, buttons, history list, component tree, and properties"
+            class="w-full"
+            width="1792"
+            height="1505"
+            loading="eager"
+          />
+        </picture>
       </div>
 
-      <div class="hero-panel hero-panel-blocks overflow-hidden rounded-3xl border border-hairline bg-white shadow-2xl shadow-ink/10">
-        <img
-          src="/images/creator/creator_blocks_light.png"
-          alt="Kodular block editor with a button clicked event handler"
-          class="w-full"
-          width="3164"
-          height="1938"
-          loading="lazy"
-        />
+      <div class="hero-panel hero-panel-blocks overflow-hidden rounded-md border border-hairline bg-white">
+        <picture>
+          <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-blocks-m.jpg`} />
+          <img
+            src={`${B}images/creator/real/hero-habit-blocks.jpg`}
+            alt="Kodular Creator Blocks editor showing the habit tracker logic for initializing the streak from TinyDB and updating labels and lists"
+            class="w-full"
+            width="1894"
+            height="1443"
+            loading="lazy"
+          />
+        </picture>
       </div>
 
-      <div class="absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-2xl border border-hairline bg-white px-4 py-3 shadow-xl sm:flex">
-        <span class="h-2 w-2 rounded-full bg-blocks"></span>
+      <div class="hero-caption-ai absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
+        <span class="h-2 w-2 rounded-full bg-primary-500"></span>
+        <span class="text-sm font-medium">Describe it — AI builds the screen</span>
+      </div>
+      <div class="hero-caption-blocks absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
+        <span class="h-2 w-2 rounded-full bg-primary-500"></span>
         <span class="text-sm font-medium">Drag AI blocks into the canvas</span>
       </div>
     </div>
@@ -88,11 +92,13 @@ const creatorUrl = "https://creator.kodular.io/";
 </section>
 
 <style>
-  .hero-panel-blocks {
+  .hero-panel-blocks,
+  .hero-caption-blocks {
     display: none;
   }
 
-  #hero-blocks:checked ~ .hero-panel-ai {
+  #hero-blocks:checked ~ .hero-panel-ai,
+  #hero-blocks:checked ~ .hero-caption-ai {
     display: none;
   }
 
@@ -100,9 +106,14 @@ const creatorUrl = "https://creator.kodular.io/";
     display: block;
   }
 
+  #hero-blocks:checked ~ .hero-caption-blocks {
+    display: flex;
+  }
+
   #hero-ai:checked ~ .hero-switch label[for="hero-ai"],
   #hero-blocks:checked ~ .hero-switch label[for="hero-blocks"] {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-primary-500);
+    color: #fff;
+    font-weight: 600;
   }
 </style>

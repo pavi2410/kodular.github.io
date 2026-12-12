@@ -1,4 +1,5 @@
 ---
+import { B } from "../../utils/base.js";
 import Stat from "../ui/Stat.astro";
 ---
 
@@ -6,7 +7,7 @@ import Stat from "../ui/Stat.astro";
   <div class="mx-auto max-w-7xl px-6">
     <div class="grid items-center gap-12 lg:grid-cols-2">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blocks">Block editor</p>
+        <p class="text-sm font-semibold text-primary-500">Block editor</p>
         <h2 class="section-display mt-5 font-bold text-balance">Logic you can see.</h2>
         <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
           Snap event handlers, conditions, and procedures together. Every block the AI writes lands
@@ -15,21 +16,24 @@ import Stat from "../ui/Stat.astro";
 
         <div class="mt-9 grid grid-cols-2 gap-6">
           <Stat value="200+" label="components" />
-          <Stat value="174" label="block definitions" />
+          <Stat value="174" label="built-in logic blocks" />
           <Stat value="1,000+" label="component methods" />
           <Stat value="700+" label="events" />
         </div>
       </div>
 
-      <div class="overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-2xl shadow-ink/10">
-        <img
-          src="/images/creator/creator_blocks_light.png"
-          alt="Kodular block editor showing event handlers and logic blocks"
-          class="w-full rounded-2xl"
-          width="3164"
-          height="1938"
-          loading="lazy"
-        />
+      <div class="overflow-hidden rounded-md border border-hairline bg-white">
+        <picture>
+          <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-store-blocks-m.jpg`} />
+          <img
+            src={`${B}images/creator/real/hero-store-blocks.jpg`}
+            alt="Kodular Creator Blocks editor showing real store catalog blocks, including the product and cart lists, the add-to-cart check, and the product list wiring"
+            class="w-full"
+            width="2560"
+            height="1568"
+            loading="lazy"
+          />
+        </picture>
       </div>
     </div>
   </div>
