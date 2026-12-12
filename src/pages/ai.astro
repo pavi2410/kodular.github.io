@@ -1,9 +1,12 @@
 ---
+import { B } from "../utils/base.js";
+import { APPS_NEW_BASE, appsNewPromptUrl } from "../utils/appsNew.js";
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
 import Faq from '../components/shared/Faq.astro';
 import DemoVideo from '../components/media/DemoVideo.astro';
+import CreditMessages from '../components/ui/CreditMessages.astro';
 import { DEMOS } from '../data/demos.js';
 
 const creatorUrl = 'https://creator.kodular.io/';
@@ -40,9 +43,9 @@ const examples = [
 ];
 
 const credits = [
-  { name: 'Free', amount: '100', note: 'AI credits / month' },
-  { name: 'Pro', amount: '500', note: 'AI credits / month' },
-  { name: 'Max', amount: '2,000 / 5,000 / 10,000', note: 'AI credits / month, choose your allowance' },
+  { name: 'Free', amount: '100', note: 'AI credits / month', messages: '35' },
+  { name: 'Pro', amount: '500', note: 'AI credits / month', messages: '160' },
+  { name: 'Max', amount: '2,000 / 5,000 / 10,000', note: 'AI credits / month, choose your allowance', messages: '640 / 1,600 / 3,200' },
 ];
 
 const faq = [
@@ -60,7 +63,7 @@ const faq = [
   },
   {
     q: 'How do credits work?',
-    a: 'AI actions use credits. Free includes 100 per month, Pro includes 500, and Max includes 2,000, 5,000, or 10,000. Purchased top-ups never expire.',
+    a: 'Every message costs credits: Advise starts at 1 credit, Edit and Plan at 2, plus 1–2 credits for each step the AI takes (reading your project, changing components, writing blocks). Simple questions cost less than multi-screen builds. Your monthly allowance resets each month — Free gets 100 credits (≈35 messages), Pro 500 (≈160), and Max 2,000, 5,000, or 10,000 (≈640, 1,600, or 3,200). Purchased top-ups never expire and are used after your monthly allowance.',
   },
   {
     q: 'Can I use Kodular AI on the free plan?',
@@ -77,7 +80,7 @@ const faq = [
 >
   <main>
     <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
-      <div class="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-ai-from/10 blur-3xl"></div>
+      <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <PathBadge path="ai" />
@@ -88,33 +91,47 @@ const faq = [
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a
-              href={creatorUrl}
-              class="rounded-full bg-ai-from px-7 py-3 text-base font-semibold text-white shadow-lg shadow-ai-from/25 transition hover:-translate-y-0.5 hover:bg-ai-to"
+              href={APPS_NEW_BASE}
+              target="_blank"
+              rel="noreferrer"
+              class="btn-primary px-7 py-3 text-base"
             >
               Try Kodular AI free
             </a>
             <a
               href="#how-it-works"
-              class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-ai-from hover:text-ai-from"
+              class="btn-secondary px-7 py-3 text-base"
             >
               See how it works
             </a>
           </div>
           <div class="mt-8 flex flex-wrap gap-2">
-            {['Habit tracker', 'Event check-in', 'Store catalog'].map((example) => (
+            {[
+              { label: 'Habit tracker', prompt: 'A habit tracker with a daily streak counter, a history list, and a reset button' },
+              { label: 'Event check-in', prompt: 'An event check-in screen with a visitor name field, QR ticket scan button, checked-in count, and attendee list' },
+              { label: 'Store catalog', prompt: 'A store catalog with product categories, a product list, item details, and a cart count' },
+            ].map((example) => (
               <a
-                href={creatorUrl}
-                class="rounded-full border border-hairline bg-white px-4 py-2 text-sm text-muted transition hover:border-ai-from hover:text-ai-from"
+                href={appsNewPromptUrl(example.prompt)}
+                target="_blank"
+                rel="noreferrer"
+                class="rounded-md border border-hairline bg-white px-4 py-2 text-sm text-muted transition hover:border-primary-500 hover:text-primary-500"
               >
-                {example}
+                {example.label} →
               </a>
             ))}
           </div>
+          <p class="mt-3 text-sm text-muted">
+            Or jump straight in at <a href={APPS_NEW_BASE} target="_blank" rel="noreferrer" class="font-semibold text-primary-500">apps.new</a> — it opens Creator with a fresh project, ready for your prompt.
+          </p>
         </div>
 
         <DemoVideo
-          poster={DEMOS.promptToScreen.poster}
-          alt="Kodular AI building a screen from a prompt"
+          src={DEMOS.promptToScreen.src}
+          webm={DEMOS.promptToScreen.webm}
+          poster={DEMOS.promptAi.poster}
+          posterM={DEMOS.promptAi.posterM}
+          alt="Kodular AI chat with the prompt to add a title and Start button, thinking through the components beside the Designer preview"
           caption="Prompt to layout, then open the blocks behind it."
         />
       </div>
@@ -129,8 +146,8 @@ const faq = [
     >
       <div class="grid gap-5 md:grid-cols-4">
         {steps.map((step, index) => (
-          <article class="rounded-2xl border border-hairline bg-paper p-6">
-            <p class="text-sm font-semibold text-ai-from">0{index + 1}</p>
+          <article class="rounded-lg border border-hairline bg-paper p-6">
+            <p class="text-sm font-semibold text-primary-500">0{index + 1}</p>
             <h3 class="mt-2 text-lg font-semibold">{step.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
           </article>
@@ -139,17 +156,21 @@ const faq = [
 
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {modes.map((mode) => (
-          <article class="rounded-2xl border border-hairline p-6">
+          <article class="rounded-lg border border-hairline p-6">
             <h3 class="text-lg font-semibold">{mode.name}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{mode.body}</p>
           </article>
         ))}
       </div>
 
-      <p class="mt-8 max-w-3xl rounded-2xl bg-paper p-5 text-sm leading-relaxed text-muted">
-        23 tools across Advise, Edit, and Plan modes let it look up components, read screens and
-        blocks, change properties, write YAIL blocks, switch screens, and capture the app for
-        visual checks. Plan Mode builds up to 5 screens in parallel.
+      <p class="mt-8 max-w-3xl rounded-md bg-paper p-5 text-sm leading-relaxed text-muted">
+        Tell it what you're building and it helps like a pair-programming partner: it looks up
+        components and documentation, explains how components and blocks work, builds layouts and
+        wires blocks from your description, changes properties, plans multi-screen features, and
+        shows every proposed change for your review before it lands. With the Companion connected,
+        it can inspect live variables, properties, and logs while the app runs, and capture the
+        Designer and Companion previews for visual checks — so you can track down bugs as you
+        build. Plan Mode builds up to 5 screens in parallel.
       </p>
     </Section>
 
@@ -162,30 +183,23 @@ const faq = [
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <p class="text-lg leading-relaxed">
-            Ask for logic and the reply renders the generated blocks right in the chat. Switch
-            between the three views, download it as an image, or drag it straight into the canvas.
+            Ask for logic and the reply renders the generated blocks right in the chat — download
+            them as an image or drag them straight into the canvas.
           </p>
-          <div class="mt-6 flex flex-wrap gap-2">
-            {['Show blocks', 'Show formatted YAIL', 'Show raw YAIL'].map((label) => (
-              <span class="rounded-full border border-hairline bg-white px-4 py-2 text-sm font-medium">
-                {label}
-              </span>
-            ))}
-          </div>
-          <p class="mt-6 rounded-2xl border border-blocks/30 bg-blocks/5 p-5 leading-relaxed text-ink">
+          <p class="mt-6 rounded-md border border-primary-500/30 bg-primary-500/5 p-5 leading-relaxed text-ink">
             Drag the rendered block image into the Blocks workspace. The canvas flashes green, the
             blocks insert at your cursor, and they are fully editable — not a read-only preview.
           </p>
         </div>
 
-        <div class="overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-xl shadow-ink/10">
-          <img
-            src="/images/creator/creator_blocks_light.png"
-            alt="Generated blocks opened in the Kodular block editor"
-            class="w-full rounded-2xl"
-            loading="lazy"
-          />
-        </div>
+        <DemoVideo
+          src={DEMOS.chatToBlocks.src}
+          webm={DEMOS.chatToBlocks.webm}
+          poster={DEMOS.chatToBlocks.poster}
+          posterM={DEMOS.chatToBlocks.posterM}
+          alt="Kodular AI chat with a generated DoneButton click block being dragged onto the Blocks canvas, which flashes green as the blocks insert"
+          caption="Drag the rendered blocks from the chat — the canvas flashes green and they land as real, editable blocks."
+        />
       </div>
     </Section>
 
@@ -193,15 +207,16 @@ const faq = [
       tone="white"
       eyebrow="Debug live"
       title="Read the app, not a screenshot."
-      intro="Connect the Companion and Kodular AI can inspect variables, properties, and logs while the app runs."
+      intro="Connect the Companion and Kodular AI can view the live Companion and the Designer to help debug — inspecting variables, properties, and logs while the app runs, and looking at the current Designer screen."
     >
       <div class="grid gap-5 md:grid-cols-3">
         {[
           { title: 'Live variables', body: 'See what a global variable actually holds at the moment something goes wrong.' },
           { title: 'Component properties', body: 'Check the runtime value of a property instead of assuming the Designer value is live.' },
           { title: 'Recent logs', body: 'Read the last log entries from the running app and trace the error to a block.' },
+          { title: 'Designer preview', body: 'Look at the current Designer screen and layout alongside the live Companion state, so fixes match what is on screen.' },
         ].map((item) => (
-          <article class="rounded-2xl border border-hairline bg-paper p-6">
+          <article class="rounded-lg border border-hairline bg-paper p-6">
             <h3 class="text-lg font-semibold">{item.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
           </article>
@@ -217,10 +232,10 @@ const faq = [
     >
       <div class="grid gap-5 md:grid-cols-3">
         {credits.map((plan) => (
-          <article class="rounded-2xl border border-hairline bg-white p-6">
+          <article class="rounded-lg border border-hairline bg-white p-6">
             <h3 class="text-lg font-semibold">{plan.name}</h3>
             <p class="mt-3 text-3xl font-bold">{plan.amount}</p>
-            <p class="mt-1 text-sm text-muted">{plan.note}</p>
+            <p class="mt-1 text-sm text-muted"><CreditMessages label={plan.note} messages={plan.messages} /></p>
           </article>
         ))}
       </div>
@@ -238,13 +253,94 @@ const faq = [
     >
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {examples.map((example) => (
-          <article class="rounded-2xl border border-hairline bg-paper p-6">
+          <article class="rounded-lg border border-hairline bg-paper p-6">
             <p class="text-sm font-semibold text-ink">“{example.prompt}”</p>
             <p class="mt-3 text-sm leading-relaxed text-muted">{example.result}</p>
+            <a
+              href={appsNewPromptUrl(example.prompt)}
+              target="_blank"
+              rel="noreferrer"
+              class="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
+            >
+              Build this <span aria-hidden="true">→</span>
+            </a>
           </article>
         ))}
       </div>
+
+      <div class="mt-10 rounded-lg border border-hairline bg-paper p-6 sm:p-8">
+        <h3 class="text-xl font-bold">Write an idea. Share the link. Or build it now.</h3>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">
+          Describe the app you want and we’ll turn it into an apps.new link — copy it to share with
+          someone else, or open it yourself and Kodular AI starts with your words already filled in.
+        </p>
+        <form id="idea-form" class="mt-5">
+          <label for="idea-input" class="sr-only">Describe your app idea</label>
+          <textarea
+            id="idea-input"
+            rows="3"
+            maxlength="2000"
+            placeholder="e.g. A farmers-market stall app with today’s opening hours, a product list, and a pre-order button…"
+            class="w-full rounded-md border border-hairline bg-white px-4 py-3 text-base text-ink placeholder:text-muted focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25"
+          ></textarea>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" id="idea-copy" class="btn-secondary px-5 py-2.5 text-sm">
+              Copy share link
+            </button>
+            <a id="idea-build" href={APPS_NEW_BASE} target="_blank" rel="noreferrer" class="btn-primary inline-flex items-center px-5 py-2.5 text-sm">
+              Build now →
+            </a>
+          </div>
+          <p id="idea-status" class="mt-3 text-sm font-medium text-primary-500" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </Section>
+
+    <script is:inline>
+      (() => {
+        const form = document.getElementById('idea-form');
+        const input = document.getElementById('idea-input');
+        const copyBtn = document.getElementById('idea-copy');
+        const buildLink = document.getElementById('idea-build');
+        const status = document.getElementById('idea-status');
+        if (!form || !input || !copyBtn || !buildLink || !status) return;
+
+        const base = 'https://apps.new/';
+        const buildUrl = (prompt) => {
+          const params = new URLSearchParams();
+          const text = prompt.trim();
+          if (text) params.set('p', text);
+          params.set('new', '1');
+          return base + '?' + params.toString();
+        };
+
+        const sync = () => {
+          const url = buildUrl(input.value);
+          buildLink.href = url;
+          status.textContent = '';
+        };
+
+        input.addEventListener('input', sync);
+        form.addEventListener('submit', (event) => event.preventDefault());
+        copyBtn.addEventListener('click', async () => {
+          const url = buildUrl(input.value);
+          try {
+            await navigator.clipboard.writeText(url);
+            status.textContent = 'Link copied — paste it anywhere to share this idea.';
+          } catch {
+            input.focus();
+            input.select();
+            try {
+              document.execCommand('copy');
+              status.textContent = 'Link copied — paste it anywhere to share this idea.';
+            } catch {
+              status.textContent = 'Copy failed — try again, or open “Build now” and copy the link from your address bar.';
+            }
+          }
+        });
+        sync();
+      })();
+    </script>
 
     <Section
       tone="paper"
@@ -252,18 +348,49 @@ const faq = [
       title="You stay in charge."
       intro="AI is a collaborator, not a black box."
     >
-      <div class="grid gap-5 md:grid-cols-2">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <DemoVideo
+          src={DEMOS.reviewApply.src}
+          webm={DEMOS.reviewApply.webm}
+          poster={DEMOS.reviewApply.poster}
+          posterM={DEMOS.reviewApply.posterM}
+          alt="Kodular AI proposed changes grouped as Added, waiting for Apply"
+          caption="Review the grouped changes — nothing lands until you apply."
+        />
+        <div class="grid gap-5">
         {[
           { title: 'Review before apply', body: 'Proposed changes are grouped as Added, Changed, Removed, and Navigation. Apply or reject them.' },
           { title: 'Manual or automatic', body: 'Edit mode can ask before each change, or you can allow all edits for a faster session.' },
           { title: 'Per-screen summaries', body: 'Applied changes roll up per screen, so a multi-screen session stays readable.' },
           { title: 'Backups included', body: 'Every screen is backed up automatically, and a restore comes with a summary of what changed.' },
         ].map((item) => (
-          <article class="rounded-2xl border border-hairline bg-white p-6">
+          <article class="rounded-lg border border-hairline bg-white p-6">
             <h3 class="text-lg font-semibold">{item.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
           </article>
         ))}
+        </div>
+      </div>
+
+      <div class="mt-16 grid items-center gap-12 lg:grid-cols-2">
+        <div class="grid gap-5">
+          <article class="rounded-lg border border-hairline bg-white p-6">
+            <h3 class="text-lg font-semibold">Plan Mode, on Max</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Plan Mode researches the project and proposes per-screen steps with dependencies. Approve it once, then each screen builds from the plan — in parallel where screens differ.</p>
+          </article>
+          <article class="rounded-lg border border-hairline bg-white p-6">
+            <h3 class="text-lg font-semibold">One approval, every screen</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Each screen's changes still land as a reviewed batch, and the run ends with a per-screen summary of what was applied.</p>
+          </article>
+        </div>
+        <DemoVideo
+          src={DEMOS.planMode.src}
+          webm={DEMOS.planMode.webm}
+          poster={DEMOS.planMode.poster}
+          posterM={DEMOS.planMode.posterM}
+          alt="Kodular AI Plan Mode card proposed for a two-screen habit tracker, then approved"
+          caption="Approve the plan once — each screen builds from it."
+        />
       </div>
     </Section>
 
@@ -272,7 +399,7 @@ const faq = [
         <Faq items={faq} />
         <p class="mt-10 text-center text-muted">
           Prefer to build by hand?
-          <a href="/blocks" class="font-semibold text-blocks">Meet the block editor →</a>
+          <a href="/blocks" class="font-semibold text-primary-500">Meet the block editor →</a>
         </p>
       </div>
     </section>

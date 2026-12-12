@@ -1,169 +1,365 @@
 ---
+import { B } from '../utils/base.js';
 import Layout from '../layouts/Layout.astro';
-import FeatureCard from '../components/ui/FeatureCard.astro';
+import Section from '../components/shared/Section.astro';
+import PathBadge from '../components/shared/PathBadge.astro';
+import Stat from '../components/ui/Stat.astro';
+import CreditMessages from '../components/ui/CreditMessages.astro';
 
 const creatorUrl = 'https://creator.kodular.io/';
 
-const groups = [
-  {
-    title: 'Build',
-    intro: 'Two paths, one project.',
-    cards: [
-      {
-        title: 'Kodular AI',
-        body: '23 tools across Advise, Edit, and Plan modes. Build layouts, wire blocks, explain components, and plan multi-screen work.',
-        href: '/ai',
-      },
-      {
-        title: 'Block editor',
-        body: '174 built-in block definitions plus generated blocks for 200+ palette components.',
-        href: '/blocks',
-      },
-      {
-        title: 'Designer',
-        body: 'Arrange components visually, set properties, and preview the screen as you build.',
-        href: '/blocks',
-      },
-      {
-        title: 'Extensions',
-        body: 'Import third-party components from a file or URL and use their blocks like built-ins.',
-        href: '/blocks',
-      },
-    ],
-  },
-  {
-    title: 'Test',
-    intro: 'See it running before you ship it.',
-    cards: [
-      {
-        title: 'Companion live testing',
-        body: 'Stream designer and block changes to the running app on your device.',
-        href: '/blocks',
-      },
-      {
-        title: 'Live debug with AI',
-        body: 'Let Kodular AI read live variables, component properties, and recent logs to trace a bug.',
-        href: '/ai',
-      },
-      {
-        title: 'Visual reads',
-        body: 'Capture the Designer mock preview or the Companion screen when a layout looks wrong.',
-        href: '/ai',
-      },
-    ],
-  },
-  {
-    title: 'Ship',
-    intro: 'From project to Play Store.',
-    cards: [
-      {
-        title: 'Native Android builds',
-        body: 'Compile a real Android app from the same project you designed and tested.',
-      },
-      {
-        title: 'Publishing',
-        body: 'Publish to Google Play when the app is ready.',
-      },
-      {
-        title: 'Screen backups',
-        body: 'Automatic backups with restore and an AI-written summary of what changed.',
-      },
-    ],
-  },
-  {
-    title: 'Earn',
-    intro: 'Monetize without a separate activation fee.',
-    cards: [
-      {
-        title: 'Monetize',
-        body: '44 advertising components across nine networks, with revenue events, adaptive banners, SSV, and privacy controls. Included with Max.',
-        href: '/pricing',
-      },
-      {
-        title: 'Monetization components',
-        body: 'Use Kodular’s built-in monetization components in your projects. Available on Max.',
-        href: '/pricing',
-      },
-      {
-        title: 'Monetization extensions',
-        body: 'Use third-party monetization extensions on Max. Legacy Premium keeps its existing access.',
-        href: '/pricing',
-      },
-    ],
-  },
-  {
-    title: 'Plans',
-    intro: 'Credits and limits that scale with the build.',
-    cards: [
-      {
-        title: 'AI credits',
-        body: '100 credits on Free, 500 on Pro, and 2,000 to 10,000 on Max, every month.',
-        href: '/pricing',
-      },
-      {
-        title: 'Top-ups',
-        body: 'Buy extra credits in packs. Top-up credits never expire.',
-        href: '/pricing',
-      },
-      {
-        title: 'Project limits',
-        body: 'Unlimited projects, assets, and extensions on Pro and Max.',
-        href: '/pricing',
-      },
-    ],
-  },
+const networks = [
+  'Google AdMob',
+  'AppLovin',
+  'Meta Audience Network',
+  'Unity Ads',
+  'Tapjoy',
+  'Start.io',
+  'Pangle',
+  'Yandex Mobile Ads',
+  'Torox',
 ];
 ---
 
 <Layout
   title="Features"
-  description="Everything in Kodular: AI, blocks, live testing, publishing, backups, and monetization."
+  description="Everything in Kodular: Kodular AI and the block editor, live Companion testing, native Android builds, backups, and monetization included with Max."
   path="/features"
 >
   <main>
-    <section class="bg-paper pb-12 pt-28 lg:pt-36">
-      <div class="mx-auto max-w-7xl px-6">
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Features</p>
+    <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
+      <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-6">
+        <p class="text-sm font-semibold text-primary-500">Features</p>
         <h1 class="hero-display mt-5 max-w-4xl font-bold text-balance">A complete app platform.</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          Where AI prompts, visual blocks, live testing, and publishing come together in one
-          project.
+          Prompt it with AI, wire it with blocks, test it on your phone, and ship it to
+          Android — one project from first screen to published app.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a
-            href={creatorUrl}
-            class="rounded-full bg-primary-500 px-7 py-3 text-base font-semibold text-white transition hover:bg-primary-600"
-          >
-            Start free
-          </a>
-          <a
-            href="/pricing"
-            class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-primary-500 hover:text-primary-500"
-          >
-            See pricing
-          </a>
+          <a href={creatorUrl} class="btn-primary px-7 py-3 text-base">Start free</a>
+          <a href="/pricing" class="btn-secondary px-7 py-3 text-base">See pricing</a>
+        </div>
+        <nav aria-label="Features sections" class="mt-8 flex flex-wrap gap-2">
+          {
+            [
+              { href: '#build', label: 'Build it two ways' },
+              { href: '#test', label: 'Test it live' },
+              { href: '#ship', label: 'Ship it' },
+              { href: '#earn', label: 'Earn with Max' },
+            ].map((link) => (
+              <a
+                href={link.href}
+                class="rounded-md border border-hairline bg-white px-4 py-2 text-sm font-medium text-muted transition hover:border-primary-500 hover:text-primary-500"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="mt-12 overflow-hidden rounded-md border border-hairline bg-white">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-alt-m.jpg`} />
+            <img
+              src={`${B}images/creator/real/hero-habit-designer-alt.jpg`}
+              alt="Kodular Creator Designer showing a habit tracker app on a phone preview, with the component palette, component tree, and screen properties panel around it"
+              class="w-full"
+              width="2560"
+              height="1568"
+              loading="eager"
+            />
+          </picture>
         </div>
       </div>
     </section>
 
-    <div class="bg-paper pb-20">
-      <div class="mx-auto max-w-7xl space-y-14 px-6">
-        {groups.map((group) => (
-          <section>
-            <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 class="text-2xl font-bold">{group.title}</h2>
-                <p class="mt-1 text-muted">{group.intro}</p>
-              </div>
-            </div>
-            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {group.cards.map((card) => (
-                <FeatureCard title={card.title} body={card.body} href={card.href} />
-              ))}
-            </div>
-          </section>
-        ))}
+    <Section
+      id="build"
+      tone="white"
+      eyebrow="Build"
+      title="Build it two ways"
+      intro="Start from a prompt or from a blank screen. Both paths land in the same editable project — what the AI builds, you can open in Blocks and change."
+    >
+      <div class="grid items-start gap-12 lg:grid-cols-2">
+        <div class="space-y-7">
+          <div>
+            <PathBadge path="ai" />
+            <h3 class="mt-3 text-lg font-semibold">Kodular AI</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Describe a screen and Kodular AI builds the real layout, components, and blocks in
+              your project. Advise explains without changing anything, Edit proposes changes
+              grouped for your review before they land, and Plan Mode on Max maps multi-screen
+              work before it writes a thing.
+            </p>
+            <a
+              href="/ai"
+              class="mt-3 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
+            >
+              See Kodular AI <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div>
+            <PathBadge path="blocks" />
+            <h3 class="mt-3 text-lg font-semibold">Block editor</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Snap logic together with built-in blocks for conditions, lists, math, and text —
+              plus generated blocks for every one of the 200+ components you place. 1,000+ methods and 700+ events at your fingertips,
+              in an editor available in 18 builder languages.
+            </p>
+            <a
+              href="/blocks"
+              class="mt-3 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
+            >
+              Explore the block editor <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Designer</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Arrange components from the 200+ component palette, set properties in the panel,
+              and preview the screen on a phone frame as you build.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Extensions</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Import a .aia project, a .ais screen, or a third-party extension from a file or
+              URL. Extension blocks work like built-ins in the same editor.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}videos/posters/features-build-m.jpg`} />
+            <img
+              src={`${B}videos/posters/features-build.jpg`}
+              alt="Kodular Creator Blocks editor for a habit tracker app, showing the streak counter logic, stored values, TinyDB reads, and label updates wired as blocks"
+              class="w-full"
+              width="2560"
+              height="1440"
+              loading="lazy"
+            />
+          </picture>
+        </div>
       </div>
-    </div>
+
+      <div class="mt-12 grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-3 lg:grid-cols-5">
+        <Stat value="200+" label="palette components" />
+        <Stat value="174" label="built-in logic blocks" />
+        <Stat value="1,000+" label="component methods" />
+        <Stat value="700+" label="events to handle" />
+        <Stat value="18" label="builder languages" />
+      </div>
+    </Section>
+
+    <Section
+      id="test"
+      tone="paper"
+      eyebrow="Test"
+      title="Test it live"
+      intro="Run the app on your phone while you build it — then let Kodular AI read the running app when something breaks."
+    >
+      <div class="grid items-start gap-12 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}videos/posters/debug-test-m.jpg`} />
+            <img
+              src={`${B}videos/posters/debug-test.jpg`}
+              alt="Kodular AI chat explaining a live load-order bug in the habit tracker, beside the Designer phone preview it inspected while the app ran"
+              class="w-full"
+              width="2560"
+              height="1440"
+              loading="lazy"
+            />
+          </picture>
+        </div>
+
+        <div class="space-y-7">
+          <div>
+            <h3 class="text-lg font-semibold">Companion live testing</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Connect the Companion and Designer and block changes stream to the running app on
+              your device. Most edits show up immediately — no rebuild, no reinstall.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Live debug with AI</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              With the Companion connected, Kodular AI reads live variables, component
+              properties, and recent logs while the app runs, so you can trace a bug back to
+              the block that caused it.
+            </p>
+            <a
+              href="/ai"
+              class="mt-3 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
+            >
+              See live debug <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Visual checks</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              When a layout looks wrong, Kodular AI can capture the Designer preview and the
+              Companion screen to check what you are actually seeing on the device.
+            </p>
+          </div>
+        </div>
+      </div>
+    </Section>
+
+    <Section
+      id="ship"
+      tone="white"
+      eyebrow="Ship"
+      title="Ship it"
+      intro="Compile a real Android app from the project you designed and tested — no separate codebase to maintain."
+    >
+      <div class="grid items-start gap-12 lg:grid-cols-2">
+        <div class="space-y-7">
+          <div>
+            <h3 class="text-lg font-semibold">Native Android builds</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Build a production Android app from the same project. Install a test build on
+              your phone by QR code, or export an Android App Bundle for distribution.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Google Play publishing</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Export the bundle Creator prepares for you and publish to Google Play when the
+              app is ready for its users.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Test, then publish</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Preview every change on your device with the Companion, then publish with
+              confidence. Screens are backed up automatically on an interval set by your plan —
+              and restoring a backup comes with an AI-written summary of what changed, so you can
+              see exactly what came back.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+          <img
+            src={`${B}videos/posters/blocks-ship.jpg`}
+            alt="Kodular Creator export dialog offering an Android app download by QR code and recommending an Android App Bundle for Google Play"
+            class="w-full"
+            width="1280"
+            height="784"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </Section>
+
+    <Section
+      id="earn"
+      tone="paper"
+      eyebrow="Earn"
+      title="Earn with Max"
+      intro="Monetize is included with Max — no separate activation fee. Add ads with Kodular's built-in components and keep control of the experience."
+    >
+      <div class="grid items-start gap-12 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-store-designer-m.jpg`} />
+            <img
+              src={`${B}images/creator/real/hero-store-designer.jpg`}
+              alt="Kodular Creator Designer showing a store catalog app with product categories and a product list on the phone preview"
+              class="w-full"
+              width="2560"
+              height="1568"
+              loading="lazy"
+            />
+          </picture>
+        </div>
+
+        <div class="space-y-7">
+          <div>
+            <h3 class="text-lg font-semibold">44 advertising components, nine ad networks</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Revenue events, adaptive banners, and server-side verification (SSV) are built
+              into the components, along with consent and privacy controls — so earnings are
+              trackable without bolting on a separate setup.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Monetization extensions</h3>
+            <p class="mt-2 leading-relaxed text-muted">
+              Use third-party monetization extensions on Max. Legacy Premium subscribers keep
+              their existing access.
+            </p>
+          </div>
+
+          <a
+            href="/pricing"
+            class="inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
+          >
+            See Max plans <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-10 text-sm font-semibold text-primary-500">
+        Ad networks included with Max
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Advertising networks included with Max">
+        {
+          networks.map((network) => (
+            <li class="rounded-md border border-hairline bg-white px-4 py-2 text-sm font-medium">
+              {network}
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section tone="white">
+      <div class="rounded-lg border border-hairline bg-paper p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-balance sm:text-3xl">Start free, scale when you ship</h2>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">
+          Every plan includes a monthly AI credit allowance. Paid prices are per month when
+          billed yearly — see the full plan comparison for limits and top-ups.
+        </p>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-3">
+          <div>
+            <h3 class="font-semibold">Free</h3>
+            <p class="mt-1 text-2xl font-bold">€0</p>
+            <p class="mt-1 text-sm text-muted"><CreditMessages label="100 credits / month" messages="35" /></p>
+          </div>
+          <div>
+            <h3 class="font-semibold">Pro</h3>
+            <p class="mt-1 text-2xl font-bold">from €3.99<span class="text-base font-semibold text-muted">/mo</span></p>
+            <p class="mt-1 text-sm text-muted">Billed yearly · <CreditMessages label="500 credits / month" messages="160" /></p>
+          </div>
+          <div>
+            <h3 class="font-semibold">Max</h3>
+            <p class="mt-1 text-2xl font-bold">from €9.99<span class="text-base font-semibold text-muted">/mo</span></p>
+            <p class="mt-1 text-sm text-muted">
+              Billed yearly · <CreditMessages label="2,000 / 5,000 / 10,000 credits / month" messages="640 / 1,600 / 3,200" /> ·
+              Monetize included
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={creatorUrl} class="btn-primary px-7 py-3 text-base">Start free</a>
+          <a href="/pricing" class="btn-secondary px-7 py-3 text-base">See pricing</a>
+        </div>
+      </div>
+    </Section>
   </main>
 </Layout>

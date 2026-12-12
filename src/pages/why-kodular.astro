@@ -26,7 +26,7 @@ const faq = [
   },
   {
     q: 'Can I edit AI-generated blocks?',
-    a: 'Yes. AI changes land in the same Blocks workspace, fully editable. You can inspect the generated YAIL, change any field, or replace a block.',
+    a: 'Yes. AI changes land in the same Blocks workspace, fully editable. You can inspect the generated blocks, change any field, or replace a block.',
   },
 ];
 ---
@@ -37,10 +37,10 @@ const faq = [
   path="/why-kodular"
 >
   <main>
-    <section class="relative overflow-hidden bg-paper pb-14 pt-28 lg:pt-36">
-      <div class="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-primary-100/60 blur-3xl"></div>
+    <section class="relative overflow-hidden bg-paper pb-14 pt-28 lg:pb-24 lg:pt-36">
+      <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="mx-auto max-w-5xl px-6 text-center">
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Why Kodular</p>
+        <p class="text-sm font-semibold text-primary-500">Why Kodular</p>
         <h1 class="hero-display mt-5 font-bold text-balance">
           Two ways to build. One project. No dead ends.
         </h1>
@@ -51,13 +51,13 @@ const faq = [
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a
             href={creatorUrl}
-            class="rounded-full bg-primary-500 px-7 py-3 text-base font-semibold text-white transition hover:bg-primary-600"
+            class="btn-primary px-7 py-3 text-base"
           >
             Start free
           </a>
           <a
             href="/pricing"
-            class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-primary-500 hover:text-primary-500"
+            class="btn-secondary px-7 py-3 text-base"
           >
             See pricing
           </a>
@@ -99,7 +99,7 @@ const faq = [
         </p>
 
         <div class="mt-8 overflow-x-auto rounded-2xl border border-hairline bg-white">
-          <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+          <table class="w-full min-w-[1080px] border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-hairline bg-paper">
                 <th class="p-4 font-semibold">Criterion</th>
@@ -108,6 +108,7 @@ const faq = [
                 <th class="p-4 font-semibold">App Inventor</th>
                 <th class="p-4 font-semibold">Bubble</th>
                 <th class="p-4 font-semibold">Lovable</th>
+                <th class="p-4 font-semibold">Manus</th>
               </tr>
             </thead>
             <tbody>
@@ -119,6 +120,7 @@ const faq = [
                   <td class="p-4 text-muted">{row.appInventor}</td>
                   <td class="p-4 text-muted">{row.bubble}</td>
                   <td class="p-4 text-muted">{row.lovable}</td>
+                  <td class="p-4 text-muted">{row.manus}</td>
                 </tr>
               ))}
             </tbody>
@@ -130,7 +132,8 @@ const faq = [
           <a href={COMPARISON.sources.thunkable} target="_blank" rel="noreferrer" class="underline">Thunkable</a>,
           <a href={COMPARISON.sources.appInventor} target="_blank" rel="noreferrer" class="underline">App Inventor</a>,
           <a href={COMPARISON.sources.bubble} target="_blank" rel="noreferrer" class="underline">Bubble</a>,
-          <a href={COMPARISON.sources.lovable} target="_blank" rel="noreferrer" class="underline">Lovable</a>.
+          <a href={COMPARISON.sources.lovable} target="_blank" rel="noreferrer" class="underline">Lovable</a>,
+          <a href={COMPARISON.sources.manus} target="_blank" rel="noreferrer" class="underline">Manus</a>.
         </p>
       </div>
     </section>

@@ -1,4 +1,5 @@
 ---
+import { B } from "../utils/base.js";
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
@@ -38,7 +39,7 @@ const faq = [
 >
   <main>
     <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
-      <div class="pointer-events-none absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-blocks/10 blur-3xl"></div>
+      <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <PathBadge path="blocks" />
@@ -50,28 +51,31 @@ const faq = [
           <div class="mt-8 flex flex-wrap gap-3">
             <a
               href={creatorUrl}
-              class="rounded-full bg-blocks px-7 py-3 text-base font-semibold text-ink shadow-lg shadow-blocks/25 transition hover:-translate-y-0.5"
+              class="btn-primary px-7 py-3 text-base"
             >
               Open the block editor
             </a>
             <a
               href="/ai"
-              class="rounded-full border border-ink/15 bg-white px-7 py-3 text-base font-semibold text-ink transition hover:border-ai-from hover:text-ai-from"
+              class="btn-secondary px-7 py-3 text-base"
             >
               See Kodular AI
             </a>
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-3xl border border-hairline bg-white p-4 shadow-2xl shadow-ink/10">
-          <img
-            src="/images/creator/creator_blocks_light.png"
-            alt="Kodular block editor with event handlers and logic blocks"
-            class="w-full rounded-2xl"
-            width="3164"
-            height="1938"
-            loading="eager"
-          />
+        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-blocks-page-m.jpg`} />
+            <img
+              src={`${B}images/creator/real/hero-blocks-page.jpg`}
+              alt="Kodular Creator Blocks editor showing an event check-in app: global count and names list, Screen1.Initialize updating the count label and attendees list, CheckInButton.Click incrementing the count and appending the entered name with a timestamp, plus ScanButton and barcode scan handlers"
+              class="w-full"
+              width="2560"
+              height="1568"
+              loading="eager"
+            />
+          </picture>
         </div>
       </div>
     </section>
@@ -84,7 +88,7 @@ const faq = [
     >
       <div class="grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
         <Stat value="200+ palette components" label="across 20 categories" />
-        <Stat value="174 built-in block definitions" label="plus generated component blocks" />
+        <Stat value="174" label="built-in logic blocks, plus generated component blocks" />
         <Stat value="1,000+ component methods" label="ready to call" />
         <Stat value="700+ events" label="to handle" />
       </div>
@@ -95,7 +99,7 @@ const faq = [
           { title: '18 builder languages', body: 'Use the editor in the language you already work in.' },
           { title: 'Companion testing', body: 'Connect the Companion to see designer and block changes on the running app.' },
         ].map((item) => (
-          <article class="rounded-2xl border border-hairline bg-paper p-6">
+          <article class="rounded-lg border border-hairline bg-paper p-6">
             <h3 class="text-lg font-semibold">{item.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
           </article>
@@ -122,22 +126,24 @@ const faq = [
               'Every applied change is summarized per screen.',
             ].map((item) => (
               <li class="flex gap-3 text-ink">
-                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-blocks"></span>
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-500"></span>
                 <span class="leading-relaxed">{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div class="rounded-3xl border border-hairline bg-white p-6 shadow-xl shadow-ink/10">
-          <div class="rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-paper/80">
-            <p class="text-paper/40">AI reply · event handler</p>
-            <p class="mt-4"><span class="text-blocks">when</span> Button1.Click</p>
-            <p class="pl-4"><span class="text-ai-to">set</span> Label1.Text <span class="text-ai-to">to</span> "Hello"</p>
-          </div>
-          <p class="mt-4 text-sm text-muted">
-            Drag this card into the Blocks canvas; the canvas flashes green and the blocks become
-            editable.
+        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+          <img
+            src={`${B}images/creator/real/hero-habit-blocks.jpg`}
+            alt="Kodular Creator Blocks editor showing the habit tracker logic the AI wrote: initializing the streak from TinyDB and wiring the Done and Reset buttons"
+            class="w-full"
+            width="2560"
+            height="1568"
+            loading="lazy"
+          />
+          <p class="border-t border-hairline px-5 py-4 text-sm text-muted">
+            The blocks the AI wrote are real blocks — open them, read them, change them.
           </p>
         </div>
       </div>
@@ -155,7 +161,7 @@ const faq = [
           { title: '.aia and .ais', body: 'Import a full project or a single screen, and export your work when you need a copy.' },
           { title: 'Monetization extensions', body: 'Available on Max. Existing legacy Premium subscribers keep their current access.' },
         ].map((item) => (
-          <article class="rounded-2xl border border-hairline bg-paper p-6">
+          <article class="rounded-lg border border-hairline bg-paper p-6">
             <h3 class="text-lg font-semibold">{item.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
           </article>
@@ -180,7 +186,7 @@ const faq = [
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            class="rounded-full border border-hairline bg-white px-5 py-2.5 text-sm font-medium transition hover:border-blocks hover:text-blocks"
+            class="rounded-md border border-hairline bg-white px-5 py-2.5 text-sm font-medium transition hover:border-primary-500 hover:text-primary-500"
           >
             {link.label}
           </a>
@@ -193,7 +199,7 @@ const faq = [
         <Faq items={faq} />
         <p class="mt-10 text-center text-muted">
           Want to just describe it?
-          <a href="/ai" class="font-semibold text-ai-from">Meet Kodular AI →</a>
+          <a href="/ai" class="font-semibold text-primary-500">Meet Kodular AI →</a>
         </p>
       </div>
     </section>
