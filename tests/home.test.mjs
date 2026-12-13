@@ -14,6 +14,16 @@ test("hero leads with the app outcome, methods second", () => {
   assert.equal((html.match(/href="https:\/\/creator\.kodular\.io\/"/g) || []).length >= 2, true);
 });
 
+test("proof strip sits directly under the hero, figures appear once", () => {
+  const text = textOf(htmlFor("/"));
+  const stripAt = text.indexOf("2.2M+");
+  const journeyAt = text.indexOf("Describe it. Watch it build.");
+  assert.equal(stripAt > -1, true, "proof figures missing");
+  assert.equal(journeyAt > -1, true, "journey heading missing");
+  assert.equal(stripAt < journeyAt, true, "proof strip must precede the how-it-works journey");
+  assert.equal(text.split("5.2M+").length - 1, 1, "apps-created figure duplicated");
+});
+
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
   for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {
