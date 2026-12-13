@@ -1,33 +1,37 @@
 ---
 import PathBadge from "../shared/PathBadge.astro";
 import DemoVideo from "../media/DemoVideo.astro";
+import Icon from "../ui/Icon.astro";
 import { DEMOS } from "../../data/demos.js";
 
 const bullets = [
-  "Builds layouts, components, and properties from a sentence.",
-  "Renders generated blocks in the chat, so you can drag them straight into the canvas.",
-  "Explains components and plans multi-screen work with Plan Mode on Max.",
+  { icon: "layout" as const, label: "Builds layouts, components, and properties from a sentence." },
+  { icon: "blocks" as const, label: "Renders generated blocks in the chat, so you can drag them straight into the canvas." },
+  { icon: "checks" as const, label: "Explains components and plans multi-screen work with Plan Mode on Max." },
 ];
 ---
 
 <section class="section-y bg-paper">
   <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
     <div>
-      <PathBadge path="ai" />
+      <p class="text-sm font-semibold text-primary-500">Step 1 of 4</p>
+      <div class="mt-3">
+        <PathBadge path="ai" />
+      </div>
       <h2 class="section-display mt-5 font-bold text-balance">Describe it. Watch it build.</h2>
       <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-        Kodular AI works inside the project you already have. Ask for a screen and it builds the
-        real thing — not a separate codebase you have to reconcile later.
+        Your app starts here. Kodular AI builds the first screens inside your real project —
+        layouts, components, and properties, not a separate codebase.
       </p>
       <ul class="mt-7 space-y-4">
         {bullets.map((item) => (
-          <li class="flex gap-3 text-ink">
-            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-500"></span>
-            <span class="leading-relaxed">{item}</span>
+          <li class="flex items-start gap-3 text-ink">
+            <Icon name={item.icon} class="mt-0.5 h-5 w-5 shrink-0 text-primary-500" />
+            <span class="leading-relaxed">{item.label}</span>
           </li>
         ))}
       </ul>
-      <a href="/ai" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary-500">
+      <a href="https://creator.kodular.io/" class="mt-8 inline-flex items-center gap-2 font-semibold text-primary-500">
         Explore Kodular AI
         <span aria-hidden="true">→</span>
       </a>
@@ -38,8 +42,8 @@ const bullets = [
       webm={DEMOS.promptToScreen.webm}
       poster={DEMOS.promptToScreen.poster}
       posterM={DEMOS.promptToScreen.posterM}
-      alt="Kodular Creator AI chat in Edit Mode beside the Designer phone preview, ready to describe a screen in plain words"
-      caption="Prompt to layout — then open the blocks behind it."
+      alt="Prompt typed in Kodular Creator AI chat in Edit Mode, then a title label and Start button appear on the Designer phone preview"
+      caption="Prompt to layout, then open the blocks behind it."
     />
   </div>
 </section>

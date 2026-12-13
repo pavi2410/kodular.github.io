@@ -24,6 +24,16 @@ test("proof strip sits directly under the hero, figures appear once", () => {
   assert.equal(text.split("5.2M+").length - 1, 1, "apps-created figure duplicated");
 });
 
+test("journey orders Describe before Refine and keeps both demo videos", () => {
+  const html = htmlFor("/");
+  const text = textOf(html);
+  assert.match(text, /Describe it\. Watch it build\./);
+  assert.match(text, /Refine it in blocks\./);
+  assert.equal(text.indexOf("Describe it. Watch it build.") < text.indexOf("Refine it in blocks."), true);
+  assert.match(html, /prompt-to-screen/);
+  assert.match(html, /hero-blocks-logic/);
+});
+
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
   for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {
