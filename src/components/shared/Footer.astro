@@ -1,7 +1,9 @@
 ---
+import Icon from "../ui/Icon.astro";
+
 const product = [
-  { href: "/ai", label: "Kodular AI" },
-  { href: "/blocks", label: "Blocks" },
+  { href: "/ai", label: "AI builder" },
+  { href: "/blocks", label: "Block editor" },
   { href: "/features", label: "Features" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -26,10 +28,10 @@ const legal = [
 ];
 
 const social = [
-  { href: "https://twitter.com/KodularIO", label: "X" },
-  { href: "https://facebook.com/Kodular", label: "Facebook" },
-  { href: "https://instagram.com/Kodular", label: "Instagram" },
-  { href: "https://github.com/Kodular", label: "GitHub" },
+  { href: "https://twitter.com/KodularIO", label: "X", icon: "xbrand" as const },
+  { href: "https://facebook.com/Kodular", label: "Facebook", icon: "facebook" as const },
+  { href: "https://instagram.com/Kodular", label: "Instagram", icon: "instagram" as const },
+  { href: "https://github.com/Kodular", label: "GitHub", icon: "github" as const },
 ];
 
 const groups = [
@@ -41,7 +43,7 @@ const groups = [
 ---
 
 <footer class="bg-ink text-paper">
-  <div class="mx-auto max-w-7xl px-6 py-16">
+  <div class="mx-auto max-w-7xl px-6 pb-8 pt-16">
     <div class="grid gap-10 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
       <div>
         <a href="/" class="flex items-center gap-3">
@@ -55,7 +57,7 @@ const groups = [
           <span class="text-xl font-bold">Kodular</span>
         </a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-paper/70">
-          Build native Android apps with visual blocks or AI — both in the same project.
+          Build native Android apps with visual blocks or AI, both in the same project.
         </p>
         <a href="mailto:support@kodular.io" class="mt-4 inline-block text-sm text-paper/70 hover:text-paper">
           support@kodular.io
@@ -83,11 +85,11 @@ const groups = [
       ))}
     </div>
 
-    <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-paper/60 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-5 text-sm text-paper/60 sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {new Date().getFullYear()} Kodular. All rights reserved.</p>
       <iframe
         src="https://kodular.instatus.com/embed-status/65700731/dark-sm"
-        width="200"
+        width="280"
         height="44"
         title="Kodular status"
         scrolling="no"
@@ -98,11 +100,12 @@ const groups = [
           <li>
             <a
               href={link.href}
-              class="transition hover:text-paper"
+              class="inline-flex items-center gap-1.5 transition hover:text-paper"
               target="_blank"
               rel="noreferrer"
               aria-label={link.label}
             >
+              <Icon name={link.icon} class="h-4 w-4" />
               {link.label}
             </a>
           </li>

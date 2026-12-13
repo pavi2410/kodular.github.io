@@ -55,6 +55,17 @@ test("what-you-can-build gallery shows existing app screenshots", () => {
   assert.match(text, /An event check-in app/);
 });
 
+test("deep dives follow the journey and gallery, outcome before method", () => {
+  const text = textOf(htmlFor("/"));
+  const publishAt = text.indexOf("Publish to Google Play.");
+  const galleryAt = text.indexOf("What you can build.");
+  const monetizeAt = text.indexOf("Monetize, included with Max.");
+  const plansAt = text.indexOf("Start free. Scale when you ship.");
+  assert.equal(publishAt > -1 && publishAt < galleryAt, true, "gallery must follow Publish");
+  assert.equal(galleryAt < monetizeAt, true, "Monetize must follow the gallery");
+  assert.equal(monetizeAt < plansAt, true, "Pricing teaser must follow Monetize");
+});
+
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
   for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {
