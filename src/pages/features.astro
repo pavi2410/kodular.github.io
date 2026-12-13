@@ -5,11 +5,13 @@ import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
 import Stat from '../components/ui/Stat.astro';
 import CreditMessages from '../components/ui/CreditMessages.astro';
+import Icon from '../components/ui/Icon.astro';
 
 const creatorUrl = 'https://creator.kodular.io/';
 
 const networks = [
   'Google AdMob',
+  'Google Ad Manager',
   'AppLovin',
   'Meta Audience Network',
   'Unity Ads',
@@ -34,11 +36,11 @@ const networks = [
         <h1 class="hero-display mt-5 max-w-4xl font-bold text-balance">A complete app platform.</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           Prompt it with AI, wire it with blocks, test it on your phone, and ship it to
-          Android — one project from first screen to published app.
+          Android. One project from first screen to published app.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href={creatorUrl} class="btn-primary px-7 py-3 text-base">Start free</a>
-          <a href="/pricing" class="btn-secondary px-7 py-3 text-base">See pricing</a>
+          <a href={creatorUrl} class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="rocket" class="h-5 w-5" />Start free</a>
+          <a href="/pricing" class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="tag" class="h-5 w-5" />See pricing</a>
         </div>
         <nav aria-label="Features sections" class="mt-8 flex flex-wrap gap-2">
           {
@@ -79,7 +81,7 @@ const networks = [
       tone="white"
       eyebrow="Build"
       title="Build it two ways"
-      intro="Start from a prompt or from a blank screen. Both paths land in the same editable project — what the AI builds, you can open in Blocks and change."
+      intro="Start from a prompt or from a blank screen. Both paths land in the same editable project. What the AI builds, you can open in Blocks and change."
     >
       <div class="grid items-start gap-12 lg:grid-cols-2">
         <div class="space-y-7">
@@ -93,7 +95,7 @@ const networks = [
               work before it writes a thing.
             </p>
             <a
-              href="/ai"
+              href={creatorUrl}
               class="mt-3 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
             >
               See Kodular AI <span aria-hidden="true">→</span>
@@ -104,12 +106,12 @@ const networks = [
             <PathBadge path="blocks" />
             <h3 class="mt-3 text-lg font-semibold">Block editor</h3>
             <p class="mt-2 leading-relaxed text-muted">
-              Snap logic together with built-in blocks for conditions, lists, math, and text —
-              plus generated blocks for every one of the 200+ components you place. 1,000+ methods and 700+ events at your fingertips,
+              Snap logic together with built-in blocks for conditions, lists, math, and text.
+              You also get generated blocks for every one of the 200+ components you place: 1,000+ functions and 700+ events,
               in an editor available in 18 builder languages.
             </p>
             <a
-              href="/blocks"
+              href={creatorUrl}
               class="mt-3 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
             >
               Explore the block editor <span aria-hidden="true">→</span>
@@ -149,9 +151,9 @@ const networks = [
       </div>
 
       <div class="mt-12 grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-3 lg:grid-cols-5">
-        <Stat value="200+" label="palette components" />
-        <Stat value="174" label="built-in logic blocks" />
-        <Stat value="1,000+" label="component methods" />
+        <Stat value="200+" label="components" />
+        <Stat value="174" label="blocks" />
+        <Stat value="1,000+" label="functions" />
         <Stat value="700+" label="events to handle" />
         <Stat value="18" label="builder languages" />
       </div>
@@ -162,7 +164,7 @@ const networks = [
       tone="paper"
       eyebrow="Test"
       title="Test it live"
-      intro="Run the app on your phone while you build it — then let Kodular AI read the running app when something breaks."
+      intro="Run the app on your phone while you build it. When something breaks, let Kodular AI read the running app."
     >
       <div class="grid items-start gap-12 lg:grid-cols-2">
         <div class="overflow-hidden rounded-md border border-hairline bg-white">
@@ -184,7 +186,7 @@ const networks = [
             <h3 class="text-lg font-semibold">Companion live testing</h3>
             <p class="mt-2 leading-relaxed text-muted">
               Connect the Companion and Designer and block changes stream to the running app on
-              your device. Most edits show up immediately — no rebuild, no reinstall.
+              your device. Most edits show up right away, with no rebuild and no reinstall.
             </p>
           </div>
 
@@ -196,7 +198,7 @@ const networks = [
               the block that caused it.
             </p>
             <a
-              href="/ai"
+              href={creatorUrl}
               class="mt-3 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600"
             >
               See live debug <span aria-hidden="true">→</span>
@@ -219,7 +221,7 @@ const networks = [
       tone="white"
       eyebrow="Ship"
       title="Ship it"
-      intro="Compile a real Android app from the project you designed and tested — no separate codebase to maintain."
+      intro="Compile a real Android app from the project you designed and tested. There is no separate codebase to maintain."
     >
       <div class="grid items-start gap-12 lg:grid-cols-2">
         <div class="space-y-7">
@@ -232,20 +234,19 @@ const networks = [
           </div>
 
           <div>
-            <h3 class="text-lg font-semibold">Google Play publishing</h3>
+            <h3 class="text-lg font-semibold">Test</h3>
             <p class="mt-2 leading-relaxed text-muted">
-              Export the bundle Creator prepares for you and publish to Google Play when the
-              app is ready for its users.
+              Preview changes on your phone with the Companion before you ship. Screens back up
+              automatically on an interval set by your plan. Restoring a backup comes with a
+              summary of what changed, so you see exactly what came back.
             </p>
           </div>
 
           <div>
-            <h3 class="text-lg font-semibold">Test, then publish</h3>
+            <h3 class="text-lg font-semibold">Google Play publishing</h3>
             <p class="mt-2 leading-relaxed text-muted">
-              Preview every change on your device with the Companion, then publish with
-              confidence. Screens are backed up automatically on an interval set by your plan —
-              and restoring a backup comes with an AI-written summary of what changed, so you can
-              see exactly what came back.
+              Export the bundle Creator prepares for you and publish to Google Play when the
+              app is ready for its users.
             </p>
           </div>
         </div>
@@ -268,7 +269,7 @@ const networks = [
       tone="paper"
       eyebrow="Earn"
       title="Earn with Max"
-      intro="Monetize is included with Max — no separate activation fee. Add ads with Kodular's built-in components and keep control of the experience."
+      intro="Monetize is included with Max, with no separate activation fee. Add ads with Kodular's built-in components and keep control of your setup."
     >
       <div class="grid items-start gap-12 lg:grid-cols-2">
         <div class="overflow-hidden rounded-md border border-hairline bg-white">
@@ -287,11 +288,11 @@ const networks = [
 
         <div class="space-y-7">
           <div>
-            <h3 class="text-lg font-semibold">44 advertising components, nine ad networks</h3>
+            <h3 class="text-lg font-semibold">44 advertising components, ten ad networks</h3>
             <p class="mt-2 leading-relaxed text-muted">
               Revenue events, adaptive banners, and server-side verification (SSV) are built
-              into the components, along with consent and privacy controls — so earnings are
-              trackable without bolting on a separate setup.
+              into the components, along with consent and privacy controls. Earnings stay
+              trackable, with no separate setup to bolt on.
             </p>
           </div>
 
@@ -331,7 +332,7 @@ const networks = [
         <h2 class="text-2xl font-bold text-balance sm:text-3xl">Start free, scale when you ship</h2>
         <p class="mt-2 max-w-2xl leading-relaxed text-muted">
           Every plan includes a monthly AI credit allowance. Paid prices are per month when
-          billed yearly — see the full plan comparison for limits and top-ups.
+          billed yearly. See the full plan comparison for limits and top-ups.
         </p>
 
         <div class="mt-8 grid gap-6 sm:grid-cols-3">
@@ -356,8 +357,8 @@ const networks = [
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href={creatorUrl} class="btn-primary px-7 py-3 text-base">Start free</a>
-          <a href="/pricing" class="btn-secondary px-7 py-3 text-base">See pricing</a>
+          <a href={creatorUrl} class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="rocket" class="h-5 w-5" />Start free</a>
+          <a href="/pricing" class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="tag" class="h-5 w-5" />See pricing</a>
         </div>
       </div>
     </Section>

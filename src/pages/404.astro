@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
 ---
 
 <Layout
@@ -10,16 +11,16 @@ import Layout from '../layouts/Layout.astro';
     <section class="relative overflow-hidden bg-paper pb-20 pt-32 lg:pb-28 lg:pt-44">
       <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-3xl px-6 text-center">
-        <p class="text-sm font-semibold text-primary-500">404 — Page not found</p>
+        <p class="text-sm font-semibold text-primary-500">404: Page not found</p>
         <h1 class="hero-display mt-5 font-bold text-balance">This page took a wrong turn.</h1>
         <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          The link you followed doesn't lead anywhere — it may have moved, or never existed.
-          No harm done: pick a path below and keep building.
+          That link does not lead anywhere. It may have moved, or never existed.
+          Pick a path below and keep building.
         </p>
         <div class="mt-9 flex flex-wrap justify-center gap-3">
-          <a href="/" class="btn-primary px-7 py-3 text-base">Back to home</a>
-          <a href="/ai" class="btn-secondary px-7 py-3 text-base">Meet Kodular AI</a>
-          <a href="/blocks" class="btn-secondary px-7 py-3 text-base">Meet the block editor</a>
+          <a href="/" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="house" class="h-5 w-5" />Back to home</a>
+          <a href="/ai" class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="sparkles" class="h-5 w-5" />Meet Kodular AI</a>
+          <a href="/blocks" class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"><Icon name="blocks" class="h-5 w-5" />Meet the block editor</a>
         </div>
         <p class="mt-8 text-sm text-muted">
           Looking for something else?

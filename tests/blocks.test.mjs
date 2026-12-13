@@ -5,7 +5,7 @@ import { htmlFor, textOf } from "./helpers.mjs";
 test("blocks page leads with visible logic", () => {
   const text = textOf(htmlFor("/blocks"));
   assert.match(text, /Logic you can see\./);
-  for (const claim of ["200+ palette components", "20 categories", "174 built-in block definitions", "1,000+ component methods", "700+ events", "18 builder languages"]) {
+  for (const claim of ["200+ components", "20 categories", "174 blocks", "1,000+ functions", "700+ events", "18 builder languages"]) {
     assert.match(text, new RegExp(claim.replace(/\+/g, "\\+")), `missing ${claim}`);
   }
 });

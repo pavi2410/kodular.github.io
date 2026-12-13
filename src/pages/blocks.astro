@@ -5,6 +5,7 @@ import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
 import Faq from '../components/shared/Faq.astro';
 import Stat from '../components/ui/Stat.astro';
+import Icon from '../components/ui/Icon.astro';
 
 const creatorUrl = 'https://creator.kodular.io/';
 
@@ -34,7 +35,7 @@ const faq = [
 
 <Layout
   title="Blocks and extensions"
-  description="Build Android app logic with visual blocks, 200+ palette components, extensions, and live testing in Kodular."
+  description="Build Android app logic with visual blocks, 200+ components, extensions, and live testing in Kodular."
   path="/blocks"
 >
   <main>
@@ -46,19 +47,21 @@ const faq = [
           <h1 class="hero-display mt-5 font-bold text-balance">Logic you can see.</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Snap event handlers, conditions, and procedures together. Kodular's block editor is a
-            complete way to build — and every AI change lands here too.
+            complete way to build, and every AI change lands here too.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a
               href={creatorUrl}
-              class="btn-primary px-7 py-3 text-base"
+              class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"
             >
+              <Icon name="blocks" class="h-5 w-5" />
               Open the block editor
             </a>
             <a
               href="/ai"
-              class="btn-secondary px-7 py-3 text-base"
+              class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"
             >
+              <Icon name="sparkles" class="h-5 w-5" />
               See Kodular AI
             </a>
           </div>
@@ -87,9 +90,9 @@ const faq = [
       intro="The block editor is backed by a large component catalog and generated blocks for every component you place."
     >
       <div class="grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
-        <Stat value="200+ palette components" label="across 20 categories" />
-        <Stat value="174" label="built-in logic blocks, plus generated component blocks" />
-        <Stat value="1,000+ component methods" label="ready to call" />
+        <Stat value="200+ components" label="across 20 categories" />
+        <Stat value="174 blocks" label="plus generated blocks for every component" />
+        <Stat value="1,000+ functions" label="ready to call" />
         <Stat value="700+ events" label="to handle" />
       </div>
 
@@ -117,7 +120,7 @@ const faq = [
         <div>
           <p class="text-lg leading-relaxed">
             When a block is tedious to assemble, ask Kodular AI to wire it. The reply renders the
-            generated blocks in the chat — drag them into the canvas, then edit every field yourself.
+            generated blocks in the chat. Drag them into the canvas, then edit every field yourself.
           </p>
           <ul class="mt-6 space-y-3">
             {[
@@ -136,14 +139,14 @@ const faq = [
         <div class="overflow-hidden rounded-md border border-hairline bg-white">
           <img
             src={`${B}images/creator/real/hero-habit-blocks.jpg`}
-            alt="Kodular Creator Blocks editor showing the habit tracker logic the AI wrote: initializing the streak from TinyDB and wiring the Done and Reset buttons"
+            alt="Kodular Creator Blocks editor showing the habit tracker's DoneButton Click handler. It increments the streak, stores it in TinyDB, updates the history list with a formatted date, and refreshes the streak label."
             class="w-full"
-            width="2560"
-            height="1568"
+            width="860"
+            height="720"
             loading="lazy"
           />
           <p class="border-t border-hairline px-5 py-4 text-sm text-muted">
-            The blocks the AI wrote are real blocks — open them, read them, change them.
+            The blocks the AI wrote are real blocks. Open them, read them, change them.
           </p>
         </div>
       </div>

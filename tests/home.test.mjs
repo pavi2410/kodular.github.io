@@ -68,7 +68,7 @@ test("deep dives follow the journey and gallery, outcome before method", () => {
 
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
-  for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "ten ad networks"]) {
+  for (const claim of ["200+ components", "174 blocks", "1,000+ functions", "700+", "44 advertising components", "ten ad networks"]) {
     assert.match(text, new RegExp(claim.replace("+", "\\+")), `missing ${claim}`);
   }
 });

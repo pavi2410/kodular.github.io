@@ -32,7 +32,7 @@ Kodular is the native Android app builder where AI gets you started and visual b
 ## Capabilities and Constraints
 
 - Native **Android** only. Never claim iOS.
-- 200+ palette components, 174 block definitions, 1,000+ component methods, 700+ events, and 18 builder languages.
+- 200+ components, 174 blocks, 1,000+ functions, 700+ events, and 18 builder languages.
 - Kodular AI: 23 tools across Advise, Edit, and Plan modes. Plan Mode is Max-only and orchestrates up to 5 screens in parallel.
 - Kodular AI is open to all accounts.
 - Free: 100 AI credits per month, 10 projects, 10MB assets, 5 extensions. Pro: 500 credits, unlimited projects/assets/extensions. Max: 2,000 / 5,000 / 10,000 credits, Monetize, Plan Mode, and 44 advertising components across nine networks.
