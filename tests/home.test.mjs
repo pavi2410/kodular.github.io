@@ -2,17 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { htmlFor, textOf } from "./helpers.mjs";
 
-test("hero states the dual-path promise", () => {
+test("hero leads with the app outcome, methods second", () => {
   const html = htmlFor("/");
   const text = textOf(html);
-  assert.match(text, /Blocks or AI\. Same app\./);
-  assert.match(text, /Build it with blocks\. Or just ask\./);
+  assert.match(text, /Native Android app builder/);
+  assert.match(text, /Build your Android app\./);
+  assert.match(text, /publish to Google Play/);
+  assert.match(text, /Start building free/);
+  assert.doesNotMatch(text, /Build it with blocks\. Or just ask\./);
+  assert.doesNotMatch(text, /Blocks or AI\. Same app\./);
   assert.equal((html.match(/href="https:\/\/creator\.kodular\.io\/"/g) || []).length >= 2, true);
 });
 
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
-  for (const claim of ["200+ components", "174 block definitions", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {
+  for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {
     assert.match(text, new RegExp(claim.replace("+", "\\+")), `missing ${claim}`);
   }
 });

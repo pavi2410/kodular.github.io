@@ -1,5 +1,6 @@
 ---
 import { B } from "../../utils/base.js";
+import Icon from "../ui/Icon.astro";
 
 const creatorUrl = "https://creator.kodular.io/";
 ---
@@ -10,31 +11,31 @@ const creatorUrl = "https://creator.kodular.io/";
   <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1.05fr_1fr]">
     <div class="animate-reveal">
       <p class="text-sm font-semibold text-primary-500">
-        Blocks or AI. Same app.
+        Native Android app builder
       </p>
       <h1 class="hero-display mt-5 font-bold text-balance">
-        Build it with blocks. Or just ask.
+        Build your Android app.
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        Kodular is the app builder where visual logic and AI share one project — prompt a screen,
-        then open the blocks and see exactly what happened.
+        Describe it to AI, wire it with blocks, test it live, and publish to Google Play —
+        all in one editable project. AI gets you started; blocks keep you in control.
       </p>
 
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-8">
         <a
           href={creatorUrl}
-          data-cta="ai"
-          class="btn-primary px-7 py-3 text-base"
+          data-cta="start"
+          class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"
         >
-          Start with AI
+          <Icon name="rocket" class="h-5 w-5" />
+          Start building free
         </a>
-        <a
-          href={creatorUrl}
-          data-cta="blocks"
-          class="btn-secondary px-7 py-3 text-base"
-        >
-          Start with blocks
-        </a>
+        <p class="mt-4 text-sm text-muted">
+          Prefer to start by hand?
+          <a href="/blocks" class="font-semibold text-primary-500">Open the block editor</a>
+          <span class="mx-1.5" aria-hidden="true">·</span>
+          <a href="/ai" class="font-semibold text-primary-500">See how AI builds</a>
+        </p>
       </div>
     </div>
 
@@ -43,10 +44,12 @@ const creatorUrl = "https://creator.kodular.io/";
       <input class="sr-only" type="radio" name="hero-path" id="hero-blocks" />
 
       <div class="hero-switch mb-4 inline-flex rounded-md border border-hairline bg-white p-1">
-        <label for="hero-ai" class="cursor-pointer rounded px-4 py-1.5 text-sm font-medium text-muted">
+        <label for="hero-ai" class="inline-flex cursor-pointer items-center gap-1.5 rounded px-4 py-1.5 text-sm font-medium text-muted">
+          <Icon name="sparkles" class="h-4 w-4" />
           AI view
         </label>
-        <label for="hero-blocks" class="cursor-pointer rounded px-4 py-1.5 text-sm font-medium text-muted">
+        <label for="hero-blocks" class="inline-flex cursor-pointer items-center gap-1.5 rounded px-4 py-1.5 text-sm font-medium text-muted">
+          <Icon name="blocks" class="h-4 w-4" />
           Blocks view
         </label>
       </div>
@@ -56,7 +59,7 @@ const creatorUrl = "https://creator.kodular.io/";
           <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-m.jpg`} />
           <img
             src={`${B}images/creator/real/hero-habit-designer.jpg`}
-            alt="Kodular Creator Designer showing a real habit tracker app with streak counter, buttons, history list, component tree, and properties"
+            alt="Kodular Creator Designer showing the habit tracker phone preview beside the component tree and properties, with the Kodular AI conversation open showing the prompt and the blocks it wrote"
             class="w-full"
             width="1792"
             height="1505"
@@ -70,10 +73,10 @@ const creatorUrl = "https://creator.kodular.io/";
           <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-blocks-m.jpg`} />
           <img
             src={`${B}images/creator/real/hero-habit-blocks.jpg`}
-            alt="Kodular Creator Blocks editor showing the habit tracker logic for initializing the streak from TinyDB and updating labels and lists"
+            alt="Kodular Creator Blocks editor showing the habit tracker's history list initialization and Screen1 Initialize handler reading the streak from TinyDB and refreshing the label"
             class="w-full"
-            width="1894"
-            height="1443"
+            width="1792"
+            height="1505"
             loading="lazy"
           />
         </picture>
@@ -81,11 +84,11 @@ const creatorUrl = "https://creator.kodular.io/";
 
       <div class="hero-caption-ai absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
         <span class="h-2 w-2 rounded-full bg-primary-500"></span>
-        <span class="text-sm font-medium">Describe it — AI builds the screen</span>
+        <span class="text-sm font-medium">One project: describe it and AI builds the screen.</span>
       </div>
       <div class="hero-caption-blocks absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
         <span class="h-2 w-2 rounded-full bg-primary-500"></span>
-        <span class="text-sm font-medium">Drag AI blocks into the canvas</span>
+        <span class="text-sm font-medium">Same project: read and edit every block AI wrote.</span>
       </div>
     </div>
   </div>
