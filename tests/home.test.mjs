@@ -44,6 +44,17 @@ test("journey ends with a visual Publish step after Test live", () => {
   assert.match(html, /live-debug/);
 });
 
+test("what-you-can-build gallery shows existing app screenshots", () => {
+  const html = htmlFor("/");
+  const text = textOf(html);
+  assert.match(text, /What you can build\./);
+  for (const asset of ["hero-store-designer", "hero-event-designer"]) {
+    assert.match(html, new RegExp(asset), `missing gallery image ${asset}`);
+  }
+  assert.match(text, /A store catalog/);
+  assert.match(text, /An event check-in app/);
+});
+
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
   for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {

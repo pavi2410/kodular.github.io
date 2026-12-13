@@ -1,0 +1,66 @@
+---
+import { B } from "../../utils/base.js";
+import Section from "../shared/Section.astro";
+
+const apps = [
+  {
+    title: "A store catalog",
+    body: "Product categories, a searchable list, and a detail screen for every item.",
+    image: `${B}images/creator/real/hero-store-designer.jpg`,
+    imageM: `${B}images/creator/real/hero-store-designer-m.jpg`,
+    alt: "Kodular Creator Designer showing a store catalog app with product categories and a product list on the phone preview",
+    width: 2560,
+    height: 1568,
+  },
+  {
+    title: "An event check-in app",
+    body: "Name entry, QR scanning, and a live attendee list that saves as you go.",
+    image: `${B}images/creator/real/hero-event-designer.jpg`,
+    imageM: `${B}images/creator/real/hero-event-designer-m.jpg`,
+    alt: "Kodular Creator Designer showing the event check-in app: checked-in count, visitor name field, check-in and QR scan buttons, and attendee list beside the component tree",
+    width: 2560,
+    height: 1568,
+  },
+  {
+    title: "A habit tracker",
+    body: "Daily check-ins, a streak counter, and history stored on the device.",
+    image: `${B}images/creator/real/hero-habit-designer.jpg`,
+    imageM: `${B}images/creator/real/hero-habit-designer-m.jpg`,
+    alt: "Kodular Creator Designer showing the habit tracker phone preview beside the component tree and properties, with the Kodular AI conversation open showing the prompt and the blocks it wrote",
+    width: 1792,
+    height: 1505,
+  },
+];
+---
+
+<Section
+  tone="paper"
+  eyebrow="App ideas"
+  title="What you can build."
+  intro="Real projects, built screen by screen in Creator. Start from a sentence with Kodular AI or from a blank screen with blocks."
+>
+  <div class="grid gap-5 md:grid-cols-3">
+    {apps.map((app) => (
+      <article class="overflow-hidden rounded-lg border border-hairline bg-white">
+        <picture>
+          <source media="(max-width: 660px)" srcSet={app.imageM} />
+          <img
+            src={app.image}
+            alt={app.alt}
+            class="w-full border-b border-hairline"
+            width={app.width}
+            height={app.height}
+            loading="lazy"
+          />
+        </picture>
+        <div class="p-6">
+          <h3 class="text-lg font-semibold">{app.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{app.body}</p>
+          <a href="/ai" class="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600">
+            Build something like this <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>
