@@ -34,6 +34,16 @@ test("journey orders Describe before Refine and keeps both demo videos", () => {
   assert.match(html, /hero-blocks-logic/);
 });
 
+test("journey ends with a visual Publish step after Test live", () => {
+  const html = htmlFor("/");
+  const text = textOf(html);
+  assert.match(text, /Test it live\./);
+  assert.match(text, /Publish to Google Play\./);
+  assert.equal(text.indexOf("Test it live.") < text.indexOf("Publish to Google Play."), true);
+  assert.match(html, /blocks-ship\.jpg/);
+  assert.match(html, /live-debug/);
+});
+
 test("capability numbers are present", () => {
   const text = textOf(htmlFor("/"));
   for (const claim of ["200+ components", "174 built-in logic blocks", "1,000+", "700+", "44 advertising components", "nine ad networks"]) {

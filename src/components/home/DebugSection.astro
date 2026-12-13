@@ -1,45 +1,43 @@
 ---
-import { B } from "../../utils/base.js";
+import DemoVideo from "../media/DemoVideo.astro";
+import Icon from "../ui/Icon.astro";
+import { DEMOS } from "../../data/demos.js";
 
 const reads = [
-  "Live variables while the app runs",
-  "Current component properties",
-  "Recent app logs",
-  "The Designer preview and layout",
+  { icon: "variable" as const, label: "Live variables while the app runs" },
+  { icon: "sliders" as const, label: "Current component properties" },
+  { icon: "scroll" as const, label: "Recent app logs" },
+  { icon: "eye" as const, label: "The Designer preview and layout" },
 ];
 ---
 
 <section class="section-y bg-white">
   <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
     <div class="order-2 lg:order-1">
-      <div class="overflow-hidden rounded-md border border-hairline bg-white">
-        <picture>
-          <source media="(max-width: 660px)" srcSet={`${B}videos/posters/debug-m.jpg`} />
-          <img
-            src={`${B}videos/posters/debug.jpg`}
-            alt="Kodular AI in Creator reading live app state in the habit tracker — the chat sees variables, properties, and logs alongside the Designer screen and explains what is happening in the running app"
-            class="w-full"
-            width="2560"
-            height="1440"
-            loading="lazy"
-          />
-        </picture>
-      </div>
+      <DemoVideo
+        src={DEMOS.liveDebug.src}
+        webm={DEMOS.liveDebug.webm}
+        poster={DEMOS.liveDebug.poster}
+        posterM={DEMOS.liveDebug.posterM}
+        alt="Kodular Creator with the Habit Tracker running in the Designer preview. A prompt asks why the streak still reads 0 days, and Kodular AI streams an answer from live reads: global streak and history, the StreakLabel property, and recent logs"
+        caption="Ask what the running app is doing. AI reads the live state and explains it."
+      />
     </div>
 
     <div class="order-1 lg:order-2">
-      <p class="text-sm font-semibold text-primary-500">See it live</p>
-      <h2 class="section-display mt-5 font-bold text-balance">Understand your app while it runs.</h2>
+      <p class="text-sm font-semibold text-primary-500">Step 3 of 4</p>
+      <h2 class="section-display mt-5 font-bold text-balance">Test it live.</h2>
       <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-        Connect the Companion and Kodular AI can follow along in the live app — reading live
-        variables, properties, and logs, and looking at the current Designer screen — so you can
-        see exactly what is happening instead of guessing from screenshots.
+        Run the app on your phone while you build it. Connect the Companion and Kodular AI can
+        follow along in the live app. It reads live variables, properties, and logs, and looks
+        at the current Designer screen. You see what is happening instead of guessing from
+        screenshots.
       </p>
       <ul class="mt-7 space-y-4">
         {reads.map((item) => (
-          <li class="flex gap-3 text-ink">
-            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-500"></span>
-            <span class="leading-relaxed">{item}</span>
+          <li class="flex items-start gap-3 text-ink">
+            <Icon name={item.icon} class="mt-0.5 h-5 w-5 shrink-0 text-primary-500" />
+            <span class="leading-relaxed">{item.label}</span>
           </li>
         ))}
       </ul>

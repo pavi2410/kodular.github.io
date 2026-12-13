@@ -1,34 +1,55 @@
 ---
+import { B } from "../../utils/base.js";
 import Section from "../shared/Section.astro";
+import Icon from "../ui/Icon.astro";
 
 const steps = [
   {
     title: "Build",
-    body: "Compile a native Android app straight from your project — no separate build pipeline to assemble.",
+    icon: "hammer" as const,
+    body: "Compile a native Android app straight from your project. No separate build pipeline to assemble.",
+  },
+  {
+    title: "Test",
+    icon: "smartphone" as const,
+    body: "Preview changes on your phone with the Companion. Screens back up automatically, and you can restore any version.",
   },
   {
     title: "Publish",
+    icon: "rocket" as const,
     body: "Ship to Google Play when the app is ready, with the same project you designed and tested.",
-  },
-  {
-    title: "Test, then publish",
-    body: "Preview every change on your device with the Companion before you ship. Screens are backed up automatically, so you can restore an earlier version — with a summary of what changed — any time.",
   },
 ];
 ---
 
 <Section
   tone="white"
-  eyebrow="Ship it"
-  title="From idea to the Play Store."
-  intro="Design, test, and publish in one place — with automatic backups along the way."
+  eyebrow="Step 4 of 4"
+  title="Publish to Google Play."
+  intro="Compile a native Android app from the same project you designed and tested — no separate codebase to maintain."
 >
   <div class="grid gap-5 md:grid-cols-3">
     {steps.map((step) => (
       <article class="rounded-lg border border-hairline bg-paper p-7">
-        <h3 class="text-xl font-semibold">{step.title}</h3>
+        <Icon name={step.icon} class="h-6 w-6 text-primary-500" />
+        <h3 class="mt-4 text-xl font-semibold">{step.title}</h3>
         <p class="mt-3 leading-relaxed text-muted">{step.body}</p>
       </article>
     ))}
+  </div>
+
+  <div class="mt-8 overflow-hidden rounded-md border border-hairline bg-white">
+    <img
+      src={`${B}videos/posters/blocks-ship.jpg`}
+      alt="Kodular Creator export dialog offering an Android app download by QR code and recommending an Android App Bundle for Google Play"
+      class="w-full"
+      width="1280"
+      height="784"
+      loading="lazy"
+    />
+    <p class="border-t border-hairline px-5 py-4 text-sm text-muted">
+      Build in Creator, install a test build by QR code, or export the Android App Bundle for
+      Google Play.
+    </p>
   </div>
 </Section>
