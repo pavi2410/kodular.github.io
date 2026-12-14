@@ -1,6 +1,9 @@
 ---
-import { FREE, PRO, MAX_VARIANTS } from "../../data/plans.js";
+import { FREE, PRO, MAX_VARIANTS, planHref } from "../../data/plans.js";
 import CreditMessages from "../ui/CreditMessages.astro";
+import Icon from "../ui/Icon.astro";
+
+const creatorUrl = "https://creator.kodular.io/";
 
 const max = MAX_VARIANTS[0];
 
@@ -12,7 +15,7 @@ const plans = [
     creditsLabel: `${FREE.credits} AI credits / month`,
     messages: FREE.messages,
     note: "10 projects · 10MB assets · 5 extensions",
-    href: "/pricing",
+    href: creatorUrl,
     featured: false,
   },
   {
@@ -22,7 +25,7 @@ const plans = [
     creditsLabel: `${PRO.credits} AI credits / month`,
     messages: PRO.messages,
     note: `or €${PRO.price.monthly}/mo billed monthly`,
-    href: "/pricing",
+    href: planHref(PRO.key),
     featured: false,
   },
   {
@@ -32,7 +35,7 @@ const plans = [
     creditsLabel: `${max.credits.toLocaleString("en-US")} AI credits / month`,
     messages: max.messages,
     note: `or €${max.price.monthly}/mo billed monthly`,
-    href: "/pricing",
+    href: planHref(max.key),
     featured: true,
   },
 ];
@@ -71,13 +74,13 @@ const plans = [
           <a
             href={plan.href}
             class:list={[
-              "mt-6 rounded-md px-5 py-2.5 text-center text-sm font-semibold transition",
+              "mt-6 inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition",
               plan.featured
                 ? "bg-primary-500 text-white hover:bg-primary-600"
                 : "border border-hairline text-ink hover:border-primary-500 hover:text-primary-500",
             ]}
           >
-            {plan.name === "Free" ? "Start free" : `See ${plan.name}`}
+            <Icon name={plan.featured ? "rocket" : "arrow"} class="h-4 w-4" />{" "}{plan.name === "Free" ? "Start free" : `See ${plan.name}`}
           </a>
         </article>
       ))}

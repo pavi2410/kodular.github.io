@@ -1,4 +1,5 @@
 ---
+import { B } from "../utils/base.js";
 import Head from '../components/head.html';
 import Styles from '../components/styles.html';
 import Nav from '../components/shared/Navbar.astro';
@@ -19,7 +20,7 @@ const { title, description, path } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png" href="/favicon.ico" />
+		<link rel="icon" type="image/x-icon" href={`${B}favicon.ico`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title} | Kodular</title>
 		<meta name="description" content={description} />
@@ -30,6 +31,27 @@ const { title, description, path } = Astro.props;
 		{path && <link rel="canonical" href={`https://www.kodular.io${path}`} />}
 		<Head />
 		<Styles />
+		{import.meta.env.PROD && (
+			<script type="text/javascript" src="//cdn.cookie-script.com/s/5ff993dd8bf480d77a38d301fa6e1950.js"></script>
+		)}
+		{B !== "/" && (
+			<script is:inline define:vars={{ B }}>
+				// Behind a path-prefix proxy: route internal-link clicks through the base.
+				// B always ends with '/', so strip it before joining the root-relative href.
+				document.addEventListener(
+					"click",
+					(e) => {
+						const a = e.target.closest && e.target.closest('a[href^="/"]');
+						if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+						const href = a.getAttribute("href");
+						if (href.startsWith(B)) return;
+						e.preventDefault();
+						location.href = B.slice(0, -1) + href;
+					},
+					true,
+				);
+			</script>
+		)}
 	</head>
 	<body class="font-sans text-ink antialiased">
 		<Nav />

@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { B } from "../utils/base.js";
+
+// Side-by-side audit demo: LEFT = current revamp styles, RIGHT = Creator-flat variants.
+// Nothing here ships to production nav; this page exists only for visual comparison.
+const creatorUrl = "https://creator.kodular.io/";
+---
+
+<Layout title="Style compare (audit demo)" description="Side-by-side comparison of current marketing styles vs Creator-flat styles.">
+  <main class="mx-auto max-w-7xl px-6 pb-24 pt-28">
+    <p class="text-sm font-semibold text-primary-500">Audit demo: not for shipping</p>
+    <h1 class="hero-display mt-4 font-bold text-balance">Current pills vs Creator-flat</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+      Left column: today's revamp (pill buttons, glow shadows, tracked eyebrows, Jost faux-bold).
+      Right column: Creator idiom (flat 4 to 10px shapes, hairline borders, sentence-case labels, real Jost 600/700).
+      Hover the buttons and toggle the hero switch to feel the difference.
+    </p>
+
+    <!-- F2: buttons -->
+    <section class="mt-16">
+      <h2 class="section-display font-bold">F2 · Buttons</h2>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-3xl border border-hairline bg-paper p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Current</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href={creatorUrl} class="btn-primary px-7 py-3 text-base">Start with AI</a>
+            <a href={creatorUrl} class="btn-secondary px-7 py-3 text-base">Start with blocks</a>
+          </div>
+          <p class="mt-4 text-sm text-muted">9999px pills · purple glow shadow · hover lifts</p>
+        </div>
+        <div class="rounded-lg border border-hairline bg-white p-8">
+          <p class="text-xs font-semibold text-muted">Creator-flat</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href={creatorUrl} class="flat-btn-primary">Start with AI</a>
+            <a href={creatorUrl} class="flat-btn-secondary">Start with blocks</a>
+          </div>
+          <p class="mt-4 text-sm text-muted">6px radius · flat primary fill · 1px hairline secondary · no lift/glow</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F1: typography -->
+    <section class="mt-16">
+      <h2 class="section-display font-bold">F1 · Headings &amp; eyebrows (F4)</h2>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-3xl border border-hairline bg-paper p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Current</p>
+          <p class="mt-5 text-sm font-semibold text-primary-500">Blocks or AI. Same app.</p>
+          <p class="hero-display mt-3 font-bold">Build it with blocks. Or just ask.</p>
+          <p class="mt-4 text-sm text-muted">Tracked uppercase eyebrow · Jost 600/700 requested, browser-synthesized from 400/500</p>
+        </div>
+        <div class="rounded-lg border border-hairline bg-white p-8">
+          <p class="text-xs font-semibold text-muted">Creator-flat</p>
+          <p class="mt-5 text-sm font-semibold text-primary-500">Blocks or AI. Same app.</p>
+          <p class="hero-display mt-3 font-bold">Build it with blocks. Or just ask.</p>
+          <p class="mt-4 text-sm text-muted">Sentence-case purple label (Creator idiom) · real Jost 700 loaded below for this demo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F3: PathBadge -->
+    <section class="mt-16">
+      <h2 class="section-display font-bold">F3 · AI vs Blocks badges</h2>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-3xl border border-hairline bg-paper p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Current</p>
+          <div class="mt-5 flex gap-3">
+            <span class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-xs font-semibold text-primary-500">Kodular AI</span>
+            <span class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-xs font-semibold text-primary-500">Blocks</span>
+          </div>
+          <p class="mt-4 text-sm text-muted">Identical mono-purple pills. The two doors look the same.</p>
+        </div>
+        <div class="rounded-lg border border-hairline bg-white p-8">
+          <p class="text-xs font-semibold text-muted">Creator-flat</p>
+          <div class="mt-5 flex gap-3">
+            <span class="flat-badge-ai">✦ Kodular AI</span>
+            <span class="flat-badge-blocks">▦ Blocks</span>
+          </div>
+          <p class="mt-4 text-sm text-muted">Lavender AI tint (Creator chat) vs neutral blocks · differentiated by icon + tint, still purple family</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F2/F6: cards and screenshots -->
+    <section class="mt-16">
+      <h2 class="section-display font-bold">F6 · Screenshot cards</h2>
+      <p class="mt-3 max-w-3xl text-muted">Same real capture, two frames. Right side also shows a legible crop direction: show the AI chat larger instead of the whole 2560px canvas.</p>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="img-frame img-solid overflow-hidden rounded-3xl">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-m.jpg`} />
+            <img src={`${B}images/creator/real/hero-habit-designer.jpg`} alt="Current framimg: full Creator canvas shrunk into a rounded card" class="w-full" width="2560" height="1568" loading="lazy" />
+          </picture>
+        </div>
+        <div class="img-frame img-solid overflow-hidden rounded-lg">
+          <div class="crop-zoom">
+            <img src={`${B}images/creator/real/hero-habit-designer.jpg`} alt="Creator-flat direction: tighter crop on the AI chat so changes stay readable" width="2560" height="1568" loading="lazy" />
+          </div>
+          <p class="border-t border-hairline px-5 py-3 text-sm text-muted">Crop direction: AI chat legible · Creator header cropped by design, not by accident</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F5: legacy vs tokenized -->
+    <section class="mt-16">
+      <h2 class="section-display font-bold">F5 · Legacy tints</h2>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-3xl border border-hairline bg-paper p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Legacy (about/team today)</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <span class="inline-block rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-600">primary-50: undefined, renders transparent</span>
+            <span class="inline-block rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-600">primary-100: undefined</span>
+            <span class="inline-block rounded-full bg-primary-200 px-3 py-1 text-sm font-medium text-primary-600">primary-200: undefined</span>
+          </div>
+        </div>
+        <div class="rounded-lg border border-hairline bg-white p-8">
+          <p class="text-xs font-semibold text-muted">Tokenized replacement</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <span class="inline-block rounded-md bg-primary-500/10 px-3 py-1 text-sm font-medium text-primary-500">primary @10%</span>
+            <span class="inline-block rounded-md bg-primary-500/20 px-3 py-1 text-sm font-medium text-primary-500">primary @20%</span>
+            <span class="inline-block rounded-md bg-primary-500/30 px-3 py-1 text-sm font-medium text-primary-500">primary @30%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="mt-16 text-sm text-muted">Demo styles are scoped to this page (<code>flat-*</code> classes plus a 600/700 Jost load). Production files unchanged.</p>
+  </main>
+</Layout>
+
+<style>
+  /* Creator-flat variants (demo only) */
+  .flat-btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 6px; background: var(--color-primary-500); color: #fff;
+    font-weight: 600; font-size: 1rem; padding: 0.75rem 1.75rem;
+    transition: background-color 150ms ease;
+  }
+  .flat-btn-primary:hover { background: var(--color-primary-600); }
+  .flat-btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 6px; border: 1px solid #ddd; background: #fff; color: var(--color-primary-500);
+    font-weight: 600; font-size: 1rem; padding: 0.75rem 1.75rem;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .flat-btn-secondary:hover { background: #f3efff; border-color: var(--color-primary-500); }
+  .flat-badge-ai {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    border-radius: 6px; border: 1px solid #cfc4f2; background: #efeaff;
+    color: var(--color-primary-500); padding: 0.25rem 0.7rem;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .flat-badge-blocks {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    border-radius: 6px; border: 1px solid #ddd; background: #fff;
+    color: #444; padding: 0.25rem 0.7rem;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .crop-zoom { overflow: hidden; aspect-ratio: 16 / 10; }
+  .crop-zoom img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 72% 38%;
+    transform: scale(1.9); transform-origin: 72% 38%;
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&display=swap" rel="stylesheet" />

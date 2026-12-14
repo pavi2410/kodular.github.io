@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FREE, PRO, MAX_VARIANTS, TOPUP_PACKS, PRICING_HREF } from "../src/data/plans.js";
+import { FREE, PRO, MAX_VARIANTS, TOPUP_PACKS, PRICING_HREF, planHref } from "../src/data/plans.js";
 
 test("free plan mirrors tier-config", () => {
   assert.equal(FREE.credits, 100);
@@ -38,6 +38,43 @@ test("top-up packs are exact", () => {
   ]);
 });
 
-test("paid CTA target has no plan query", () => {
+test("features mirror My-Kodular tier-config gates", () => {
+  assert.deepEqual(FREE.features, {
+    hideAds: false,
+    monetizationComponents: false,
+    monetizationExtensions: false,
+    planMode: false,
+    topUps: false,
+  });
+  for (const plan of [PRO, ...MAX_VARIANTS]) {
+    assert.equal(plan.features.hideAds, true);
+  }
+  assert.deepEqual(PRO.features, {
+    hideAds: true,
+    monetizationComponents: false,
+    monetizationExtensions: false,
+    planMode: false,
+    topUps: true,
+  });
+  for (const plan of MAX_VARIANTS) {
+    assert.deepEqual(plan.features, {
+      hideAds: true,
+      monetizationComponents: true,
+      monetizationExtensions: true,
+      planMode: true,
+      topUps: true,
+    });
+    assert.deepEqual(plan.limits, { projects: "Unlimited", assets: "Unlimited", extensions: "Unlimited" });
+    assert.equal(plan.backups, "every 1h, kept 30 days");
+  }
+  assert.equal(FREE.backups, "every 24h, kept 7 days");
+  assert.equal(PRO.backups, "every 24h, kept 30 days");
+  assert.equal(PRO.limits.projects, "Unlimited");
+});
+
+test("paid CTAs deep-link to My-Kodular premium with the plan preselected", () => {
   assert.equal(PRICING_HREF, "https://my.kodular.io/premium");
+  assert.equal(planHref("pro"), "https://my.kodular.io/premium?plan=pro-yearly");
+  assert.equal(planHref("max"), "https://my.kodular.io/premium?plan=max-yearly");
+  assert.equal(planHref("pro", "monthly"), "https://my.kodular.io/premium?plan=pro-monthly");
 });

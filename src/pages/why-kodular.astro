@@ -4,6 +4,7 @@ import Section from '../components/shared/Section.astro';
 import Faq from '../components/shared/Faq.astro';
 import Stat from '../components/ui/Stat.astro';
 import { COMPARISON } from '../data/comparison.js';
+import Icon from '../components/ui/Icon.astro';
 
 const creatorUrl = 'https://creator.kodular.io/';
 
@@ -46,19 +47,21 @@ const faq = [
         </h1>
         <p class="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted">
           Most tools make you choose: AI or visual editing, speed or control. Kodular builds native
-          Android apps with both — and keeps the result in one project you can always open.
+          Android apps with both, and keeps the result in one project you can always open.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a
             href={creatorUrl}
-            class="btn-primary px-7 py-3 text-base"
+            class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"
           >
+            <Icon name="rocket" class="h-5 w-5" />
             Start free
           </a>
           <a
             href="/pricing"
-            class="btn-secondary px-7 py-3 text-base"
+            class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"
           >
+            <Icon name="tag" class="h-5 w-5" />
             See pricing
           </a>
         </div>

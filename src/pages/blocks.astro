@@ -34,14 +34,14 @@ const faq = [
 ---
 
 <Layout
-  title="Blocks and extensions"
+  title="Blocks"
   description="Build Android app logic with visual blocks, 200+ components, extensions, and live testing in Kodular."
   path="/blocks"
 >
   <main>
     <section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
       <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <PathBadge path="blocks" />
           <h1 class="hero-display mt-5 font-bold text-balance">Logic you can see.</h1>
@@ -67,7 +67,7 @@ const faq = [
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+        <div class="img-frame img-solid overflow-hidden rounded-md">
           <picture>
             <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-blocks-page-m.jpg`} />
             <img
@@ -90,10 +90,10 @@ const faq = [
       intro="The block editor is backed by a large component catalog and generated blocks for every component you place."
     >
       <div class="grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
+        <Stat value="1,200+ properties" label="to set on every component" />
         <Stat value="200+ components" label="across 20 categories" />
         <Stat value="174 blocks" label="plus generated blocks for every component" />
-        <Stat value="1,000+ functions" label="ready to call" />
-        <Stat value="700+ events" label="to handle" />
+        <Stat value="1,000+ functions" label="ready to call, plus 700+ events to handle" />
       </div>
 
       <div class="mt-10 grid gap-5 md:grid-cols-3">
@@ -136,7 +136,7 @@ const faq = [
           </ul>
         </div>
 
-        <div class="overflow-hidden rounded-md border border-hairline bg-white">
+        <div class="img-frame img-solid overflow-hidden rounded-md">
           <img
             src={`${B}images/creator/real/hero-habit-blocks.jpg`}
             alt="Kodular Creator Blocks editor showing the habit tracker's DoneButton Click handler. It increments the streak, stores it in TinyDB, updates the history list with a formatted date, and refreshes the streak label."

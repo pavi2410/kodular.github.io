@@ -1,4 +1,6 @@
 ---
+import Icon from "../ui/Icon.astro";
+
 const creatorUrl = "https://creator.kodular.io/";
 ---
 
@@ -12,14 +14,16 @@ const creatorUrl = "https://creator.kodular.io/";
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a
         href={creatorUrl}
-        class="rounded-md bg-white px-7 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-500/10"
+        class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-7 py-3 text-base font-semibold text-primary-600 transition hover:bg-ai-tint"
       >
+        <Icon name="rocket" class="h-5 w-5" />
         Start free
       </a>
       <a
         href="/pricing"
-        class="rounded-md border border-white/30 px-7 py-3 text-base font-semibold text-white transition hover:bg-white/10"
+        class="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-7 py-3 text-base font-semibold text-white transition hover:bg-white/10"
       >
+        <Icon name="tag" class="h-5 w-5" />
         See pricing
       </a>
     </div>

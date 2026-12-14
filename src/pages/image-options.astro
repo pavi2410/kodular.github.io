@@ -1,0 +1,87 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { B } from "../utils/base.js";
+import meta from "../data/image-options.json";
+
+// Audit demo: 10 reviewer candidates per Creator placeholder, shown in the slot's
+// real frame next to the current image. Nothing here ships to production nav.
+const S = (p: string) => `${B}images/creator/options/${p}`;
+
+const SLOTS: { id: string; title: string; where: string; frame: string; current: string; currentAlt: string; story: string }[] = [
+  { id: "blocks-page", title: "Blocks page hero", where: "blocks.astro hero", frame: "fullwin", current: "images/creator/real/hero-blocks-page.jpg", currentAlt: "Current: blocks page, clusters small in a large canvas", story: "Logic you can see. — the canvas must not drown the blocks." },
+  { id: "blocks-small", title: "Blocks page lower card", where: "blocks.astro lower", frame: "small", current: "images/creator/real/hero-habit-blocks.jpg", currentAlt: "Current: streak handler, small card", story: "Small card image (860×720 slot) — one handler, legible at small size." },
+  { id: "features-hero", title: "Features hero", where: "features.astro", frame: "fullwin", current: "images/creator/real/hero-habit-designer-alt.jpg", currentAlt: "Current: habit designer full window", story: "A complete app platform — full Designer reads as the product." },
+  { id: "features-build", title: "Features — block editor", where: "features.astro", frame: "wide169", current: "videos/posters/features-build.jpg", currentAlt: "Current: tiny block clusters in dotted canvas", story: "Block editor section — wired logic must fill the 16:9 frame." },
+  { id: "features-test", title: "Features — live test / debug", where: "features.astro", frame: "wide169", current: "videos/posters/debug-test.jpg", currentAlt: "Current: AI chat explaining a live bug beside phone", story: "Test it live — AI reading the running app, or designer state." },
+  { id: "features-ship", title: "Features — ship / export", where: "features.astro", frame: "fullwin", current: "videos/posters/blocks-ship.jpg", currentAlt: "Current: old export dialog with QR code", story: "Ship it — a finished project ready to build/publish; export dialog if reachable." },
+  { id: "poster-prompt-ai", title: "AI page hero poster", where: "ai.astro DemoVideo", frame: "wide169", current: "videos/posters/prompt-ai.jpg", currentAlt: "Current: mid-animation frame, blank phone, tiny chat", story: "Describe the app. Kodular builds it. — prompt to building list to screen. 16:9 object-cover." },
+  { id: "poster-chat-blocks", title: "Chat-to-blocks poster", where: "ai.astro DemoVideo", frame: "wide169", current: "videos/posters/chat-blocks.jpg", currentAlt: "Current: blocks canvas with small chat card", story: "Drag rendered blocks from chat into canvas, landing editable. 16:9." },
+  { id: "poster-review", title: "Review-before-apply poster", where: "ai.astro DemoVideo", frame: "wide169", current: "videos/posters/review.jpg", currentAlt: "Current: blank phone, tiny review card corner", story: "Grouped Added/Changed awaiting Apply; nothing lands until applied. 16:9." },
+  { id: "poster-plan", title: "Plan Mode poster", where: "ai.astro DemoVideo", frame: "wide169", current: "videos/posters/plan.jpg", currentAlt: "Current: blank phone, small plan card", story: "One approval, screens build in parallel (Max). 16:9." },
+  { id: "poster-debug", title: "Live debug poster", where: "ai.astro + home DebugSection", frame: "wide169", current: "videos/posters/debug.jpg", currentAlt: "Current: staged window with live-read chat", story: "Read the app, not a screenshot — AI reads live variables/logs. 16:9." },
+  { id: "poster-visual", title: "Visual read poster", where: "DEMOS.visualRead (data)", frame: "wide169", current: "videos/posters/visual.jpg", currentAlt: "Current: phone + chat", story: "AI inspects the preview and names what it sees. 16:9." },
+];
+
+const frameClass: Record<string, string> = {
+  wide169: "aspect-video w-full object-cover",
+  fullwin: "w-full",
+  small: "w-full",
+  hero: "w-full",
+};
+
+const KIND_LABEL: Record<string, string> = {
+  real: "REAL capture",
+  stageshow: "STAGESHOW rebuild",
+};
+---
+
+<Layout title="Creator image options (audit demo)" description="Ten reviewer-passed Creator screenshot options per placeholder, in the real slot frame.">
+  <main class="mx-auto max-w-7xl px-6 pb-24 pt-28">
+    <p class="text-sm font-semibold text-primary-500">Audit demo: not for shipping</p>
+    <h1 class="hero-display mt-4 font-bold text-balance">Creator image options · 10 per placeholder</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+      Each slot shows the current image first, then its 10 candidates in the same frame the slot renders in.
+      REAL = cropped from a fresh capture of the local Creator build. STAGESHOW = rebuilt still (the local build has
+      no OpenRouter key, so applied-changes / plan / review states cannot be produced live). Desktop crops only —
+      mobile <code>-m</code> variants follow the winner. Verdicts appear after the independent review pass.
+    </p>
+
+    <nav class="mt-8 flex flex-wrap gap-2" aria-label="Slots">
+      {SLOTS.map((s) => (
+        <a href={`#${s.id}`} class="rounded-md border border-hairline bg-white px-3 py-1.5 text-sm font-medium hover:border-primary-500 hover:text-primary-500">{s.title}</a>
+      ))}
+    </nav>
+
+    {SLOTS.map((slot) => {
+      const opts = meta[slot.id] ?? [];
+      return (
+        <section id={slot.id} class="mt-16 scroll-mt-28">
+          <h2 class="section-display font-bold">{slot.title}</h2>
+          <p class="mt-1 text-sm font-medium text-primary-500">{slot.where} · frame: {slot.frame === "wide169" ? "16:9 DemoVideo" : slot.frame}</p>
+          <p class="mt-2 max-w-3xl text-muted">{slot.story}</p>
+
+          <div class="mt-6 grid gap-6 lg:grid-cols-2">
+            <figure>
+              <div class="overflow-hidden rounded-md border-2 border-dashed border-hairline bg-white">
+                <img src={`${B}${slot.current}`} alt={slot.currentAlt} class={frameClass[slot.frame]} loading="lazy" />
+              </div>
+              <figcaption class="mt-2 text-sm text-muted"><strong class="text-ink">Current</strong> — {slot.currentAlt}</figcaption>
+            </figure>
+
+            {opts.map((o) => (
+              <figure>
+                <div class="overflow-hidden rounded-md border border-hairline bg-white">
+                  <img src={S(`${slot.id}/${slot.id}-${String(o.n).padStart(2, "0")}.jpg`)} alt={`${slot.title} option ${o.n}: ${o.note}`} class={frameClass[slot.frame]} loading="lazy" />
+                </div>
+                <figcaption class="mt-2 text-sm text-muted">
+                  <strong class="text-ink">Option {o.n}</strong> · {KIND_LABEL[o.source] ?? o.source} — {o.note}
+                  {o.verdict ? <span> · <strong>{o.verdict}</strong>{o.why ? ` — ${o.why}` : ""}</span> : <span> · <em>verdict pending</em></span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </main>
+</Layout>

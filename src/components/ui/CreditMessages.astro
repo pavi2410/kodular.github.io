@@ -1,0 +1,61 @@
+---
+export interface Props {
+  /** Visible credit amount, e.g. "100 AI credits / month". */
+  label: string;
+  /** Optimistic message estimate from My-Kodular pricing, e.g. "35". */
+  messages: string;
+}
+
+const { label, messages } = Astro.props;
+---
+
+<span class="credit-messages">
+  <span class="credit-messages__trigger" tabindex="0" aria-describedby={undefined}>{label}</span>
+  <span class="credit-messages__tip" role="tooltip">Approx. {messages} messages per month</span>
+</span>
+
+<style>
+  .credit-messages {
+    position: relative;
+    display: inline-block;
+  }
+
+  .credit-messages__trigger {
+    text-decoration: underline dotted var(--color-muted) 1px;
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  .credit-messages__trigger:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .credit-messages__tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    transform: translateX(-50%) translateY(2px);
+    z-index: 30;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .credit-messages:hover .credit-messages__tip,
+  .credit-messages:focus-within .credit-messages__tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>

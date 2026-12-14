@@ -1,7 +1,8 @@
 ---
-import { PRICING_HREF } from "../../data/plans.js";
+import { planHref } from "../../data/plans.js";
 import CreditMessages from "../ui/CreditMessages.astro";
 import CreditSelect from "../ui/CreditSelect.astro";
+import Icon from "../ui/Icon.astro";
 
 interface PlanPrice {
   monthly: string;
@@ -42,7 +43,14 @@ const shared = "flex flex-col rounded-lg border bg-white p-7";
   ]}
 >
   <div class="flex items-center justify-between gap-3">
-    <h2 class="text-lg font-semibold">{plan.label}</h2>
+    <h2 class="flex flex-wrap items-center gap-2 text-lg font-semibold">
+      {plan.label}
+      {kind !== "free" && (
+        <span class="billing-yearly-note rounded bg-primary-500/10 px-2.5 py-1 text-xs font-semibold text-primary-500">
+          2 months off
+        </span>
+      )}
+    </h2>
     {kind === "max" && (
       <span class="rounded bg-primary-500 px-2.5 py-1 text-xs font-semibold text-white">Recommended</span>
     )}
@@ -52,8 +60,8 @@ const shared = "flex flex-col rounded-lg border bg-white p-7";
     <div class="mt-5">
       <p class="flex items-baseline gap-1">
         <span class="text-4xl font-bold">€0</span>
-        <span class="text-sm text-muted">forever</span>
       </p>
+      <p class="mt-2 text-sm text-muted">forever</p>
       <p class="mt-2 text-sm text-muted">
         <CreditMessages label="100 AI credits / month" messages={plan.messages ?? ""} />
       </p>
@@ -126,13 +134,19 @@ const shared = "flex flex-col rounded-lg border bg-white p-7";
     </p>
   )}
 
+  {kind === "pro" && (
+    <p class="mt-6 text-sm font-semibold text-ink">Everything in Free, plus</p>
+  )}
+  {kind === "max" && (
+    <p class="mt-6 text-sm font-semibold text-ink">Everything in Pro, plus</p>
+  )}
+  {kind === "free" && <p class="mt-6 h-5 text-sm font-semibold" aria-hidden="true">&nbsp;</p>}
   <ul class="mt-6 space-y-2.5 text-sm text-muted">
     {kind === "free" && (
       <>
         <li>10 projects</li>
         <li>10MB assets</li>
         <li>5 extensions per project</li>
-        <li>Ads while building</li>
         <li>Backups every 24h, kept 7 days</li>
       </>
     )}
@@ -146,24 +160,26 @@ const shared = "flex flex-col rounded-lg border bg-white p-7";
     )}
     {kind === "max" && (
       <>
-        <li>Unlimited projects, assets, and extensions</li>
-        <li>No ads while building</li>
-        <li>Monetize: 44 advertising components across nine networks</li>
-        <li>Plan Mode and credit top-ups</li>
+        <li>Monetize: 44 advertising components across ten networks</li>
+        <li>Plan Mode</li>
         <li>Backups every 1h, kept 30 days</li>
       </>
     )}
   </ul>
 
+  <div class="mt-auto pt-7">
   <a
-    href={kind === "free" ? creatorUrl : PRICING_HREF}
+    href={kind === "free" ? creatorUrl : planHref(plan.key)}
+    data-plan-link={kind === "free" ? undefined : plan.key}
+    data-plan-cycle="yearly"
     class:list={[
-      "mt-7 rounded-md px-5 py-2.5 text-center text-sm font-semibold transition",
+      "inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition",
       kind === "max"
         ? "bg-primary-500 text-white hover:bg-primary-600"
         : "border border-hairline text-ink hover:border-primary-500 hover:text-primary-500",
     ]}
   >
-    {kind === "free" ? "Start free" : kind === "pro" ? "Choose Pro" : "Choose Max"}
+    <Icon name={kind === "free" ? "rocket" : "arrow"} class="h-4 w-4" />{" "}{kind === "free" ? "Start free" : kind === "pro" ? "Choose Pro" : "Choose Max"}
   </a>
+  </div>
 </article>

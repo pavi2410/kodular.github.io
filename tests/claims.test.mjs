@@ -21,5 +21,5 @@ test("required capability claims are present", () => {
   assert.match(home, /10MB/);
   assert.match(home, /native Android/);
   assert.match(home, /44 advertising components/);
-  assert.match(home, /nine ad networks/);
+  assert.match(home, /ten ad networks/);
 });

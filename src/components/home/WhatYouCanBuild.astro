@@ -41,18 +41,20 @@ const apps = [
 >
   <div class="grid gap-5 md:grid-cols-3">
     {apps.map((app) => (
-      <article class="overflow-hidden rounded-lg border border-hairline bg-white">
-        <picture>
-          <source media="(max-width: 660px)" srcSet={app.imageM} />
-          <img
-            src={app.image}
-            alt={app.alt}
-            class="w-full border-b border-hairline"
-            width={app.width}
-            height={app.height}
-            loading="lazy"
-          />
-        </picture>
+      <article class="img-frame img-solid overflow-hidden rounded-lg">
+        <div class="aspect-[2560/1568] overflow-hidden border-b border-hairline">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={app.imageM} />
+            <img
+              src={app.image}
+              alt={app.alt}
+              class="h-full w-full object-cover"
+              width={app.width}
+              height={app.height}
+              loading="lazy"
+            />
+          </picture>
+        </div>
         <div class="p-6">
           <h3 class="text-lg font-semibold">{app.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{app.body}</p>

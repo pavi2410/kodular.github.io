@@ -81,7 +81,7 @@ test("proof reuses the about-page figures", () => {
 });
 
 test("home has six FAQ items", () => {
-  assert.equal((htmlFor("/").match(/<details/g) || []).length, 6);
+  assert.equal((htmlFor("/").match(/faq-item border-b/g) || []).length, 6);
 });
 
 test("home does not leak retired copy", () => {

@@ -1,0 +1,101 @@
+---
+export interface Props {
+  value: string;
+  /** Optional message-equivalent tooltip, e.g. "Approx. 35 messages per month". */
+  tooltip?: string;
+  /** Suppress the Included check icon (used for the Development group). */
+  noCheck?: boolean;
+}
+
+const { value, tooltip, noCheck = false } = Astro.props;
+const isIncluded =
+  value === "Included" ||
+  value === "Allowed" ||
+  value === "Unlimited" ||
+  value === "Hidden" ||
+  value === "kept 30 days" ||
+  value === "every 24h, kept 30 days" ||
+  value === "every 1h, kept 30 days";
+const isExcluded = value === "Not included";
+const backupMatch = value.match(/^(.*?)(kept 30 days)$/);
+---
+
+{backupMatch ? (
+  <span class="inline-flex items-center gap-1.5">
+    {!noCheck && (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0 text-primary-600" aria-hidden="true">
+        <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    )}
+    <span class="text-muted">{backupMatch[1]}</span><span class="font-semibold text-primary-600">{backupMatch[2]}</span>
+  </span>
+) : isIncluded ? (
+  <span class="inline-flex items-center gap-1.5 font-semibold text-primary-600">
+    {!noCheck && (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+        <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    )}
+    {value}
+  </span>
+) : isExcluded ? (
+  <span class="inline-flex items-center gap-1.5 text-muted">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+    {value}
+  </span>
+) : tooltip ? (
+  <span class="cell-tipwrap">
+    <span class="cell-tipwrap__trigger text-muted" tabindex="0">{value}</span>
+    <span class="cell-tipwrap__tip" role="tooltip">{tooltip}</span>
+  </span>
+) : (
+  <span class="text-muted">{value}</span>
+)}
+
+<style>
+  .cell-tipwrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .cell-tipwrap__trigger {
+    text-decoration: underline dotted var(--color-muted) 1px;
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  .cell-tipwrap__trigger:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .cell-tipwrap__tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    transform: translateX(-50%) translateY(2px);
+    z-index: 30;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .cell-tipwrap:hover .cell-tipwrap__tip,
+  .cell-tipwrap:focus-within .cell-tipwrap__tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>

@@ -54,32 +54,34 @@ const creatorUrl = "https://creator.kodular.io/";
         </label>
       </div>
 
-      <div class="hero-panel hero-panel-ai overflow-hidden rounded-md border border-hairline bg-white">
-        <picture>
-          <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-m.jpg`} />
-          <img
-            src={`${B}images/creator/real/hero-habit-designer.jpg`}
-            alt="Kodular Creator Designer showing the habit tracker phone preview beside the component tree and properties, with the Kodular AI conversation open showing the prompt and the blocks it wrote"
-            class="w-full"
-            width="1792"
-            height="1505"
-            loading="eager"
-          />
-        </picture>
-      </div>
+      <div class="hero-stack">
+        <div class="hero-panel hero-panel-ai img-frame img-solid overflow-hidden rounded-md">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-m.jpg`} />
+            <img
+              src={`${B}images/creator/real/hero-habit-designer.jpg`}
+              alt="Kodular Creator Designer showing the habit tracker phone preview beside the component tree and properties, with the Kodular AI conversation open showing the prompt and the blocks it wrote"
+              class="w-full"
+              width="1792"
+              height="1505"
+              loading="eager"
+            />
+          </picture>
+        </div>
 
-      <div class="hero-panel hero-panel-blocks overflow-hidden rounded-md border border-hairline bg-white">
-        <picture>
-          <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-blocks-m.jpg`} />
-          <img
-            src={`${B}images/creator/real/hero-habit-blocks.jpg`}
-            alt="Kodular Creator Blocks editor showing the habit tracker's history list initialization and Screen1 Initialize handler reading the streak from TinyDB and refreshing the label"
-            class="w-full"
-            width="1792"
-            height="1505"
-            loading="lazy"
-          />
-        </picture>
+        <div class="hero-panel hero-panel-blocks img-frame img-solid overflow-hidden rounded-md" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-blocks-m.jpg`} />
+            <img
+              src={`${B}images/creator/real/hero-habit-blocks.jpg`}
+              alt=""
+              class="w-full"
+              width="1792"
+              height="1505"
+              loading="lazy"
+            />
+          </picture>
+        </div>
       </div>
 
       <div class="hero-caption-ai absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
@@ -95,22 +97,77 @@ const creatorUrl = "https://creator.kodular.io/";
 </section>
 
 <style>
-  .hero-panel-blocks,
+  /* Panels crossfade instead of swapping: both stay rendered, stacked via
+     grid-area, and opacity/visibility toggle. The container keeps the
+     panels' height; images are lazy, so a hidden panel loads on toggle. */
+  .hero-stack {
+    display: grid;
+  }
+
+  .hero-stack > * {
+    grid-area: 1 / 1;
+  }
+
+  .hero-panel {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 300ms ease,
+      visibility 0s;
+  }
+
+  .hero-panel-blocks {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 300ms ease,
+      visibility 0s 300ms;
+  }
+
+  .hero-caption-ai,
   .hero-caption-blocks {
-    display: none;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 300ms ease,
+      visibility 0s;
   }
 
-  #hero-blocks:checked ~ .hero-panel-ai,
+  .hero-caption-blocks {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 300ms ease,
+      visibility 0s 300ms;
+  }
+
+  #hero-blocks:checked ~ .hero-stack .hero-panel-ai,
   #hero-blocks:checked ~ .hero-caption-ai {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 300ms ease,
+      visibility 0s 300ms;
   }
 
-  #hero-blocks:checked ~ .hero-panel-blocks {
-    display: block;
+  #hero-blocks:checked ~ .hero-stack .hero-panel-blocks {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 300ms ease,
+      visibility 0s;
   }
 
   #hero-blocks:checked ~ .hero-caption-blocks {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 300ms ease,
+      visibility 0s;
+  }
+
+  .hero-switch label {
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   #hero-ai:checked ~ .hero-switch label[for="hero-ai"],

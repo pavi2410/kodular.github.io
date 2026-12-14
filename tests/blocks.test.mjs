@@ -10,6 +10,16 @@ test("blocks page leads with visible logic", () => {
   }
 });
 
+test("toolkit stats lead with properties, then components and blocks", () => {
+  const text = textOf(htmlFor("/blocks"));
+  const section = text.slice(text.indexOf("A complete visual toolkit."));
+  const at = (s) => section.indexOf(s);
+  assert.ok(at("1,200+ properties") > -1, "missing properties stat");
+  assert.ok(at("1,200+ properties") < at("200+ components"), "properties must precede components");
+  assert.ok(at("200+ components") < at("174 blocks"), "components must precede blocks");
+  assert.ok(at("1,000+ functions") > at("174 blocks"), "functions stay last");
+});
+
 test("blocks page covers import/export and extensions", () => {
   const text = textOf(htmlFor("/blocks"));
   for (const claim of [".aia", ".ais", "extensions", "Companion"]) {

@@ -1,4 +1,6 @@
 ---
+import Icon from "../ui/Icon.astro";
+
 export interface Props {
   path: "ai" | "blocks";
   label?: string;
@@ -17,6 +19,6 @@ const text = label ?? (path === "ai" ? "Kodular AI" : "Blocks");
       : "border border-hairline bg-white text-ink",
   ]}
 >
-  <span aria-hidden="true">{path === "ai" ? "✦" : "▦"}</span>
+  <Icon name={path === "ai" ? "sparkles" : "blocks"} class="h-3.5 w-3.5" />
   {text}
 </span>

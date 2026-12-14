@@ -1,42 +1,62 @@
 ---
 import { FREE, PRO, MAX_VARIANTS } from "../../data/plans.js";
+import ComparisonCell from "./ComparisonCell.astro";
+import Icon from "../ui/Icon.astro";
 
 const max = MAX_VARIANTS[0];
+
+// Mirrors My-Kodular's FEATURE_GROUPS (pricing-table.tsx): same groups, row
+// labels and order. Gates render Included (check) / Not included; the
+// monetization-extensions gate reads Allowed when on, as in My-Kodular.
+const gate = (on) => (on ? "Included" : "Not included");
+const gateAllowed = (on) => (on ? "Allowed" : "Not included");
 
 const groups = [
   {
     title: "Kodular AI",
     rows: [
-      ["AI credits", `${FREE.credits} / month`, `${PRO.credits} / month`, "2,000 / 5,000 / 10,000"],
-      ["Credit top-ups", FREE.features.topUps, PRO.features.topUps, max.features.topUps],
-      ["Plan Mode", FREE.features.planMode, PRO.features.planMode, max.features.planMode],
+      [
+        "Kodular AI Credits",
+        `${FREE.credits.toLocaleString("en-US")} / month`,
+        `${PRO.credits.toLocaleString("en-US")} / month`,
+        "2,000 / 5,000 / 10,000",
+        `Approx. ${FREE.messages} messages per month`,
+        `Approx. ${PRO.messages} messages per month`,
+        MAX_VARIANTS.map((v) => `${v.credits.toLocaleString("en-US")} ≈ ${v.messages} messages`),
+      ],
+      ["Kodular AI Credit Top Ups", gate(FREE.features.topUps), gate(PRO.features.topUps), gate(max.features.topUps)],
+      ["Kodular AI Plan Mode", gate(FREE.features.planMode), gate(PRO.features.planMode), gate(max.features.planMode)],
     ],
   },
   {
     title: "Project limits",
     rows: [
-      ["Projects", FREE.limits.projects, PRO.limits.projects, max.limits.projects],
-      ["Assets", FREE.limits.assets, PRO.limits.assets, max.limits.assets],
-      ["Extensions per project", FREE.limits.extensions, PRO.limits.extensions, max.limits.extensions],
+      ["Number of projects", FREE.limits.projects, PRO.limits.projects, max.limits.projects],
+      ["Total asset size", FREE.limits.assets, PRO.limits.assets, max.limits.assets],
+      ["Number of extensions per project", FREE.limits.extensions, PRO.limits.extensions, max.limits.extensions],
     ],
   },
   {
     title: "Monetization",
     rows: [
-      ["Monetization components", FREE.features.monetization, PRO.features.monetization, max.features.monetization],
-      ["Monetization extensions", FREE.features.monetization, PRO.features.monetization, max.features.monetization],
-      ["Monetize", FREE.features.monetize, PRO.features.monetize, max.features.monetize],
+      ["Monetization components", gate(FREE.features.monetizationComponents), gate(PRO.features.monetizationComponents), gate(max.features.monetizationComponents)],
+      ["Monetization extensions", gateAllowed(FREE.features.monetizationExtensions), gateAllowed(PRO.features.monetizationExtensions), gateAllowed(max.features.monetizationExtensions)],
     ],
   },
   {
     title: "Development",
     rows: [
-      ["Ads while building", FREE.features.ads, PRO.features.ads, max.features.ads],
-      ["Screen backups", FREE.features.backups, PRO.features.backups, max.features.backups],
+      ["Ads while building", FREE.features.hideAds ? "Hidden" : "Shown", PRO.features.hideAds ? "Hidden" : "Shown", max.features.hideAds ? "Hidden" : "Shown"],
+      ["Screen backups", FREE.backups, PRO.backups, max.backups],
     ],
   },
 ];
 ---
+
+<p class="mb-3 flex items-center gap-2 text-sm font-medium text-muted md:hidden">
+  <Icon name="move" class="h-4 w-4 shrink-0 text-primary-500" />
+  Scroll to view plans
+</p>
 
 <div class="overflow-x-auto rounded-2xl border border-hairline">
   <table class="w-full min-w-[720px] border-collapse text-left text-sm">
@@ -56,12 +76,25 @@ const groups = [
               {group.title}
             </td>
           </tr>
-          {group.rows.map(([label, free, pro, maxValue]) => (
+          {group.rows.map(([label, free, pro, maxValue, freeTip, proTip, maxTips]) => (
             <tr class="border-b border-hairline last:border-0">
               <td class="p-4 font-medium">{label}</td>
-              <td class="p-4 text-muted">{free}</td>
-              <td class="p-4 text-muted">{pro}</td>
-              <td class="p-4 text-muted">{maxValue}</td>
+              <td class="p-4"><ComparisonCell value={free} tooltip={freeTip} noCheck={group.title === "Development"} /></td>
+              <td class="p-4"><ComparisonCell value={pro} tooltip={proTip} noCheck={group.title === "Development"} /></td>
+              <td class="p-4">
+                {Array.isArray(maxTips) ? (
+                  <span class="inline-flex flex-wrap items-center gap-x-1.5">
+                    {maxValue.split(" / ").map((amount, i) => (
+                      <>
+                        {i > 0 && <span class="text-muted">/</span>}
+                        <ComparisonCell value={amount} tooltip={maxTips[i]} noCheck={group.title === "Development"} />
+                      </>
+                    ))}
+                  </span>
+                ) : (
+                  <ComparisonCell value={maxValue} tooltip={maxTips} noCheck={group.title === "Development"} />
+                )}
+              </td>
             </tr>
           ))}
         </>

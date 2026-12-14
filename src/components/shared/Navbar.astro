@@ -23,15 +23,14 @@ const isActive = (href: string) =>
 
 <nav class="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-    <a href="/" class="flex items-center gap-2.5">
+    <a href="/" aria-label="Kodular home" class="flex items-center">
       <img
-        src={`${B}brand-purple.png`}
+        src={`${B}brand-word-purple.png`}
         alt="Kodular"
-        class="h-8 w-8"
-        width="32"
-        height="32"
+        class="h-6 w-auto"
+        width="789"
+        height="172"
       />
-      <span class="text-lg font-bold text-primary-500">Kodular</span>
     </a>
 
     <div class="hidden items-center gap-7 lg:flex">
@@ -99,15 +98,16 @@ const isActive = (href: string) =>
   </noscript>
 </nav>
 
-<div id="mobile-menu" class="fixed inset-0 z-40 hidden bg-paper lg:hidden">
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 hidden bg-paper lg:hidden">
   <div class="flex h-full flex-col px-6 pb-8 pt-24">
     <nav class="space-y-1">
-      {links.map((link) => (
+      {links.map((link, i) => (
         <a
           href={link.href}
+          style={`--menu-delay:${i * 45}ms`}
           aria-current={isActive(link.href) ? "page" : undefined}
           class:list={[
-            "block rounded-md px-4 py-3 text-xl font-medium text-ink transition hover:bg-ink/5",
+            "mobile-menu-item block rounded-md px-4 py-3 text-xl font-medium text-ink transition hover:bg-ink/5",
             isActive(link.href) && "bg-ink/5 font-semibold text-primary-500",
           ]}
         >
@@ -116,7 +116,7 @@ const isActive = (href: string) =>
       ))}
     </nav>
 
-    <div class="mt-auto grid gap-3">
+    <div class="mobile-menu-item mt-auto grid gap-3" style="--menu-delay:225ms">
       <a
         href={creatorUrl}
         class="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 text-base"
@@ -134,37 +134,100 @@ const isActive = (href: string) =>
   </div>
 </div>
 
-<script>
-  const button = document.getElementById("mobile-menu-button");
-  const menu = document.getElementById("mobile-menu");
-  let isOpen = false;
-
-  function setOpen(next) {
+<script is:inline>
+  (() => {
+    const button = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
     if (!button || !menu) return;
-    isOpen = next;
-    menu.classList.toggle("hidden", !next);
-    document.body.style.overflow = next ? "hidden" : "";
-    button.setAttribute("aria-expanded", String(next));
-    button.setAttribute("aria-label", next ? "Close navigation menu" : "Open navigation menu");
+    let isOpen = false;
 
-    if (next) {
-      menu.querySelector("a")?.focus();
-    } else {
-      button.focus();
+    function setOpen(next) {
+      isOpen = next;
+      if (next) {
+        menu.classList.remove("hidden");
+        menu.classList.remove("mobile-menu-close");
+        void menu.offsetWidth;
+        menu.classList.add("mobile-menu-open");
+      } else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        menu.classList.remove("mobile-menu-open");
+        menu.classList.add("hidden");
+      } else {
+        menu.classList.remove("mobile-menu-open");
+        menu.classList.add("mobile-menu-close");
+        window.setTimeout(() => {
+          if (!isOpen) menu.classList.add("hidden");
+        }, 220);
+      }
+      document.body.style.overflow = next ? "hidden" : "";
+      button.setAttribute("aria-expanded", String(next));
+      button.setAttribute("aria-label", next ? "Close navigation menu" : "Open navigation menu");
+
+      if (next) {
+        menu.querySelector("a")?.focus();
+      } else {
+        button.focus();
+      }
+    }
+
+    button.addEventListener("click", () => setOpen(!isOpen));
+
+    menu.addEventListener("click", (event) => {
+      if (event.target === menu) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen) setOpen(false);
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+  })();
+</script>
+
+<style>
+  .mobile-menu {
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .mobile-menu-open {
+    opacity: 1;
+  }
+
+  .mobile-menu-close {
+    opacity: 0;
+  }
+
+  .mobile-menu-item {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .mobile-menu-open .mobile-menu-item {
+    animation: mobile-menu-in 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--menu-delay, 0ms);
+  }
+
+  @keyframes mobile-menu-in {
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 
-  button?.addEventListener("click", () => setOpen(!isOpen));
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu {
+      transition: none;
+    }
 
-  menu?.addEventListener("click", (event) => {
-    if (event.target === menu) setOpen(false);
-  });
+    .mobile-menu-item {
+      opacity: 1;
+      transform: none;
+    }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen) setOpen(false);
-  });
-
-  menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
-  });
-</script>
+    .mobile-menu-open .mobile-menu-item {
+      animation: none;
+    }
+  }
+</style>

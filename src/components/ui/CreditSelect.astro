@@ -1,0 +1,420 @@
+---
+export interface Option {
+  value: string;
+  label: string;
+  /** Optional tooltip shown when hovering/focusing this option (and the trigger while selected). */
+  tooltip?: string;
+  /** Optional right-aligned badge, e.g. a discount like "-10% off". */
+  badge?: string;
+}
+
+export interface Props {
+  id: string;
+  options: Option[];
+  selected: string;
+  label?: string;
+}
+
+const { id, options, selected, label = "Credits per month" } = Astro.props;
+const current = options.find((option) => option.value === selected) ?? options[0];
+---
+
+<span class="credit-select" data-credit-select>
+  <button
+    type="button"
+    id={id}
+    class="credit-select__button"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls={`${id}-listbox`}
+    aria-label={label}
+    title={current.tooltip}
+    aria-describedby={current.tooltip ? `${id}-tip` : undefined}
+  >
+    <span data-credit-select-value>{current.label}</span>
+    {current.tooltip && (
+      <span id={`${id}-tip`} class="credit-select__trigger-tip" role="tooltip">
+        {current.tooltip}
+      </span>
+    )}
+    <svg class="credit-select__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <span
+    id={`${id}-listbox`}
+    class="credit-select__menu"
+    role="listbox"
+    aria-labelledby={id}
+    hidden
+  >
+    {options.map((option) => (
+      <button
+        type="button"
+        role="option"
+        class:list={["credit-select__option", option.value === selected && "is-selected"]}
+        data-value={option.value}
+        data-tooltip={option.tooltip}
+        aria-selected={option.value === selected ? "true" : "false"}
+        tabindex="-1"
+      >
+        <span>{option.label}</span>
+        <span class="credit-select__trailing">
+          {option.badge && <span class="credit-select__badge">{option.badge}</span>}
+          <svg class="credit-select__check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+    ))}
+  </span>
+</span>
+
+<style>
+  .credit-select {
+    position: relative;
+    display: inline-block;
+    text-align: left;
+  }
+
+  .credit-select__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3rem 0.45rem 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    box-shadow: 0 1px 2px rgb(20 17 24 / 0.06), 0 4px 12px rgb(20 17 24 / 0.06);
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  }
+
+  .credit-select__button:hover {
+    border-color: var(--color-primary-500);
+    color: var(--color-primary-500);
+    box-shadow: 0 2px 4px rgb(20 17 24 / 0.06), 0 8px 20px color-mix(in srgb, var(--color-primary-500) 16%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .credit-select__button:focus-visible {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-500) 28%, transparent);
+  }
+
+  .credit-select[data-open="true"] .credit-select__button {
+    border-color: var(--color-primary-500);
+    color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-500) 22%, transparent);
+  }
+
+  .credit-select__chevron {
+    flex: none;
+    transition: transform 180ms ease;
+  }
+
+  .credit-select[data-open="true"] .credit-select__chevron {
+    transform: rotate(180deg);
+  }
+
+  .credit-select__menu {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    min-width: 8.5rem;
+    padding: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow:
+      0 12px 32px rgb(20 17 24 / 0.14),
+      0 2px 8px rgb(20 17 24 / 0.08);
+    transform-origin: top center;
+    animation: credit-select-in 140ms ease both;
+  }
+
+  .credit-select__menu[hidden] {
+    display: none;
+  }
+
+  @keyframes credit-select-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .credit-select__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.65rem;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .credit-select__option:hover,
+  .credit-select__option:focus-visible {
+    background: color-mix(in srgb, var(--color-primary-500) 9%, transparent);
+    color: var(--color-primary-500);
+    outline: none;
+  }
+
+  .credit-select__option.is-selected {
+    background: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
+    color: var(--color-primary-500);
+    font-weight: 700;
+  }
+
+  .credit-select__check {
+    flex: none;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+
+  .credit-select__option.is-selected .credit-select__check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .credit-select__trailing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .credit-select__badge {
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-primary-500) 14%, transparent);
+    color: var(--color-primary-500);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .credit-select__trigger-tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    transform: translateX(-50%) translateY(2px);
+    z-index: 50;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .credit-select__button:hover .credit-select__trigger-tip,
+  .credit-select__button:focus-visible .credit-select__trigger-tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .credit-select__option[data-tooltip] {
+    position: relative;
+  }
+
+  .credit-select__option[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 0.5rem);
+    top: 50%;
+    transform: translateY(-50%) translateX(2px);
+    z-index: 50;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .credit-select__option[data-tooltip]:hover::after,
+  .credit-select__option[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .credit-select__menu {
+      animation: none;
+    }
+
+    .credit-select__chevron,
+    .credit-select__check {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll("[data-credit-select]");
+    if (!roots.length) return;
+
+    const closeAll = (except) => {
+      roots.forEach((root) => {
+        if (root === except) return;
+        root.dataset.open = "false";
+        root.querySelector("[aria-haspopup]")?.setAttribute("aria-expanded", "false");
+        const menu = root.querySelector('[role="listbox"]');
+        if (menu) menu.hidden = true;
+      });
+    };
+
+    roots.forEach((root) => {
+      const button = root.querySelector("[aria-haspopup]");
+      const menu = root.querySelector('[role="listbox"]');
+      const valueEl = root.querySelector("[data-credit-select-value]");
+      if (!button || !menu) return;
+
+      const options = [...menu.querySelectorAll('[role="option"]')];
+      let highlight = -1;
+
+      const isOpen = () => root.dataset.open === "true";
+
+      const setHighlight = (index) => {
+        highlight = (index + options.length) % options.length;
+        options.forEach((option, i) => {
+          option.tabIndex = i === highlight ? 0 : -1;
+          if (i === highlight) option.focus();
+        });
+      };
+
+      const selectedIndex = () =>
+        Math.max(0, options.findIndex((option) => option.classList.contains("is-selected")));
+
+      const open = (focusSelected = false) => {
+        closeAll(root);
+        root.dataset.open = "true";
+        button.setAttribute("aria-expanded", "true");
+        menu.hidden = false;
+        highlight = selectedIndex();
+        options.forEach((option, i) => {
+          option.tabIndex = i === highlight ? 0 : -1;
+        });
+        if (focusSelected) options[highlight]?.focus();
+      };
+
+      const close = (returnFocus = false) => {
+        root.dataset.open = "false";
+        button.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+        highlight = -1;
+        if (returnFocus) button.focus();
+      };
+
+      const choose = (option) => {
+        if (!option) return;
+        options.forEach((item) => {
+          const active = item === option;
+          item.classList.toggle("is-selected", active);
+          item.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (valueEl) valueEl.textContent = option.querySelector("span")?.textContent.trim() ?? "";
+        if (option.dataset.tooltip) button.title = option.dataset.tooltip;
+        else button.removeAttribute("title");
+        const tip = root.querySelector(".credit-select__trigger-tip");
+        if (tip) tip.textContent = option.dataset.tooltip ?? "";
+        const radio = document.getElementById(option.dataset.value);
+        if (radio instanceof HTMLInputElement) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        close(true);
+      };
+
+      button.addEventListener("click", () => (isOpen() ? close() : open()));
+
+      button.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(true);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          open(false);
+          setHighlight(selectedIndex() - 1);
+        }
+      });
+
+      options.forEach((option, index) => {
+        option.addEventListener("click", () => choose(option));
+        option.addEventListener("mouseenter", () => {
+          highlight = index;
+          options.forEach((item, i) => {
+            item.tabIndex = i === highlight ? 0 : -1;
+          });
+        });
+      });
+
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          setHighlight(highlight + 1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          setHighlight(highlight - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          setHighlight(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          setHighlight(options.length - 1);
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          choose(options[highlight]);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          close(true);
+        } else if (event.key === "Tab") {
+          close();
+        }
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!root.contains(event.target)) close();
+      });
+    });
+  })();
+</script>

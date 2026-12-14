@@ -1,0 +1,2370 @@
+{
+ "blocks-page": [
+  {
+   "n": 1,
+   "src": "masters10/habit1-blocks-dragLU.png",
+   "rect": [
+    0.2259,
+    0.335,
+    0.6294,
+    0.7218
+   ],
+   "ukey": [
+    "m10habit1",
+    "hist-init",
+    "solo-dragLU-page"
+   ],
+   "note": "H: habit initialize-global-history solo (masters10 habit dragLU, palette excluded x0); complete (history+make list+Mon/Tue/Wed rows); screen below excluded, no chrome; dense tight zoom on rows [satfrac=0.527]",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality (verified full-size): Screen1.Initialize handler foot (yellow C-block bottom bar) clipped at bottom edge. Keeper content for habit history+streak pair, but clipped."
+  },
+  {
+   "n": 2,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.32,
+    0.143,
+    0.905,
+    0.775
+   ],
+   "ukey": [
+    "m7habit1",
+    "click-hist-screen",
+    "triple-c15t-page-I"
+   ],
+   "note": "UNFILLABLE slot (file left as-is, no JPG overwrite): only unused habit focal left is the click band; triple click+hist+screen (c15t) aspect-fit satfrac=0.315 vs PASS band 0.54-0.57 and its focal-set overlaps PASS blocks-page-01 hist-screen pair - fails incomplete-focal + density gates per 8 reviewer rounds. No (content,focal) remains that is unused, complete and >=65% fill.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality (verified full-size): neighbouring block fragment clipped at right edge ('dLa' green sliver) and top-edge fragment; focal strings whole. First holder of store products+cart pair."
+  },
+  {
+   "n": 3,
+   "src": "masters7/event1-blocks-c15t.png",
+   "rect": [
+    0.462,
+    0.344,
+    0.898,
+    0.5146
+   ],
+   "ukey": [
+    "event1",
+    "names-screen",
+    "tight-pair"
+   ],
+   "note": "pair(names,screen) c15t measured; both complete",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Event names-init + Screen1.Initialize both whole and legible (Ana/Tom/Priya, CountLabel/AttendeesList); ~30% blank. Keeper for this pair."
+  },
+  {
+   "n": 4,
+   "src": "fresh/storecatalog-1-blocks-z135.png",
+   "rect": [
+    0.4479,
+    0.4005,
+    0.6931,
+    0.6353
+   ],
+   "ukey": [
+    "storecatalog-1-fresh",
+    "products-init",
+    "solo-z135-leftpane-close"
+   ],
+   "note": "G: store products init solo close left-of-pane (fresh z135); initialize global products + make-a-list complete; price rows + cart below excluded, AI pane excluded x1=.693, AddButton hat excluded above; dense tight [satfrac=0.863]",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate of blocks-page-02 products-init re-zoomed; quality: right edge clips 'make a' (price items cut off), left 'else' fragment clipped."
+  },
+  {
+   "n": 5,
+   "src": "masters10/habit1-blocks-dragLU2.png",
+   "rect": [
+    0.232,
+    0.155,
+    0.645,
+    0.595
+   ],
+   "ukey": [
+    "m10habit1",
+    "click-hist-screen",
+    "triple-dragLU2-page-J"
+   ],
+   "note": "J rebuild: habit LU2 triple click+hist+Screen1 complete (streak 0-chip whole, handler feet whole), palette excluded x0=.232, no chrome; distinct from PASS keys (page-03 event names-screen; chat-01 click-init solo).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Pixels on disk (verified full-size; sheet is stale): habit Screen1.Initialize solo (TinyDB streak/StreakLabel/HistoryList), duplicate of blocks-page-01 second handler; ~40% blank below."
+  },
+  {
+   "n": 6,
+   "src": "masters7/event1-blocks-c15t.png",
+   "rect": [
+    0.4622,
+    0.344,
+    0.8979,
+    0.5147
+   ],
+   "ukey": [
+    "m7event1",
+    "names-screen",
+    "tight-pair-page-focus"
+   ],
+   "note": "G: event names+Screen1 pair tight focus (c15t, PASS-rect refocus); both complete; click band excluded above; dense; UNFILLABLE flag - same pair as PASS page-03, no second focal left [satfrac=0.51]",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate: Event names-init solo already focal in blocks-page-03 pair (re-zoomed); quality otherwise whole but ~35% blank below."
+  },
+  {
+   "n": 7,
+   "src": "masters7/store1-blocks-c15t.png",
+   "rect": [
+    0.2399,
+    0.3837,
+    0.625,
+    0.7527
+   ],
+   "ukey": [
+    "m7store1",
+    "cart-screen",
+    "pair-c15t-page-close"
+   ],
+   "note": "G: store cart+Screen1 pair close (c15t); cart complete + Screen1 complete (ProductList.Elements to get global products); products rows above excluded, dense tight [satfrac=0.155]",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: cart-init clipped to a sliver at top edge, >70% blank. Duplicate cart-init (blocks-page-02) and ProductList.set handler repeats in blocks-small-03/05/10."
+  },
+  {
+   "n": 8,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.4361,
+    0.0995,
+    0.8958,
+    0.5408
+   ],
+   "ukey": [
+    "m7habit1",
+    "click-hist",
+    "pair-c15t-page-wide"
+   ],
+   "note": "G: habit DoneButton.Click + history pair wide (c15t); click streak0 complete + hist complete; Screen1 below excluded y1=.530; dense [satfrac=0.251]",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: ~55% blank middle between DoneButton.Click and history-init. Duplicate history-init (blocks-page-01); click handler also repeats in features-build-10."
+  },
+  {
+   "n": 9,
+   "src": "masters7/event1-blocks-c15t.png",
+   "rect": [
+    0.4622,
+    0.4587,
+    0.8819,
+    0.8614
+   ],
+   "ukey": [
+    "m7event1",
+    "screen-init",
+    "solo-c15t-page-focus"
+   ],
+   "note": "G: event Screen1.Initialize solo focus (c15t); CountLabel join + AttendeesList complete; names above excluded y0=.469, dense tight [satfrac=0.225]",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate: Event Screen1.Initialize solo already focal in blocks-page-03; quality: >55% blank."
+  },
+  {
+   "n": 10,
+   "src": "store1-blocks-c15t.png",
+   "rect": [
+    0.42,
+    0.24,
+    0.94,
+    0.78
+   ],
+   "ukey": [
+    "store1",
+    "products-cart",
+    "close-G"
+   ],
+   "note": "store pair close G",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: fragmented edge-clipped shards of products/cart/ProductList blocks on all edges, mostly blank. Duplicate content."
+  }
+ ],
+ "blocks-small": [
+  {
+   "n": 1,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.32,
+    0.0765,
+    0.905,
+    0.8415
+   ],
+   "ukey": [
+    "m7habit1",
+    "click-hist-screen",
+    "triple-c15t-small-I"
+   ],
+   "note": "UNFILLABLE slot (file left as-is): habit triple satfrac=0.293, overlaps PASS page-01 hist-screen focal-set; click+hist pair satfrac=0.300 and click solo 0.134 - all below density gate; every other habit/event/store focal is PASS-held (page-01 hist-screen, page-03 names-screen, build-03 products-cart, chat-01 click-init, chat-05 products-cart-screen, chat-08 names-screen).",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate Event Screen1.Initialize solo (blocks-page-03 second handler); quality: ~70% blank below, scrollbar chrome at bottom edge."
+  },
+  {
+   "n": 2,
+   "src": "masters7/event1-blocks-c15t.png",
+   "rect": [
+    0.4622,
+    0.3005,
+    0.8819,
+    0.8495
+   ],
+   "ukey": [
+    "m7event1",
+    "names-screen",
+    "pair-c15t-small-focus"
+   ],
+   "note": "G: event names+Screen1 pair (c15t) small portrait focus; both complete; click excluded above y0=.299; UNFILLABLE flag - same pair as PASS blocks-page-03 [satfrac=0.33]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate of blocks-page-03 Event names+Screen1 pair; quality: ~45% blank below handler."
+  },
+  {
+   "n": 3,
+   "src": "masters7/store1-blocks-c22.png",
+   "rect": [
+    0.2399,
+    0.1174,
+    0.6799,
+    0.6929
+   ],
+   "ukey": [
+    "m7store1",
+    "products-cart-screen",
+    "triple-c22-small-focus"
+   ],
+   "note": "G: store triple products+cart+screen (c22) small portrait; price rows clipped at right edge (known defect) - aspect-correct focal; AfterPicking excluded; UNFILLABLE flag - content triple of PASS pairs [satfrac=0.463]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: AddButton.Click header clipped top/left, product prices clipped at right edge. Duplicate products/cart + ProductList handler."
+  },
+  {
+   "n": 4,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.4601,
+    0.1641,
+    0.9201,
+    0.7658
+   ],
+   "ukey": [
+    "m7habit1",
+    "click-hist-screen",
+    "triple-c15t-small-focus"
+   ],
+   "note": "G: habit triple click+hist+screen (c15t) small portrait; all complete; zoom/trash excluded; UNFILLABLE flag - triple overlaps saved pair focals [satfrac=0.418]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: DoneButton.Click header clipped at top edge. Duplicate habit history-init + Screen1 streak handler (blocks-page-01 pair)."
+  },
+  {
+   "n": 5,
+   "src": "masters7/store1-blocks-c18b.png",
+   "rect": [
+    0.2399,
+    0.1174,
+    0.6799,
+    0.6929
+   ],
+   "ukey": [
+    "m7store1",
+    "products-cart-screen",
+    "triple-c18b-small-focus"
+   ],
+   "note": "G: store triple products+cart+screen (c18b) small portrait; all complete; AfterPicking excluded; UNFILLABLE flag - same triple content as small-03 [satfrac=0.438]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate store products/cart + ProductList handler (blocks-page-02/07); quality: clipped fragments at left/top edges, ~40% blank below."
+  },
+  {
+   "n": 6,
+   "src": "masters7/event1-blocks-c15t.png",
+   "rect": [
+    0.4622,
+    0.3853,
+    0.8819,
+    0.9348
+   ],
+   "ukey": [
+    "m7event1",
+    "screen-init",
+    "solo-c15t-small-focus"
+   ],
+   "note": "G: event Screen1.Initialize solo (c15t) small portrait focus; CountLabel+AttendeesList complete; names excluded above; UNFILLABLE flag - second focal of PASS pair, allowed reuse max2 but slot needs unique [satfrac=0.281]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: names-init clipped to unlabeled fragments at top edge, ~35%+ blank. Duplicate Event names/Screen1 handlers (blocks-page-03)."
+  },
+  {
+   "n": 7,
+   "src": "fresh/storecatalog-1-blocks-z135.png",
+   "rect": [
+    0.4521,
+    0.3413,
+    0.6899,
+    0.6527
+   ],
+   "ukey": [
+    "storecatalog-1-fresh",
+    "products-cart",
+    "pair-z135-small-focus"
+   ],
+   "note": "G: store products+cart pair left-of-pane (fresh z135) small portrait; both complete; pane excluded x1=.690; UNFILLABLE flag - z135 pair overlaps products solo page-04 [satfrac=0.752]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: AddButton header left-clipped, 'make a' list cut at right edge. Duplicate products/cart (blocks-page-02)."
+  },
+  {
+   "n": 8,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.4601,
+    0.3886,
+    0.8899,
+    0.9511
+   ],
+   "ukey": [
+    "m7habit1",
+    "screen-init",
+    "solo-c15t-small-focus"
+   ],
+   "note": "G: habit Screen1.Initialize solo (c15t) small portrait; TinyDB streak + StreakLabel + HistoryList complete; hist excluded above y0=.459; UNFILLABLE flag - second focal of hist-screen pair [satfrac=0.396]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: history-init clipped to unlabeled fragments at top edge. Duplicate habit Screen1 streak handler (blocks-page-01)."
+  },
+  {
+   "n": 9,
+   "src": null,
+   "rect": null,
+   "ukey": [
+    "unfillable",
+    "small-09"
+   ],
+   "note": "UNFILLABLE (file left as-is): no unused complete >=65% portrait focal remains. Fresh z28 pair right-clips at x<=0.93 / zoom target intrudes; LU2 pair carries translucent drag-ghost blocks over names mat; LU2 triple/pair focals allocated page-05/build-05; c22 stack right-clips streak row; newpool/wired6 blocks are undefined-error only.",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate Event names+Screen1 pair (blocks-page-03); quality: attendee strings and 'get global count' clipped at right edge."
+  },
+  {
+   "n": 10,
+   "src": "masters7/store1-blocks-c15t.png",
+   "rect": [
+    0.2399,
+    0.3163,
+    0.625,
+    0.8196
+   ],
+   "ukey": [
+    "m7store1",
+    "cart-screen",
+    "pair-c15t-small-focus"
+   ],
+   "note": "G: store cart+Screen1 pair (c15t) small portrait; cart + Screen1 complete; products above excluded; UNFILLABLE flag - pair overlaps page-07 [satfrac=0.229]",
+   "kind": "small",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: products fragment clipped at top edge, ~40% blank middle. Duplicate cart + ProductList handler (blocks-page-07)."
+  }
+ ],
+ "features-hero": [
+  {
+   "n": 1,
+   "src": "m5/habit1-designer.png",
+   "rect": [
+    0.01,
+    0.0,
+    1.0,
+    0.9489
+   ],
+   "ukey": [
+    "habit1",
+    "full"
+   ],
+   "note": "rebuild A: real phone content, toast-free, bezel whole",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Habit Tracker full designer frame: phone whole, 'Daily streak 0 days' legible, dense, no toast. Keeper full-frame Habit."
+  },
+  {
+   "n": 2,
+   "src": "masters5/event1-designer.png",
+   "rect": [
+    0.005,
+    0.0,
+    1.0,
+    0.955
+   ],
+   "ukey": [
+    "event1-m5",
+    "full-m5"
+   ],
+   "note": "I: m5 event1 FULL window (x0=.005 incl palette icon col, y1=.955 incl phone bottom bezel .925, toast-free - no toast in m5 source); phone whole Community Meetup/0 checked in + attendees, Screen1..Clock1 tree whole, props whole. Fixes H hero-2 tight top-clip and hero-10 garbled pool overlap; y0=0 keeps Screen1 chip whole (no top clip). Distinct (event1-m5,full-m5) from passes (event1 tight FAIL, event1 palette-wide PASS hero-9). Minor: bottom props Screen Orientation label at frame edge (same minor as pass hero-1).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Event Check-in full designer frame: phone whole and legible (Community Meetup/0 checked in), tree+props whole. Keeper."
+  },
+  {
+   "n": 3,
+   "src": "/tmp/kodular-img-probe/pool/storecatalog-designer.png",
+   "rect": [
+    0.2403,
+    0.1766,
+    1.0,
+    0.9049
+   ],
+   "ukey": [
+    "storecatalog",
+    "tight-pal"
+   ],
+   "note": "tight (hero2-proven geometry .24-.9049): phone whole bezel, toast y.934 excluded, tree+props legible",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Store/Maker's Market tight designer (phone+tree+props, palette excluded): phone whole and legible. Keeper tight Store framing."
+  },
+  {
+   "n": 4,
+   "src": "newpool5/fittrackpro-designer-texted.png",
+   "rect": [
+    0.209,
+    0.17,
+    1.0,
+    0.9283
+   ],
+   "ukey": [
+    "fittrackpro",
+    "tight-newpool5"
+   ],
+   "note": "J: FitTrackPro TIGHT (newpool5 designer-texted, x0=.209 palette excluded at divider, y0=.170 above phone top, y1~.929 incl whole bottom bezel; phone FitTrack/0 km/Log run/Reset whole+legible, tree Screen1..Button2 + props whole, toast-free source). Distinct new app from hero PASSes (habit full/event full-m5/store tight-pal/store full-m5/habit tight-m9).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "FitTrackPro tight designer (verified full-size): phone whole FitTrack/0 km/Log run/Reset legible, tree+props whole. Distinct new app."
+  },
+  {
+   "n": 5,
+   "src": "masters5/store1-designer.png",
+   "rect": [
+    0.005,
+    0.0,
+    1.0,
+    0.955
+   ],
+   "ukey": [
+    "store1-m5",
+    "full-m5"
+   ],
+   "note": "I: m5 store1 FULL window (phone whole Maker's Market incl bezel, tree Screen1..Notifier1 whole, props whole; toast-free source). Fixes H hero-5 m9wide right-edge mid-chip clips + left icon cut. Distinct app store1-m5 from pass storecatalog tight-pal hero-3 (different capture/project StoreCatalog_1) and focal full-m5 vs tight-pal. Minor bottom-edge props label.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Store full designer frame: phone whole legible. Genuinely different framing (full window incl. palette) from hero-03 tight. Keeper."
+  },
+  {
+   "n": 6,
+   "src": "newpool5/recipebox-designer-texted.png",
+   "rect": [
+    0.005,
+    0.0,
+    1.0,
+    0.9539
+   ],
+   "ukey": [
+    "recipebox",
+    "full-newpool5"
+   ],
+   "note": "J: RecipeBox FULL window (newpool5 designer-texted, x0=.005 y0=0 y1~.954 incl whole phone bottom bezel .925; phone RecipeBox/12 recipes/Add recipe/Shuffle whole, palette+tree+props whole, toast-free). Distinct new app+focal from hero PASS fulls (habit1/event1-m5/store1-m5).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality (verified full-size): phone labels overlap/garble in source ('Recipe/Box/12/recipes' stacked over Add recipe/Shuffle buttons) \u2014 overlapping elements on focal phone, illegible."
+  },
+  {
+   "n": 7,
+   "src": "newpool5/quizmaster-designer-texted.png",
+   "rect": [
+    0.209,
+    0.17,
+    1.0,
+    0.9283
+   ],
+   "ukey": [
+    "quizmaster",
+    "tight-newpool5"
+   ],
+   "note": "J: QuizMaster TIGHT (newpool5 designer-texted, same proven tight geometry as hero-4: x0=.209 palette excluded, y0=.170, y1~.929 phone whole incl bezel; phone Quiz Master/Score: 0/Next question/Restart whole+legible, tree+props whole, toast-free). Distinct new app from hero-4 tight (different capture/project/phone texts).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "QuizMaster tight designer (verified full-size): phone whole Quiz Master/Score: 0/Next question/Restart clean and legible, tree+props whole. Distinct new app."
+  },
+  {
+   "n": 8,
+   "src": "masters9/habit1-wide-designer.png",
+   "rect": [
+    0.245,
+    0.13,
+    1.0,
+    0.88
+   ],
+   "ukey": [
+    "habit1-m9wide",
+    "tight-m9"
+   ],
+   "note": "I: m9-wide habit tight (x0=.245 excludes palette sparse left, y0=.13 below top chrome, y1=.88 incl phone bottom bezel below .80, toast at y~.93 excluded); phone whole Daily streak/0 days/History Mon-Wed legible, tree+props whole. Distinct (habit1-m9wide,tight-m9) from pass habit1 full hero-1; fixes H hero-8 pool bezel clip + garbled density. Full-res wide source; output aspect-correct via contain (no stretch).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Habit tight designer (phone+tree+props, palette excluded): phone whole, large and legible. Distinct framing from hero-01 full. Keeper."
+  },
+  {
+   "n": 9,
+   "src": "masters9/store1-wide-designer.png",
+   "rect": [
+    0.288,
+    0.135,
+    1.0,
+    0.9103
+   ],
+   "ukey": [
+    "store1-m9wide",
+    "tight-m9"
+   ],
+   "note": "J: StoreCatalog_1 m9wide TIGHT (x0=.288 palette excluded, y0=.135 below chrome labels, y1~.910 incl phone whole Maker's Market/products/Tap-a-product + bottom bezel .795, toast top ~.915 excluded by y1; tree Screen1..Notifier1 + props whole). Distinct capture (store1-m9wide,m9wide) from PASS hero-3 storecatalog tight-pal (pool capture) and hero-5 store1-m5 full (m5 capture/full). Fixes H hero-9 top chrome clip + blank right viewer.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate: same Store app + same tight phone+tree+props focal framing as features-hero-03 (near-identical crop, different capture only). Keep hero-03."
+  },
+  {
+   "n": 10,
+   "src": "masters9/habit1-wide-designer.png",
+   "rect": [
+    0.0,
+    0.0002,
+    0.835,
+    0.9094
+   ],
+   "ukey": [
+    "habit1-m9wide",
+    "palette-phone-tree-m9"
+   ],
+   "note": "J: Habit m9wide PALETTE-PHONE-TREE (x1=.835 at tree/props divider, props excluded; y0=0 full top chrome whole, y1=.9094 toast ~.915 excluded; phone whole Daily streak/0 days/History Mon-Wed, palette+tree whole, dense). Distinct focal from PASS hero-8 (habit1-m9wide,tight-m9 = phone+panels excl palette). Fixes H hero-9 blank right viewer by ending at divider.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Habit palette+phone+tree designer (props excluded, verified full-size): phone whole large and legible. Distinct focal from hero-01 full and hero-08 tight."
+  }
+ ],
+ "features-build": [
+  {
+   "n": 1,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.2536,
+    0.143,
+    0.9714,
+    0.775
+   ],
+   "ukey": [
+    "m7habit1",
+    "click-hist-screen",
+    "triple-c15t-build-I"
+   ],
+   "note": "UNFILLABLE slot (file left as-is): habit triple satfrac=0.294 and x1=0.971 violates x<=0.93 chrome gate; z28 click solo satfrac=0.315 duplicates PASS chat-01 click-init focal; event click band overlaps in source (initialize-count occludes Notifier Notice, pink string right-clipped) so never complete; store AfterPicking hat focal incomplete (green row/Selection runs past x0.93 under backpack) and satfrac 0.264.",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: habit Screen1 handler bottom row (StreakLabel join) clipped at bottom edge. Duplicate habit history+streak pair (blocks-page-01)."
+  },
+  {
+   "n": 2,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.458,
+    0.475,
+    0.8899,
+    0.8554
+   ],
+   "ukey": [
+    "m7habit1",
+    "screen-init",
+    "solo-c15t-build-focus"
+   ],
+   "note": "G: habit Screen1.Initialize solo focus (c15t) build; TinyDB + StreakLabel + HistoryList complete; hist excluded above y0=.475; dense [satfrac=0.426]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate habit Screen1 streak handler (blocks-page-01/05); quality: ~40% blank below/right."
+  },
+  {
+   "n": 3,
+   "src": "masters7/store1-blocks-c18b.png",
+   "rect": [
+    0.2351,
+    0.1543,
+    0.6799,
+    0.5457
+   ],
+   "ukey": [
+    "m7store1",
+    "products-cart",
+    "pair-c18b-build-aspect"
+   ],
+   "note": "F: store products+cart pair 16:9 aspect-correct c18b; both complete; screen/AfterPicking excluded [satfrac=0.542]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate products+cart pair (blocks-page-02); quality: left-edge fragment clipped, ~38% blank below."
+  },
+  {
+   "n": 4,
+   "src": "masters7/event1-blocks-c15t.png",
+   "rect": [
+    0.4622,
+    0.4707,
+    0.8701,
+    0.8293
+   ],
+   "ukey": [
+    "m7event1",
+    "screen-init",
+    "solo-c15t-build-focus"
+   ],
+   "note": "G: event Screen1.Initialize solo focus (c15t) build; CountLabel join + AttendeesList complete; names excluded above y0=.470; dense [satfrac=0.259]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate Event Screen1 handler (blocks-page-03); quality: ~55% blank above/below."
+  },
+  {
+   "n": 5,
+   "src": "masters10/habit1-blocks-dragLU2.png",
+   "rect": [
+    0.232,
+    0.31,
+    0.635,
+    0.665
+   ],
+   "ukey": [
+    "m10habit1",
+    "hist-screen",
+    "pair-dragLU2-build-J"
+   ],
+   "note": "J rebuild: habit LU2 hist+Screen1 pair wide aspect-exact, click excluded above y0=.31, palette excluded; distinct focal pair-dragLU2-build-J from PASS keys and from page-05 triple (different focal set: pair vs triple).",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality clean and whole (verified full-size: history-init + Screen1 handler complete, ~25% blank) but duplicate of blocks-page-01 habit pair."
+  },
+  {
+   "n": 6,
+   "src": "wired4/my-super-viral-app-named-z18.png",
+   "rect": [
+    0.55,
+    0.3446,
+    0.7149,
+    0.4897
+   ],
+   "ukey": [
+    "my-super-viral-app",
+    "button1-click",
+    "hat-z18-build-focus"
+   ],
+   "note": "G: viral Button1.Click hat (wired4 z18) build focus; top hat ONLY clean, undefined/Label2 excluded y1=.490; sparse empty socket honest, sole viral hat slot [satfrac=0.315]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: ~50% blank above the empty Button1.Click hat; sparse empty socket, illegible as a build showcase. Unique viral content, fails density."
+  },
+  {
+   "n": 7,
+   "src": "fresh/storecatalog-1-blocks-z28.png",
+   "rect": [
+    0.2399,
+    0.113,
+    0.7101,
+    0.5266
+   ],
+   "ukey": [
+    "storecatalog-1-fresh",
+    "products-init",
+    "solo-z28-build-wide"
+   ],
+   "note": "G: store products init wide (fresh z28) build; six price rows + make-a-list complete; AfterPicking pane sliver at right edge x1=.710 - honest risk; cart below included at bottom edge [satfrac=0.58]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: handler fragments clipped at top/left edges, product prices clipped at right. Duplicate products+cart (blocks-page-02)."
+  },
+  {
+   "n": 8,
+   "src": "masters7/store1-blocks-c15t.png",
+   "rect": [
+    0.2399,
+    0.1511,
+    0.6799,
+    0.5386
+   ],
+   "ukey": [
+    "m7store1",
+    "products-cart",
+    "pair-c15t-build-focus"
+   ],
+   "note": "G: store products+cart pair (c15t) build; six price rows + cart complete; AfterPicking excluded x1=.680; UNFILLABLE flag - same pair as PASS page-02/build-03 [satfrac=0.533]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate products+cart pair (blocks-page-02); quality: ~45% blank below, clipped sliver at right edge."
+  },
+  {
+   "n": 9,
+   "src": "masters7/habit1-blocks-c15t.png",
+   "rect": [
+    0.4622,
+    0.3663,
+    0.9021,
+    0.7538
+   ],
+   "ukey": [
+    "m7habit1",
+    "hist-screen",
+    "pair-c15t-build-wide"
+   ],
+   "note": "G: habit hist+Screen1 pair (c15t) build wide; both complete; click excluded above; UNFILLABLE flag - same pair as small-01/page-01 family [satfrac=0.587]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: history-init clipped at top edge and streak handler clipped at bottom edge. Duplicate habit pair (blocks-page-01)."
+  },
+  {
+   "n": 10,
+   "src": "fresh/habittracker-1-blocks-z28.png",
+   "rect": [
+    0.4601,
+    0.1261,
+    0.7299,
+    0.3641
+   ],
+   "ukey": [
+    "habittracker-1-fresh",
+    "click-streak0",
+    "solo-z28-build-aspect"
+   ],
+   "note": "F: habit fresh z28 DoneButton.Click+init streak solo 16:9 aspect-correct; hist/screen/pane excluded [satfrac=0.229]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate DoneButton.Click streak handler (blocks-page-08); quality: ~75% blank around the small handler."
+  }
+ ],
+ "features-test": [
+  {
+   "n": 1,
+   "src": "masters5/event1-designer.png",
+   "rect": [
+    0.618,
+    0.1489,
+    1.0,
+    0.515
+   ],
+   "ukey": [
+    "event1",
+    "tree-props-top-m5"
+   ],
+   "note": "F: event tree+props top band m5, gap-aligned: chips Screen1..ScanButton WHOLE (y1=.515 in ScanButton/AttendeesTitle gap), props About..Align Horizontal WHOLE (y1 in AlignH/AlignV gap), pane-free, toast-free. Distinct app from kept test-2 store / test-4 habit passes.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: legible Event components tree + Screen properties (#4527A0FF, Center: 3), chips whole. Dense. Keeper."
+  },
+  {
+   "n": 2,
+   "src": "masters5/habit1-designer-ai.png",
+   "rect": [
+    0.7,
+    0.52,
+    0.991,
+    0.799
+   ],
+   "ukey": [
+    "habit1-m5ai",
+    "ai-pane-prompt-blocks-share"
+   ],
+   "note": "J-fix: m5 habit AI pane prompt+blocks+Share RE-CROPPED (first J attempt x0=.776 clipped block lefts; blocks measured x .7118-.966 y .603-.672). x0=.700 = pane left border (no tree overlap in crop, verified), y0=.520 gap above YESTERDAY/bubble, y1~.745<=.78 incl prompt bubble + full when DoneButton.Click/set StreakLabel Done! blocks (lefts whole) + Share Feedback whole. Distinct focal from FAIL-era ai-pane-blocks-thread.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality (verified full-size): ~50% blank below the prompt block; prompt bubble clipped at top edge. AI blocks legible but density/clip fail."
+  },
+  {
+   "n": 3,
+   "src": "masters9/habit1-wide-ai.png",
+   "rect": [
+    0.775,
+    0.385,
+    0.996,
+    0.6256
+   ],
+   "ukey": [
+    "habit1-m9wide",
+    "ai-pane-header-blocks"
+   ],
+   "note": "J-fix: m9 habit AI pane header+prompt+blocks RE-CROPPED (first J attempt x0=.705 included tree fragments behind pane + block row clipped at bottom; blocks measured x .7837-.9743 y .6617-.7204). x0=.775 = pane content left (pane-only, NO tree overlap, verified), x1=.996, y0=.385 header incl, y1~.644 in gap above blocks (blocks excluded below, no clip). Distinct focal from test-2 J-fix (m5, no header, ends Share) and FAIL-era ai-pane-blocks-solo.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: left-edge fragments clipped (Align/Top props boxes, stray text) and 'When the button is clicked:' clipped at bottom edge, despite legible prompt bubble."
+  },
+  {
+   "n": 4,
+   "src": "pool/demoplan8767-designer.png",
+   "rect": [
+    0.555,
+    0.06,
+    0.998,
+    0.575
+   ],
+   "ukey": [
+    "demoplan8767",
+    "tree-props-pool"
+   ],
+   "note": "G: DemoPlan tree+props whole (Screen1/StatsTitle/WeekLabel/BackButton + props to Align Vertical), dense right props column, pane-free, toast-free. NOTE: F round failed this src as 'duplicate of test-06 store band' - pixels show DemoPlan (#444444FF, StatsTitle) distinct app; rebuilt per brief pool directive, honest risk noted.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: legible Stats screen tree + properties (#444444FF, Left: 1), whole. Dense. Keeper (minor partial label at bottom edge, non-focal)."
+  },
+  {
+   "n": 5,
+   "src": "pool/blockshero1797106472-designer.png",
+   "rect": [
+    0.5451,
+    0.05,
+    1.0,
+    0.6152
+   ],
+   "ukey": [
+    "blockshero1797106472",
+    "tree-props-pool"
+   ],
+   "note": "H: blockshero tree+props COMPLETE band (chips Screen1..HistoryList WHOLE incl expand arrows, y1=.615 in HistoryList/TinyDB1 gap; props About..Align Vertical WHOLE, Background Color label at edge); pane-free, toast-free. Distinct app/focal from passes (test-1 event, test-4 demoplan, test-8 store, test-10 streak tree-props) and from hero-8 rebuild (different focal: tree-props vs tight). Minor: 'Background Color' label at bottom edge.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: legible Habit tree (Title/Streak/LastDone/Done/Reset/History) + properties, whole. Keeper (minor bottom-edge label)."
+  },
+  {
+   "n": 6,
+   "src": "masters5/store1-designer.png",
+   "rect": [
+    0.5827,
+    0.095,
+    1.0,
+    0.495
+   ],
+   "ukey": [
+    "store1",
+    "tree-props-top-m5"
+   ],
+   "note": "F: store tree+props top band m5: chips Screen1..HomeButton WHOLE (y1=.495 in HomeButton/KitchenButton gap), props About..Align Horizontal value legible (box bottom border at frame edge), pane-free, toast-free. Distinct capture from kept test-2 posters-real store tree-props.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: legible Store tree + properties (#4527A0FF, Center: 3), chips whole. Keeper."
+  },
+  {
+   "n": 7,
+   "src": "newpool5/fittrackpro-designer-texted.png",
+   "rect": [
+    0.612,
+    0.145,
+    1.0,
+    0.517
+   ],
+   "ukey": [
+    "fittrackpro",
+    "tree-props-newpool5"
+   ],
+   "note": "J: FitTrackPro tree+props COMPLETE band (newpool5 designer, x0=.612 tree left whole, y0=.145 props header/Common properties incl, y1~.517 gap below Font Typeface box; chips Screen1/Label1/Label2/Button1/Button2 WHOLE, props Background Color..Font Typeface + Text=Reset whole; pane-free, toast-free, phone excluded so no blank-phone risk). Distinct new app from PASS test tree bands (event/demoplan/blockshero/store/streak).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit (verified full-size): legible tree (Screen1/Label1/Label2/Button1/Button2) + state/props (Enabled, Font Size 14.0, Text Reset), whole. Keeper."
+  },
+  {
+   "n": 8,
+   "src": "recipebox-designer-texted.png",
+   "rect": [
+    0.54,
+    0.14,
+    1.0,
+    0.62
+   ],
+   "ukey": [
+    "recipebox",
+    "tree-props-J"
+   ],
+   "note": "recipebox tree-props (dedupe-J)",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate of features-test-07: identical generic template content (Screen1/Label1/Label2/Button1/Button2 + Button2 props #444444FF/14.0); also 'Width' label clipped at bottom edge."
+  },
+  {
+   "n": 9,
+   "src": "fresh/habittracker-1-designer-ai2.png",
+   "rect": [
+    0.695,
+    0.445,
+    0.991,
+    0.7288
+   ],
+   "ukey": [
+    "habittracker-1-fresh",
+    "ai-pane-prompt-live"
+   ],
+   "note": "J-fix: fresh habit AI pane prompt+live-reply RE-CROPPED (first J attempt x0=.705 included tree sliver; x0=.695 = proven pane left edge from PASS prompt focals, tree sliver excluded). y0=.445 gap above TODAY/bubble, y1~.741<=.78 in reply gap; 'Why is my streak still 0?' bubble + live-read reply whole legible, Share/composer excluded. Distinct focal from FAIL-era ai-pane-thread-complete (letterboxed .395-.86).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: AI live-read whole and legible ('Why is my streak still 0?' + full reply incl. TinyDB read/default 0), dense. Distinct focal from test-02 prompt+blocks. Keeper."
+  },
+  {
+   "n": 10,
+   "src": "pool/my-streak-app-designer.png",
+   "rect": [
+    0.555,
+    0.06,
+    0.998,
+    0.575
+   ],
+   "ukey": [
+    "my-streak-app",
+    "tree-props-pool"
+   ],
+   "note": "G: My Streak App tree+props whole (Screen1/Label1/Button1 + props to Align Vertical #444444FF), pane-free, toast-free. Distinct app/focal.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: legible generic tree (Screen1/Label1/Button1) + Screen properties (#444444FF, Left: 1), whole. Distinct chip set from test-07. Keeper."
+  }
+ ],
+ "features-ship": [
+  {
+   "n": 1,
+   "src": "/tmp/kodular-img-probe/masters8/habit1-export-menu.png",
+   "rect": [
+    0.0201,
+    0.0,
+    0.975,
+    0.9158
+   ],
+   "ukey": [
+    "habit1",
+    "export-menu"
+   ],
+   "note": "MENU widened x1=.975 so fit height .915 includes phone bottom bezel (~.905): Export menu .apk/.aab/YAIL + top bar legible, phone WHOLE, toast y.934 excluded",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit (verified full-size): open Export menu legible (Android App (.apk)/(.aab)/Generate YAIL), Habit phone whole incl. bezel. Keeper (minor non-focal left-edge palette clip)."
+  },
+  {
+   "n": 2,
+   "src": "/tmp/kodular-img-probe/masters8/store1-export-menu.png",
+   "rect": [
+    0.0201,
+    0.0,
+    0.975,
+    0.9158
+   ],
+   "ukey": [
+    "store1",
+    "export-menu"
+   ],
+   "note": "MENU widened: menu + top bar legible, phone WHOLE (bottom bezel in frame), toast excluded",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible (.apk/.aab/YAIL), Store phone whole. Keeper."
+  },
+  {
+   "n": 3,
+   "src": "posters-real/my-super-viral-app-export.png",
+   "rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.935
+   ],
+   "ukey": [
+    "my-super-viral-app",
+    "export-menu-posters"
+   ],
+   "note": "G: OPEN Export menu verified in pixels (.apk/.aab/Generate YAIL legible at 1200px - F's FAIL reason was wrong about this file; menu IS open), phone whole Welcome!/Start, FULL window incl whole bezel (y1=.935, no toast in source), distinct app from ship passes 1/2/6.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible, viral phone whole (Welcome!/Start). Keeper."
+  },
+  {
+   "n": 4,
+   "src": "newpool5/fittrackpro-export-texted.png",
+   "rect": [
+    0.015,
+    0.0,
+    0.993,
+    0.9376
+   ],
+   "ukey": [
+    "fittrackpro",
+    "export-menu-newpool5"
+   ],
+   "note": "J: FitTrackPro OPEN Export menu verified at 1200px (Android App (.apk)/Android App Bundle (.aab)/Generate YAIL legible, menu x~.275-.425 y~.035-.165 whole in rect); phone WHOLE FitTrack/0 km/Log run/Reset incl bottom bezel (y1~.938), toast-free source (no toast visible at bottom), full frame. Distinct new app from ship PASSes (habit/store/viral/event/streak menus).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible, FitTrackPro phone whole and clean (FitTrack/0 km/Log run/Reset). Distinct new app. Keeper."
+  },
+  {
+   "n": 5,
+   "src": "fresh2/eventcheckin-1-export-menuF.png",
+   "rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.92
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "export-menu-fresh2"
+   ],
+   "note": "G: fresh2 event OPEN menu legible (verified native crop), phone whole Community Meetup/0 checked in, toast y.934 excluded (y1=.92 incl bezel). First event export-menu focal; distinct app from ship passes. (F round failed this as store dup - pixels show Event Check-in, not Store.)",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible, Event phone whole (Community Meetup/0 checked in). Keeper."
+  },
+  {
+   "n": 6,
+   "src": "newpool5/recipebox-export-texted.png",
+   "rect": [
+    0.015,
+    0.0,
+    0.993,
+    0.9376
+   ],
+   "ukey": [
+    "recipebox",
+    "export-menu-newpool5"
+   ],
+   "note": "J: RecipeBox OPEN Export menu verified legible at 1200px (.apk/.aab/Generate YAIL whole); phone WHOLE RecipeBox/12 recipes/Add recipe/Shuffle incl bezel, toast-free. Distinct new app from ship PASS menus.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality (verified full-size): Export menu legible, but phone focal garbled \u2014 'Recipe/Box/12/recipes' labels overlap Add recipe/Shuffle buttons in source (same defect as features-hero-06)."
+  },
+  {
+   "n": 7,
+   "src": "posters-real/my-streak-app-export.png",
+   "rect": [
+    0.0,
+    0.0,
+    1.0,
+    0.9152
+   ],
+   "ukey": [
+    "my-streak-app",
+    "export-menu-posters"
+   ],
+   "note": "H: posters-real my-streak OPEN Export menu verified pixel-level (.apk/.aab/Generate YAIL legible at 1200px; closed-menu captures habit/store/event/blockshero rejected after zoom check - only fresh2 + this file have menu open); phone whole My Streak App!/Daily streak/Log today incl bezel, toast-free (no yellow in source), full window. Distinct app from ship passes 1 habit,2 store,3 viral,4 rentflow,5 event,6 demoplan,9 rental.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible, My Streak phone whole (Daily streak/Log today). Keeper."
+  },
+  {
+   "n": 8,
+   "src": "newpool5/moneywise-export-texted.png",
+   "rect": [
+    0.015,
+    0.0,
+    0.993,
+    0.9376
+   ],
+   "ukey": [
+    "moneywise",
+    "export-menu-newpool5"
+   ],
+   "note": "J: MoneyWise OPEN Export menu verified legible at 1200px (.apk/.aab/Generate YAIL whole); phone WHOLE MoneyWise/$0 saved/Add expense/Summary incl bezel, toast-free. Distinct new app from ship PASS menus (fixes old store dup).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible, MoneyWise phone whole and clean ($0 saved/Add expense/Summary). Distinct new app. Keeper."
+  },
+  {
+   "n": 9,
+   "src": "newpool5/quizmaster-export-texted.png",
+   "rect": [
+    0.015,
+    0.0,
+    0.993,
+    0.9376
+   ],
+   "ukey": [
+    "quizmaster",
+    "export-menu-newpool5"
+   ],
+   "note": "J: QuizMaster OPEN Export menu verified legible at 1200px (.apk/.aab/Generate YAIL whole); phone WHOLE Quiz Master/Score: 0/Next question/Restart incl bezel, toast-free. Distinct new app from ship PASS menus (fixes old blank RentalManager phone).",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Copy-fit: open Export menu legible, QuizMaster phone whole and clean (Quiz Master/Score: 0/Next question/Restart). Distinct new app. Keeper."
+  },
+  {
+   "n": 10,
+   "src": "newpool5/tunewave-export-texted.png",
+   "rect": [
+    0.015,
+    0.0,
+    0.993,
+    0.9376
+   ],
+   "ukey": [
+    "tunewave",
+    "export-menu-newpool5"
+   ],
+   "note": "J: TuneWave OPEN Export menu verified legible at 1200px (.apk/.aab/Generate YAIL whole); phone WHOLE TuneWave/Now playing/Play/Skip incl bezel, toast-free. Distinct new app fills previously unfillable ship-10 with a genuine open-menu capture; distinct from ship PASS menus.",
+   "kind": "fullwin",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality (verified full-size): Export menu legible, but phone focal has overlapping text \u2014 'Now playing' label wraps behind/over the Play button in source."
+  }
+ ],
+ "poster-prompt-ai": [
+  {
+   "n": 1,
+   "src": "/tmp/kodular-img-probe/posters-real/habittracker-1-ai.png",
+   "rect": [
+    0.6701,
+    0.3853,
+    1.0,
+    0.6755
+   ],
+   "ukey": [
+    "habittracker-1",
+    "ai",
+    "pane-top"
+   ],
+   "note": "E: pane-top complete to fired. (D1 cut mid-line at y1 .6527); wider than pass prompt5 (x .67-1.0 incl pane margins), ends y .676 pre-share",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "First streak-thread head framing; chip and reply legible at ~1100px, paras complete."
+  },
+  {
+   "n": 2,
+   "src": "fresh/habittracker-1-designer-ai2.png",
+   "rect": [
+    0.6951,
+    0.4717,
+    0.991,
+    0.7326
+   ],
+   "ukey": [
+    "habittracker-1",
+    "designer-ai2",
+    "pane-tail-vars"
+   ],
+   "note": "I: designer-ai2 pane-only tail-vars starts FIRST StreakLabel line (.631 gap above=whole) ends COMPLETE at 'variables.' (.697) y1=.730<=.78, whole pane; end-line vars basis distinct from all passes (p1 fired, p4 Share, p8 default) and start basis from r3 LineA (starts Screen1 line, ends Share) - designer-ai2 surface. Habit thread lines (native ink bands): chiphdr .377-.392, Live .407-.421/.486-.500, Screen1 .527-.542, default .556-.566, NoLog .579-.595, fired .606-.618, StreakLabel1 .631-.645, StreakLabel2 .660-.670, vars .684-.697, meta .710-.723. Pane x .695-.991. [satfrac=0.009]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "First tail-zoom framing; full streak reply legible complete, distinct focal from prompt-1."
+  },
+  {
+   "n": 3,
+   "src": "posters-real/habittracker-1-blocks-z22.png",
+   "rect": [
+    0.6951,
+    0.356,
+    0.991,
+    0.6163
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-z22",
+    "pane-head-nolog"
+   ],
+   "note": "J: blocks-z22 pane-only head..NoLog \u2014 full header, Live1+Live2+Screen1+default+NoLog whole, ends in the gap above 'fired.' (y1<.62): end-line NoLog is new (passes end fired/vars/Share); z22 surface never used for this slot. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.017]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate head focal of prompt-1 (same HabitTracker streak thread); bottom line clipped mid-text."
+  },
+  {
+   "n": 4,
+   "src": "/tmp/kodular-img-probe/fresh/habittracker-1-designer-ai2.png",
+   "rect": [
+    0.6948,
+    0.3652,
+    0.9906,
+    0.7565
+   ],
+   "ukey": [
+    "habittracker-1",
+    "designer-ai2",
+    "combo-full-tail"
+   ],
+   "note": "F: designer-ai2 pane-only x0=.6948 (pane left edge, no clipped tree sliver); header+chip+complete reply to Share Feedback y1 .7565 <=.78 pre-composer; distinct surface+focal from pass prompt9 (ai wide x.5559) and prompt1 pane-top just-passed partial - combo-full-tail ends at Share Feedback. Pane pixels shared across ai captures (source limit).",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Distinct full-pane framing: header plus complete thread incl Share Feedback, legible."
+  },
+  {
+   "n": 5,
+   "src": "posters-real/habittracker-1-blocks-ai.png",
+   "rect": [
+    0.6951,
+    0.512,
+    0.991,
+    0.7728
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai",
+    "pane-tail-lineA"
+   ],
+   "note": "I: posters blocks-ai pane-only tail-lineA starts 'Screen1.Initialize' line ends COMPLETE at Share Feedback y1=.772<=.78, whole pane; blocks-ai surface (canvas behind pane, chip whole below y.512) distinct from ai prompt1/2 bands; end-line Share shared with p4 designer-ai2 but start-line Screen1 distinct. Habit thread lines (native ink bands): chiphdr .377-.392, Live .407-.421/.486-.500, Screen1 .527-.542, default .556-.566, NoLog .579-.595, fired .606-.618, StreakLabel1 .631-.645, StreakLabel2 .660-.670, vars .684-.697, meta .710-.723. Pane x .695-.991. [satfrac=0.004]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate tail focal of prompt-2 (same streak reply, same zoom); exact rect reused in review-2."
+  },
+  {
+   "n": 6,
+   "src": "fresh/habittracker-1-blocks-ai2.png",
+   "rect": [
+    0.6951,
+    0.3989,
+    0.991,
+    0.6592
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai2",
+    "pane-live-nolog"
+   ],
+   "note": "J: blocks-ai2 pane-only Live1..NoLog \u2014 starts in gap above 'Live right now' (chip excluded, y0=.399), ends COMPLETE at 'has not fired.' line, gap above fired: start-line Live1 + end-line NoLog both distinct from pass bands (p1 hdr..fired, p2 Live..vars, p4 hdr..Share, p5 Screen1..Share). LineA re-use tried in I and failed dup, so moved to this unused mid band. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.012]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate head/live focal of prompt-1 (same streak thread, 16:12 capture)."
+  },
+  {
+   "n": 7,
+   "src": "posters-real/habittracker-1-blocks-ai.png",
+   "rect": [
+    0.6951,
+    0.356,
+    0.991,
+    0.6163
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai",
+    "pane-head-nolog"
+   ],
+   "note": "J: blocks-ai pane-only head..NoLog \u2014 full header (y0=.356), ends COMPLETE at 'has not fired.' with gap before 'fired.' (fixes I clip at 'default, 0.'); end-line NoLog new vs passes. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.01]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate head focal of prompt-1/prompt-3 (identical rect to prompt-3, different capture)."
+  },
+  {
+   "n": 8,
+   "src": "fresh/habittracker-1-designer-ai2.png",
+   "rect": [
+    0.6951,
+    0.513,
+    0.991,
+    0.7734
+   ],
+   "ukey": [
+    "habittracker-1",
+    "designer-ai2",
+    "pane-screen-nolog"
+   ],
+   "note": "J: designer-ai2 pane-only Screen1..NoLog \u2014 starts at 'Screen1.Initialize read...' line (gap above), ends COMPLETE 'has not fired.': start/end pair unused by passes (p2 starts Live/StreakLabel, p5 starts Screen1 but ends Share). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.0]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate tail focal of prompt-2 (same zoom as prompt-5; exact rect reused in review-10)."
+  },
+  {
+   "n": 9,
+   "src": "posters-real/my-super-viral-app-ai.png",
+   "rect": [
+    0.5559,
+    0.356,
+    1.0,
+    0.6446
+   ],
+   "ukey": [
+    "my-super-viral-app",
+    "ai",
+    "combo-wide-top"
+   ],
+   "note": "J: viral combo-wide-top \u2014 designer tree context left (x .556) + pane header+prompt+'Done.' complete; y1=.6446 ends just below Done line (viral pane below Done is blank to composer \u2014 tight end removes the >50% blank that failed p3); NOT habit Share band. Viral uses in kept PASS set: 0, so within cap of 2 incl passes. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.003]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: >50% blank left half; small pane at right, chip/reply tiny at ~1100px. Different project, not a duplicate."
+  },
+  {
+   "n": 10,
+   "src": "fresh/habittracker-1-designer-ai2.png",
+   "rect": [
+    0.6951,
+    0.4717,
+    0.991,
+    0.7321
+   ],
+   "ukey": [
+    "habittracker-1",
+    "designer-ai2",
+    "pane-live2-fired"
+   ],
+   "note": "J: designer-ai2 pane-only Live2..fired \u2014 y0=.472 starts Live2 (.486, gap above), ends COMPLETE at 'fired.' paragraph end (gap above StreakLabel1): distinct from p2 tail-vars (ends vars) and p1 head..fired (starts hdr). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.009]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate tail/live2 focal of prompt-2 (near-identical rect, same designer-ai2 capture)."
+  }
+ ],
+ "poster-chat-blocks": [
+  {
+   "n": 1,
+   "src": "/tmp/kodular-img-probe/fresh/habittracker-1-blocks-z28.png",
+   "rect": [
+    0.465,
+    0.185,
+    0.725,
+    0.31
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-z28",
+    "click-init"
+   ],
+   "note": "F: canvas-first DoneButton.Click COMPLETE + initialize streak to 0-chip whole tight band (verified full-size read); no pane, no warnings badge (x.23-.31 y.87+ excluded); dense hat+init fill frame height",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: no AI chip or drop target visible; DoneButton blocks sparse with >45% blank dotted canvas. First habit click focal but fails slot quality."
+  },
+  {
+   "n": 2,
+   "src": "fresh/eventcheckin-1-blocks-z135t.png",
+   "rect": [
+    0.4601,
+    0.3413,
+    0.8851,
+    0.5815
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "blocks-z135t",
+    "click-init"
+   ],
+   "note": "J: event z135t CheckInButton.Click hat tight (hat+Notifier+init-count+'Enter a name' whole, names excluded below in gap): HONEST SOURCE LIMIT \u2014 init-count row overlays Notifier row in the capture; no crop removes overlap without cutting a row. No pane/warnings. Expected fail on source overlap; kept as honest placeholder. [satfrac=0.471]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: no chip visible; bottom Screen1.Initialize handler feet clipped at bottom edge. First event names+screen focal."
+  },
+  {
+   "n": 3,
+   "src": "fresh/habittracker-1-blocks-z135t.png",
+   "rect": [
+    0.5344,
+    0.1402,
+    0.6649,
+    0.2549
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-z135t",
+    "click-init-tight"
+   ],
+   "note": "J: habit z135t DoneButton.Click COMPLETE + initialize streak to 0 tight top (band y .155-.237 sat-measured, x .438-.650 whole incl 0-chip): no AI pane (starts y~.36, excluded below frame), no warnings, dense. Distinct surface z135t from PASS c1 z28 (same handler \u2014 honest surface variant, tightest possible framing). [satfrac=0.341]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate habit click-init focal of chat-1 (same DoneButton->streak 0 blocks, tighter zoom); also no chip."
+  },
+  {
+   "n": 4,
+   "src": "fresh/storecatalog-1-blocks-z165.png",
+   "rect": [
+    0.3431,
+    0.2739,
+    0.7191,
+    0.5886
+   ],
+   "ukey": [
+    "storecatalog-1",
+    "blocks-z165",
+    "products-cart"
+   ],
+   "note": "J: store z165 products(6)+cart pair (bands y .276-.526 + cart .530-.564): frame to pane edge x1=.719; HONEST SOURCE LIMIT \u2014 price rows run under the AI pane edge in this capture (right ends covered), Screen1 below excluded. Focal subset of PASS c5 triple (surface variant). [satfrac=0.679]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: right-edge product strings clipped, AddButton hat clipped at top, pane fragment overlaps right edge; no readable chip. First store products+cart focal."
+  },
+  {
+   "n": 5,
+   "src": "/tmp/kodular-img-probe/fresh/storecatalog-1-blocks-z135t.png",
+   "rect": [
+    0.24,
+    0.17,
+    0.69,
+    0.66
+   ],
+   "ukey": [
+    "storecatalog-1",
+    "blocks-z135t",
+    "products-cart-screen"
+   ],
+   "note": "F: initialize products (6 pink) + cart empty + Screen1.Initialize set ProductList COMPLETE; AddButton hat clipped in SOURCE top excluded (y0 .17 below); x0 .24 else whole; no pane/warnings",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate store products+cart focal of chat-4; right-edge strings clipped; no chip."
+  },
+  {
+   "n": 6,
+   "src": "fresh/storecatalog-1-blocks-z135t.png",
+   "rect": [
+    0.2149,
+    0.1413,
+    0.7191,
+    0.5511
+   ],
+   "ukey": [
+    "storecatalog-1",
+    "blocks-z135t",
+    "products-cart"
+   ],
+   "note": "J: store z135t products+cart pair only (Screen1 excluded below cart): HONEST placeholder \u2014 focal is subset of PASS c5 triple (same project/surface); no second clean store focal exists. Cleanest no-clip pair framing (x1=.719 pane edge). [satfrac=0.46]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate store products+cart focal of chat-4; left do/else and right pane/label fragments clipped and overlapping; no chip."
+  },
+  {
+   "n": 7,
+   "src": "fresh/eventcheckin-1-blocks-z135t.png",
+   "rect": [
+    0.6795,
+    0.513,
+    0.875,
+    0.6848
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "blocks-z135t",
+    "names-screen"
+   ],
+   "note": "J: event z135t initialize names (Ana/Tom/Priya whole) + Screen1.Initialize (CountLabel join + AttendeesList) COMPLETE pair (band y .526-.671, x .469-.860): click above excluded, no pane/warnings. Distinct surface z135t from PASS c8 z28 \u2014 honest same-handler surface variant with clean framing (verified full-size). [satfrac=0.451]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: handler complete and legible, unique solo-screen focal, but no AI chip/drop target visible as slot requires."
+  },
+  {
+   "n": 8,
+   "src": "/tmp/kodular-img-probe/fresh/eventcheckin-1-blocks-z28.png",
+   "rect": [
+    0.5,
+    0.415,
+    0.99,
+    0.785
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "blocks-z28",
+    "names-init"
+   ],
+   "note": "F: initialize names make-a-list (Ana/Tom/Priya complete) + Screen1.Initialize set Count/Attendees COMPLETE; NO click band (y0 .415 below click-overlap source); x1 .99 get-global-names whole; no warnings",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate event names+screen focal of chat-2 (same names init + Screen1.Initialize pair, different source); no chip."
+  },
+  {
+   "n": 9,
+   "src": "fresh/eventcheckin-1-blocks-z28.png",
+   "rect": [
+    0.5,
+    0.2886,
+    0.9899,
+    0.7201
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "blocks-z28",
+    "screen-init"
+   ],
+   "note": "J: event z28 Screen1.Initialize solo bottom-anchored (CountLabel join + AttendeesList whole): HONEST placeholder \u2014 Screen1 is second focal of PASS c8 pair; no third clean event handler exists (click overlaps in source). Names excluded above by crop top. [satfrac=0.414]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate event names+screen focal of chat-2; top purple fragment and bottom handler clipped; no chip."
+  },
+  {
+   "n": 10,
+   "src": "fresh/storecatalog-1-blocks-z135t.png",
+   "rect": [
+    0.2399,
+    0.2636,
+    0.6899,
+    0.6598
+   ],
+   "ukey": [
+    "storecatalog-1",
+    "blocks-z135t",
+    "products-cart-screen-r3pull"
+   ],
+   "note": "J: store z135t triple bottom-anchored reframe (products+cart+Screen1): HONEST placeholder dup of PASS c5 (no distinct store focal remains \u2014 AfterPicking runs under pane, AddButton clipped in source). Cleanest available framing. [satfrac=0.384]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate store products+cart-screen focal of chat-4/chat-5 (exact rect of chat-5); top blocks clipped at top edge; no chip."
+  }
+ ],
+ "poster-review": [
+  {
+   "n": 1,
+   "src": "/tmp/kodular-img-probe/posters-real/habittracker-1-ai.png",
+   "rect": [
+    0.5559,
+    0.3,
+    1.0,
+    0.6908
+   ],
+   "ukey": [
+    "habittracker-1",
+    "ai",
+    "combo-top-wide"
+   ],
+   "note": "G-fix: ai combo-top-wide x .5559 incl tree+props above pane, ends COMPLETE at fired. (y1\u2248.69); distinct from pass review2 pane-top-wide (x .60 ends .732 mid-StreakLabel para)",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: unique combo-wide focal but pane text too small to read at ~1100px; left component labels clipped."
+  },
+  {
+   "n": 2,
+   "src": "posters-real/habittracker-1-blocks-ai.png",
+   "rect": [
+    0.6951,
+    0.513,
+    0.991,
+    0.7734
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai",
+    "pane-screen-nolog"
+   ],
+   "note": "J: blocks-ai pane-only Screen1..NoLog \u2014 starts 'Screen1.Initialize read...' ends COMPLETE 'has not fired.'; distinct from r1 (hdr start) and r5 (Live1..default). Twin band to prompt-8 J on designer-ai2 surface \u2014 pixels shared (honest), surfaces kept distinct per slot convention. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.004]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate tail focal of prompt-2 (exact rect of prompt-5, same streak reply)."
+  },
+  {
+   "n": 3,
+   "src": "posters-real/habittracker-1-ai.png",
+   "rect": [
+    0.6951,
+    0.3989,
+    0.991,
+    0.6592
+   ],
+   "ukey": [
+    "habittracker-1",
+    "ai",
+    "pane-live-nolog"
+   ],
+   "note": "J: ai pane-only Live1..NoLog \u2014 chip excluded (y0=.399 gap), Live1..default..NoLog whole, ends above 'fired.': distinct from r1 combo (starts hdr+tree) and r5 (ends default). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.009]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate live/head focal of prompt-1 (exact rect of prompt-6, same streak thread)."
+  },
+  {
+   "n": 4,
+   "src": "posters-real/habittracker-1-blocks-ai.png",
+   "rect": [
+    0.6951,
+    0.4717,
+    0.991,
+    0.7321
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai",
+    "pane-live2-fired"
+   ],
+   "note": "J: blocks-ai pane-only Live2..fired \u2014 starts Live2 line, ends COMPLETE 'fired.' paragraph (gap above StreakLabel1); replaces viral wide (viral band held by prompt J-3/J-9 focals, would dup). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.011]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate live2/tail focal of prompt-2 (exact rect of prompt-10)."
+  },
+  {
+   "n": 5,
+   "src": "fresh/habittracker-1-blocks-ai2.png",
+   "rect": [
+    0.6951,
+    0.356,
+    0.991,
+    0.6168
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai2",
+    "pane-head-top2"
+   ],
+   "note": "I: fresh blocks-ai2 pane-only head-top2 full header ends 'default, 0.' y1=.616; blocks-ai2 surface distinct from prompt7 posters blocks-ai head-top2 and prompt8 designer-ai2 - honest surface variant. Habit thread lines (native ink bands): chiphdr .377-.392, Live .407-.421/.486-.500, Screen1 .527-.542, default .556-.566, NoLog .579-.595, fired .606-.618, StreakLabel1 .631-.645, StreakLabel2 .660-.670, vars .684-.697, meta .710-.723. Pane x .695-.991. [satfrac=0.011]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate head focal of prompt-1 (rect matches prompt-3/prompt-7 group)."
+  },
+  {
+   "n": 6,
+   "src": "posters-real/habittracker-1-blocks-z22.png",
+   "rect": [
+    0.6951,
+    0.5033,
+    0.991,
+    0.7636
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-z22",
+    "pane-screen-fired"
+   ],
+   "note": "J: blocks-z22 pane-only Screen1..fired \u2014 starts Screen1 line (.513) ends COMPLETE at 'fired.' (y1<.65, Streak lines excluded): end-line fired with Screen1 start is unused (r1 starts hdr). z22 surface new for review. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.006]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate tail-screen focal of prompt-2 group (same streak reply zoom)."
+  },
+  {
+   "n": 7,
+   "src": "posters-real/habittracker-1-ai.png",
+   "rect": [
+    0.6951,
+    0.356,
+    0.991,
+    0.6163
+   ],
+   "ukey": [
+    "habittracker-1",
+    "ai",
+    "pane-head-nolog"
+   ],
+   "note": "J: ai pane-only head..NoLog \u2014 full header, ends COMPLETE 'has not fired.' (fixes I review7 mid-line clip: end moved from StreakLabel para to NoLog line end + gap). Distinct from r1 (ends fired incl Streak1 start) \u2014 honest near band, start/end lines differ. Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.009]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate head focal of prompt-1 (exact rect of prompt-3)."
+  },
+  {
+   "n": 8,
+   "src": "fresh/habittracker-1-blocks-ai2.png",
+   "rect": [
+    0.6951,
+    0.4717,
+    0.991,
+    0.7321
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai2",
+    "pane-live2-fired"
+   ],
+   "note": "J: blocks-ai2 pane-only Live2..fired \u2014 starts Live2, ends COMPLETE 'fired.'; replaces chip-streak1 (I failed dup+top clip). Surface twin of review-4 J blocks-ai (honest). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.011]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate live2 focal of prompt-2 (exact rect of review-4/prompt-10)."
+  },
+  {
+   "n": 9,
+   "src": "fresh/habittracker-1-designer-ai2.png",
+   "rect": [
+    0.6951,
+    0.3989,
+    0.991,
+    0.6592
+   ],
+   "ukey": [
+    "habittracker-1",
+    "designer-ai2",
+    "pane-live-nolog"
+   ],
+   "note": "J: designer-ai2 pane-only Live1..NoLog \u2014 chip excluded, ends COMPLETE 'has not fired.'; replaces I LineA dup (prompt-5 pass holds LineA). Surface twin of review-3 J ai (honest). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.009]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate live/head focal of prompt-1 (exact rect of prompt-6)."
+  },
+  {
+   "n": 10,
+   "src": "fresh/habittracker-1-blocks-ai2.png",
+   "rect": [
+    0.6951,
+    0.513,
+    0.991,
+    0.7734
+   ],
+   "ukey": [
+    "habittracker-1",
+    "blocks-ai2",
+    "pane-screen-nolog"
+   ],
+   "note": "J: blocks-ai2 pane-only Screen1..NoLog \u2014 starts Screen1 line ends NoLog complete; replaces I tail-live dup of prompt-2. Surface twin of review-2 J blocks-ai / prompt-8 J designer-ai2 (honest surface variants). Habit thread native ink bands (all habit AI captures identical): hdr .377-.388, Live1 .407-.422, Live2 .486-.499, Screen1 .528-.542, default .557-.568, NoLog .580-.595, fired .606-.618, Streak1 .632-.647, Streak2 .661-.670, vars .684-.699, meta .710-.722. Pane x .695-.991. [satfrac=0.004]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate tail focal of prompt-2 (exact rect of prompt-8)."
+  }
+ ],
+ "poster-plan": [
+  {
+   "n": 1,
+   "src": "habittracker-1-designer.png",
+   "rect": [
+    0.02,
+    0.03,
+    1.0,
+    0.893
+   ],
+   "ukey": "habit-plan:full",
+   "note": "habit designer full window toast-free",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Edge-clipped: phone bottom cut at frame bottom, Creator nav clipped at top, Palette/project name clipped at left (full-size verified). Phone/tree legible but clipped."
+  },
+  {
+   "n": 2,
+   "src": "posters-real/my-super-viral-app-designer.png",
+   "rect": [
+    0.02,
+    0.05,
+    1.0,
+    0.99
+   ],
+   "ukey": [
+    "my-super-viral-app",
+    "designer",
+    "full"
+   ],
+   "note": "real designer full",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: phone mostly blank, Welcome/Start tiny and illegible at ~1100px; top/left Creator chrome clipped."
+  },
+  {
+   "n": 3,
+   "src": "storecatalog-1-designer.png",
+   "rect": [
+    0.02,
+    0.03,
+    1.0,
+    0.893
+   ],
+   "ukey": "storecatalog-1-plan:full",
+   "note": "storecatalog-1 designer full window",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Edge-clipped: phone bottom, top nav and left Palette all cut (full-size verified); Maker's Market legible but framing fails."
+  },
+  {
+   "n": 4,
+   "src": "eventcheckin-1-designer.png",
+   "rect": [
+    0.02,
+    0.03,
+    1.0,
+    0.893
+   ],
+   "ukey": "eventcheckin-1-plan:full",
+   "note": "eventcheckin-1 designer full window",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Edge-clipped: phone bottom cut at frame edge, nav/left clipped; 0 checked in legible but framing fails."
+  },
+  {
+   "n": 5,
+   "src": "my-streak-app-designer.png",
+   "rect": [
+    0.02,
+    0.03,
+    1.0,
+    0.893
+   ],
+   "ukey": "my-streak-app-plan:full",
+   "note": "streak designer full window",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality+clipping: phone near-blank with tiny Daily streak/Log today labels; phone bottom and chrome clipped at edges."
+  },
+  {
+   "n": 6,
+   "src": "newpool5/fittrackpro-designer-texted.png",
+   "rect": [
+    0.0201,
+    0.0299,
+    1.0,
+    0.8929
+   ],
+   "ukey": [
+    "fittrackpro",
+    "designer-texted",
+    "full"
+   ],
+   "note": "J: fittrackpro designer-texted FULL window (x .02-1.0, y .03-.893 aspect-true 16:9, phone bezels whole): phone FitTrack/0 km/Log run/Reset legible, tree Screen1..Button2 + Button2 props whole (#444444FF, Text Reset). Distinct new project from PASS plan 1-5 fulls (habit/viral/storecatalog-1/eventcheckin-1/my-streak). [satfrac=0.031]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality+clipping: phone near-blank, FitTrack/Log run/Reset labels tiny at ~1100px; edges clipped."
+  },
+  {
+   "n": 7,
+   "src": "newpool5/moneywise-designer-texted.png",
+   "rect": [
+    0.0201,
+    0.0299,
+    1.0,
+    0.8929
+   ],
+   "ukey": [
+    "moneywise",
+    "designer-texted",
+    "full"
+   ],
+   "note": "J: moneywise designer-texted FULL window (x .02-1.0, y .03-.893 aspect-true 16:9, phone bezels whole): phone MoneyWise/$0 saved/Add expense/Summary legible, tree Button2 props whole (Text Summary). Distinct new project from PASS plan 1-5 fulls (habit/viral/storecatalog-1/eventcheckin-1/my-streak). [satfrac=0.031]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality+clipping: phone near-blank, MoneyWise//bin/bash saved labels tiny; edges clipped."
+  },
+  {
+   "n": 8,
+   "src": "newpool5/quizmaster-designer-texted.png",
+   "rect": [
+    0.0201,
+    0.0299,
+    1.0,
+    0.8929
+   ],
+   "ukey": [
+    "quizmaster",
+    "designer-texted",
+    "full"
+   ],
+   "note": "J: quizmaster designer-texted FULL window (x .02-1.0, y .03-.893 aspect-true 16:9, phone bezels whole): phone Quiz Master/Score: 0/Next question/Restart legible, tree Button2 props whole (Text Restart). Distinct new project from PASS plan 1-5 fulls (habit/viral/storecatalog-1/eventcheckin-1/my-streak). [satfrac=0.031]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality+clipping: phone near-blank, Quiz Master/Score labels tiny; edges clipped."
+  },
+  {
+   "n": 9,
+   "src": "newpool5/tripplanner-designer-texted.png",
+   "rect": [
+    0.0201,
+    0.0299,
+    1.0,
+    0.8929
+   ],
+   "ukey": [
+    "tripplanner",
+    "designer-texted",
+    "full"
+   ],
+   "note": "J: tripplanner designer-texted FULL window (x .02-1.0, y .03-.893 aspect-true 16:9, phone bezels whole): phone Trip Planner/3 trips/New trip/Map legible, tree Button2 props whole (Text Map). Distinct new project from PASS plan 1-5 fulls (habit/viral/storecatalog-1/eventcheckin-1/my-streak). [satfrac=0.031]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality+clipping: phone near-blank, Trip Planner labels tiny; edges clipped."
+  },
+  {
+   "n": 10,
+   "src": "newpool5/tunewave-designer-texted.png",
+   "rect": [
+    0.0201,
+    0.0299,
+    1.0,
+    0.8929
+   ],
+   "ukey": [
+    "tunewave",
+    "designer-texted",
+    "full"
+   ],
+   "note": "J: tunewave designer-texted FULL window (x .02-1.0, y .03-.893 aspect-true 16:9, phone bezels whole): phone TuneWave/Play/Skip legible (Label2 'Now playing' wraps behind Play button in source \u2014 minor, buttons/tree/props whole; Text Skip). Distinct new project from PASS plan 1-5 fulls (habit/viral/storecatalog-1/eventcheckin-1/my-streak). [satfrac=0.03]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality+clipping: phone near-blank, TuneWave labels tiny; edges clipped."
+  }
+ ],
+ "poster-debug": [
+  {
+   "n": 1,
+   "src": "posters-real/habittracker-1-test.png",
+   "rect": [
+    0.02,
+    0.0,
+    0.72,
+    0.45
+   ],
+   "ukey": [
+    "habittracker-1",
+    "test-menu",
+    "top"
+   ],
+   "note": "real test-menu top",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Test menu legible but phone clipped at bottom edge (Mark today as done button cut; full-size verified). First habit test focal."
+  },
+  {
+   "n": 2,
+   "src": "posters-real/my-super-viral-app-test.png",
+   "rect": [
+    0.02,
+    0.0,
+    0.72,
+    0.45
+   ],
+   "ukey": [
+    "my-super-viral-app",
+    "test-menu",
+    "top"
+   ],
+   "note": "real test-menu top",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Phone clipped at bottom edge and mostly blank (Welcome/Start tiny)."
+  },
+  {
+   "n": 3,
+   "src": "/tmp/kodular-img-probe/posters-real/rentflow-test.png",
+   "rect": [
+    0.005,
+    0.0,
+    0.55,
+    0.31
+   ],
+   "ukey": [
+    "rentflow",
+    "test-menu2",
+    "top"
+   ],
+   "note": "F: Test menu complete/legible + Creator logo whole x0 .005 + RentFlow phone bar; tight y1 .31 ends at phone bar bottom (dark blank body excluded, fix E density fail); distinct key test-menu2",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Menu legible large but phone clipped at bottom edge (RentFlow header only, cut mid-phone; full-size verified)."
+  },
+  {
+   "n": 4,
+   "src": "posters-real/storecatalog-1-test.png",
+   "rect": [
+    0.02,
+    0.0,
+    0.72,
+    0.45
+   ],
+   "ukey": [
+    "storecatalog-1",
+    "test-menu",
+    "top"
+   ],
+   "note": "real test-menu top",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Menu legible but phone clipped at bottom edge (product line cut)."
+  },
+  {
+   "n": 5,
+   "src": "posters-real/eventcheckin-1-test.png",
+   "rect": [
+    0.02,
+    0.0,
+    0.72,
+    0.45
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "test-menu",
+    "top"
+   ],
+   "note": "real test-menu top",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Menu legible but phone clipped at bottom edge."
+  },
+  {
+   "n": 6,
+   "src": "posters-real/my-streak-app-test.png",
+   "rect": [
+    0.02,
+    0.0,
+    0.72,
+    0.45
+   ],
+   "ukey": [
+    "my-streak-app",
+    "test-menu",
+    "top"
+   ],
+   "note": "real test-menu top",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Menu legible but phone clipped at bottom edge."
+  },
+  {
+   "n": 7,
+   "src": "rentalmanager-test.png",
+   "rect": [
+    0.16,
+    0.0,
+    0.68,
+    0.458
+   ],
+   "ukey": "rentalmanager-debug:test-top",
+   "note": "rentalmanager test menu top focal",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: phone below menu is blank Screen1 and clipped at bottom. Pixel-identical focal to debug-8 (Test menu + blank Screen1 phone)."
+  },
+  {
+   "n": 8,
+   "src": "/tmp/kodular-img-probe/posters-real/demoplan8767-test.png",
+   "rect": [
+    0.005,
+    0.0,
+    0.55,
+    0.31
+   ],
+   "ukey": [
+    "demoplan8767",
+    "test-menu2",
+    "top"
+   ],
+   "note": "F: Test menu COMPLETE whole (Connect/USB/Reset/Refresh all in frame, fix E right-edge clip) + Screen1 bar; garbled This-week overlap y .313+ excluded below frame; logo/nav whole x0 .005",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate pixel content of debug-7 (same Test-menu-top focal over blank Screen1 phone, different project label only); phone clipped at bottom."
+  },
+  {
+   "n": 9,
+   "src": "newpool5/fittrackpro-export-texted.png",
+   "rect": [
+    0.0049,
+    0.0,
+    0.55,
+    0.3098
+   ],
+   "ukey": [
+    "fittrackpro",
+    "export-menu",
+    "top-tight"
+   ],
+   "note": "J: FitTrackPro Export menu TOP tight (Android App .apk/.aab/Generate YAIL legible large, Creator logo whole x0=.005, FitTrack phone top): replaces blockshero test-top (dup of habit debug-01 phone+menu). New project, menu focal distinct from all PASS debug test-menu tops. [satfrac=0.104]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Wrong focal for debug slot: Export menu shown, not Test menu; phone clipped at bottom."
+  },
+  {
+   "n": 10,
+   "src": "newpool5/moneywise-export-texted.png",
+   "rect": [
+    0.0049,
+    0.0,
+    0.55,
+    0.3098
+   ],
+   "ukey": [
+    "moneywise",
+    "export-menu",
+    "top-tight"
+   ],
+   "note": "J: MoneyWise Export menu TOP tight (.apk/.aab/YAIL legible, logo whole, MoneyWise phone top): replaces storecatalog test-top (dup of storecatalog-1 debug-04). New project distinct from PASS tops. [satfrac=0.104]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Wrong focal for debug slot: Export menu shown, not Test menu; phone clipped at bottom."
+  }
+ ],
+ "poster-visual": [
+  {
+   "n": 1,
+   "src": "posters-real/storecatalog-designer.png",
+   "rect": [
+    0.0201,
+    0.1201,
+    0.9285,
+    0.9196
+   ],
+   "ukey": [
+    "storecatalog",
+    "designer",
+    "palette-phone"
+   ],
+   "note": "H: StoreCatalog (non-1) palette+phone WHOLE (y0=.120 top bezel whole, y1=.920 bottom bezel whole incl nav bar, toast y.93 excluded, palette left x0=.02 whole); distinct project from pass plan3 storecatalog-1 full (top-clipped) [satfrac=0.038]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate whole-designer palette+phone focal of plan-3 (same StoreCatalog project/surface/framing)."
+  },
+  {
+   "n": 2,
+   "src": "posters-real/eventcheckin-1-designer.png",
+   "rect": [
+    0.0201,
+    0.1554,
+    0.9285,
+    0.9082
+   ],
+   "ukey": [
+    "eventcheckin-1",
+    "designer",
+    "palette-phone"
+   ],
+   "note": "I: EventCheckIn_1 (posters-real, distinct capture from fresh designer-ai2 visual7 tight + plan4 full) palette+phone WHOLE both bezels (phone y ~.175-.92 native; y0=.1554, y1=.9084 aspect-fit 16:9 incl bottom bezel), Community Meetup/0 checked in clean (no Spring-2026 overlap of visual2 source), toast excluded below. Distinct project key eventcheckin-1+palette-phone focal. [satfrac=0.065]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate whole-designer palette+phone focal of plan-4 (same EventCheckin project/surface/framing)."
+  },
+  {
+   "n": 3,
+   "src": "posters-real/blockshero1797106472-designer.png",
+   "rect": [
+    0.0201,
+    0.1201,
+    0.9285,
+    0.9196
+   ],
+   "ukey": [
+    "blockshero1797106472",
+    "designer",
+    "palette-phone"
+   ],
+   "note": "H: BlocksHero palette+phone WHOLE (Daily streak/0 days/History+different history rows Mon12/Tue13/Wed14 legible, bezels whole, toast excluded); replaces habit dup of plan1/visual8 (habit palette-phone focals exhausted: full+tight both pass-held) [satfrac=0.046]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Duplicate whole-designer palette+phone focal of plan-1 (same Habit Tracker designer pixels)."
+  },
+  {
+   "n": 4,
+   "src": "newpool5/fittrackpro-designer-texted.png",
+   "rect": [
+    0.2399,
+    0.1554,
+    1.0,
+    0.8245
+   ],
+   "ukey": [
+    "fittrackpro",
+    "designer-texted",
+    "tight-whole"
+   ],
+   "note": "J: FitTrackPro tight-WHOLE (x .24-1.0 phone+tree+props, FitTrack/0 km/Log run/Reset legible, bezels whole y .155-.825 aspect-true; toast-free source): distinct new project from PASS visual tight holders (habit/store/event). Replaces habit1-m5 palette dup of visual-03. [satfrac=0.037]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: FitTrack phone labels tiny at top of near-blank phone, illegible at ~1100px; left palette fragments clipped."
+  },
+  {
+   "n": 5,
+   "src": "newpool5/quizmaster-designer-texted.png",
+   "rect": [
+    0.2399,
+    0.1554,
+    1.0,
+    0.8245
+   ],
+   "ukey": [
+    "quizmaster",
+    "designer-texted",
+    "tight-whole"
+   ],
+   "note": "J: QuizMaster tight-WHOLE (Quiz Master/Score: 0/Next question/Restart legible, bezels whole): distinct new project. Replaces habit1-wide palette dup of visual-03 (also fixes its density fail). [satfrac=0.037]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: Quiz Master phone labels tiny on near-blank phone, illegible at ~1100px."
+  },
+  {
+   "n": 6,
+   "src": "masters9/event1-wide-designer.png",
+   "rect": [
+    0.225,
+    0.1099,
+    1.0,
+    0.8852
+   ],
+   "ukey": [
+    "event1-wide",
+    "designer",
+    "tight-whole"
+   ],
+   "note": "I: masters9 event-wide (2880x1620) tight-WHOLE both bezels (x .225-1.0 phone+tree+props, Community Meetup/0 checked in, Ana/Tom/Priya legible; y .110-.885 incl bottom bezel, toast y~.93 excluded; AI pane top-right corner touches frame edge at y~.34 x~.93 minor); distinct wide capture from visual7 fresh tight + visual10 m5 tight-whole (same numeric geometry different capture/project-key event1-wide) - honest capture-variant; replaces store dup of visual1. [satfrac=0.054]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Distinct tight-whole focal (vs plan-4 full): phone whole and legible - 0 checked in, buttons, attendees."
+  },
+  {
+   "n": 7,
+   "src": "newpool5/tripplanner-designer-texted.png",
+   "rect": [
+    0.2399,
+    0.1554,
+    1.0,
+    0.8245
+   ],
+   "ukey": [
+    "tripplanner",
+    "designer-texted",
+    "tight-whole"
+   ],
+   "note": "J: TripPlanner tight-WHOLE (Trip Planner/3 trips/New trip/Map legible, bezels whole): distinct new project. Replaces eventcheckin-1 designer-ai2 tight (dup of visual-06). [satfrac=0.037]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: Trip Planner phone labels tiny on near-blank phone, illegible at ~1100px."
+  },
+  {
+   "n": 8,
+   "src": "/tmp/kodular-img-probe/posters-real/habittracker-1-designer.png",
+   "rect": [
+    0.2399,
+    0.1554,
+    1.0,
+    0.8245
+   ],
+   "ukey": [
+    "habittracker-1",
+    "designer",
+    "tight"
+   ],
+   "note": "habit tight phone+tree+props top-anchor phone whole; vs features-hero habit tight (m-series cap) distinct capture - verify",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Distinct tight focal (vs plan-1 full): phone whole and legible - 0 days, Mark today/Reset streak, History."
+  },
+  {
+   "n": 9,
+   "src": "/tmp/kodular-img-probe/posters-real/storecatalog-1-designer.png",
+   "rect": [
+    0.2399,
+    0.1554,
+    1.0,
+    0.8245
+   ],
+   "ukey": [
+    "storecatalog-1",
+    "designer",
+    "tight"
+   ],
+   "note": "store tight top-anchor; vs features-hero store tight m5 cap distinct - verify",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "PASS",
+   "why": "Distinct tight focal (vs plan-3/visual-1): phone whole and legible - Maker's Market, filters, product list."
+  },
+  {
+   "n": 10,
+   "src": "newpool5/moneywise-designer-texted.png",
+   "rect": [
+    0.2399,
+    0.1554,
+    1.0,
+    0.8245
+   ],
+   "ukey": [
+    "moneywise",
+    "designer-texted",
+    "tight-whole"
+   ],
+   "note": "J: MoneyWise tight-WHOLE (MoneyWise/$0 saved/Add expense/Summary legible, bezels whole): distinct new project. Replaces event1-m5 tight-whole (dup of visual-06). [satfrac=0.037]",
+   "kind": "wide169",
+   "source": "real",
+   "verdict": "FAIL",
+   "why": "Quality: MoneyWise phone labels tiny on near-blank phone, illegible at ~1100px."
+  }
+ ]
+}

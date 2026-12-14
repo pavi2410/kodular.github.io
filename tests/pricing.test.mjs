@@ -17,23 +17,60 @@ test("defaults are yearly and 2,000 credits", () => {
   assert.match(page, /id="max-2k"[^>]*checked/);
 });
 
-test("paid CTAs point at the premium route without query state", () => {
+test("paid CTAs deep-link to My-Kodular with the plan preselected", () => {
   const page = html();
-  const matches = page.match(/https:\/\/my\.kodular\.io\/premium[^"]*/g) || [];
-  assert.equal(matches.length >= 3, true);
-  assert.equal(matches.every((href) => href === "https://my.kodular.io/premium"), true);
+  assert.match(page, /href="https:\/\/my\.kodular\.io\/premium\?plan=pro-yearly"[^>]*data-plan-link="pro"[^>]*data-plan-cycle="yearly"/);
+  assert.match(page, /href="https:\/\/my\.kodular\.io\/premium\?plan=max-yearly"[^>]*data-plan-link="max"[^>]*data-plan-cycle="yearly"/);
+  assert.match(page, /href="https:\/\/my\.kodular\.io\/premium"/);
+  assert.doesNotMatch(page, /href="https:\/\/creator\.kodular\.io\/\?plan=/);
+  assert.match(page, /data-plan-cycle-sync/);
 });
 
-test("legacy is a note, not a purchasable card", () => {
+test("legacy premium note is gone from pricing", () => {
   const page = text();
-  assert.match(page, /legacy/i);
-  assert.equal((page.match(/Premium/g) || []).length, 1);
+  assert.doesNotMatch(page, /grandfathered|compare benefits in My Kodular/i);
 });
 
 test("asset limit and retired copy are correct", () => {
   assert.match(text(), /10MB/);
   assert.doesNotMatch(text(), /5MB|€15/);
   assert.doesNotMatch(html(), /max5k|max10k/);
+});
+
+test("comparison table mirrors My Kodular rows in order", () => {
+  const page = html();
+  const section = page.slice(page.indexOf("Compare plans"));
+  const labels = [
+    "Kodular AI Credits",
+    "Kodular AI Credit Top Ups",
+    "Kodular AI Plan Mode",
+    "Number of projects",
+    "Total asset size",
+    "Number of extensions per project",
+    "Monetization components",
+    "Monetization extensions",
+    "Ads while building",
+    "Screen backups",
+  ];
+  let last = -1;
+  for (const label of labels) {
+    const at = section.indexOf(label);
+    assert.ok(at > last, `${label} missing or out of order (at ${at}, prev ${last})`);
+    last = at;
+  }
+  const groups = ["Kodular AI", "Project limits", "Monetization", "Development"];
+  last = -1;
+  for (const group of groups) {
+    const at = section.indexOf(group);
+    assert.ok(at > last, `${group} missing or out of order`);
+    last = at;
+  }
+  // My-Kodular renders "Allowed" for enabled monetization extensions.
+  assert.match(section, /Allowed/);
+  // Credits row keeps the message-estimate tooltips.
+  for (const tip of ["Approx. 35 messages per month", "Approx. 160 messages per month", "640", "1,600", "3,200"]) {
+    assert.ok(section.includes(tip), `missing ${tip}`);
+  }
 });
 
 test("top-ups and comparison groups are present", () => {
