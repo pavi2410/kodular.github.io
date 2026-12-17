@@ -371,20 +371,15 @@ const faq = [
     </script>
 
     <Section
+      id="review"
+      class="scroll-mt-12"
       tone="paper"
       eyebrow="Control"
       title="You stay in charge."
       intro="AI is a collaborator, not a black box."
     >
       <div class="grid items-center gap-12 lg:grid-cols-2">
-        <DemoVideo
-          src={DEMOS.reviewApply.src}
-          webm={DEMOS.reviewApply.webm}
-          poster={DEMOS.reviewApply.poster}
-          posterM={DEMOS.reviewApply.posterM}
-          alt="Kodular AI proposed changes grouped as Added, waiting for Apply"
-          caption="Review the grouped changes. Nothing lands until you apply."
-        />
+        <DemoVideo {...DEMOS.reviewApply} aspect="4/3" />
         <div class="grid gap-5">
         {[
           { title: 'Review before apply', body: 'Proposed changes are grouped as Added, Changed, Removed, and Navigation. Apply or reject them.' },

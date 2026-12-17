@@ -1,68 +1,122 @@
 ---
-import { B } from "../../utils/base.js";
+import { DEMOS } from "../../data/demos.js";
 import Section from "../shared/Section.astro";
 
 const apps = [
   {
-    title: "A store catalog",
-    body: "Product categories, a searchable list, and a detail screen for every item.",
-    image: `${B}images/creator/real/hero-store-designer.jpg`,
-    imageM: `${B}images/creator/real/hero-store-designer-m.jpg`,
-    alt: "Kodular Creator Designer showing a store catalog app with product categories and a product list on the phone preview",
-    width: 2560,
-    height: 1568,
+    name: "Vinyl",
+    title: "Music player",
+    body: "Swap the album cover and preview the new artwork above the playback controls.",
+    alt: "Vinyl in dark mode with the Afterglow cover, waveform and playback controls",
+    duration: "0:10",
+    demo: DEMOS.music,
   },
   {
-    title: "An event check-in app",
-    body: "Name entry, QR scanning, and a live attendee list that saves as you go.",
-    image: `${B}images/creator/real/hero-event-designer.jpg`,
-    imageM: `${B}images/creator/real/hero-event-designer-m.jpg`,
-    alt: "Kodular Creator Designer showing the event check-in app: checked-in count, visitor name field, check-in and QR scan buttons, and attendee list beside the component tree",
-    width: 2560,
-    height: 1568,
+    name: "PocketLedger",
+    title: "Expense tracker",
+    body: "Apply a new dining total and see the amount over budget turn red.",
+    alt: "PocketLedger showing June spending, a bar chart and a breakdown by category",
+    duration: "0:10",
+    demo: DEMOS.expense,
   },
   {
-    title: "A habit tracker",
-    body: "Daily check-ins, a streak counter, and history stored on the device.",
-    image: `${B}images/creator/real/hero-habit-designer.jpg`,
-    imageM: `${B}images/creator/real/hero-habit-designer-m.jpg`,
-    alt: "Kodular Creator Designer showing the habit tracker phone preview beside the component tree and properties, with the Kodular AI conversation open showing the prompt and the blocks it wrote",
-    width: 1792,
-    height: 1505,
+    name: "Doorlist",
+    title: "Event check-in",
+    body: "Connect the Scan ticket button to the scanner using a single block.",
+    alt: "Doorlist showing 128 of 160 guests checked in, with ticket scanning and manual entry",
+    duration: "0:17",
+    demo: DEMOS.event,
   },
 ];
 ---
 
 <Section
+  id="app-ideas"
+  class="scroll-mt-12"
   tone="paper"
   eyebrow="App ideas"
   title="What you can build."
-  intro="Real projects, built screen by screen in Creator. Start from a sentence with Kodular AI or from a blank screen with blocks."
+  intro="See how a small change in Creator shapes each app."
 >
   <div class="grid gap-5 md:grid-cols-3">
-    {apps.map((app) => (
-      <article class="img-frame img-solid overflow-hidden rounded-lg">
-        <div class="aspect-[2560/1568] overflow-hidden border-b border-hairline">
-          <picture>
-            <source media="(max-width: 660px)" srcSet={app.imageM} />
-            <img
-              src={app.image}
-              alt={app.alt}
-              class="h-full w-full object-cover"
-              width={app.width}
-              height={app.height}
-              loading="lazy"
-            />
-          </picture>
+    {apps.map(({ name, title, body, alt, duration, demo }) => (
+      <article class="relative flex flex-col overflow-hidden rounded-lg border border-hairline bg-white">
+        <img
+          src={demo.preview}
+          alt={alt}
+          class="w-full border-b border-hairline"
+          width="1694"
+          height="1570"
+          loading="lazy"
+        />
+        <div class="flex flex-1 flex-col p-5 lg:p-6">
+          <p class="text-sm font-semibold text-primary-500">{name}</p>
+          <h3 class="mt-1 text-2xl font-semibold">{title}</h3>
+          <p class="mt-2 mb-5 leading-relaxed text-muted">{body}</p>
+          <button
+            type="button"
+            class="group mt-auto inline-flex w-fit cursor-pointer items-center gap-2 font-semibold text-primary-500 after:absolute after:inset-0"
+            aria-label={`Watch demo of ${name} (${duration})`}
+            aria-haspopup="dialog"
+            aria-controls={`demo-${name}`}
+            data-showcase
+          >
+            <svg viewBox="0 0 20 20" class="h-5 w-5" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="currentColor" />
+              <path d="M8 5.8v8.4l6.5-4.2z" fill="white" />
+            </svg>
+            <span class="group-hover:underline">Watch demo</span>
+            <span class="text-sm font-normal text-muted">{duration}</span>
+          </button>
         </div>
-        <div class="p-6">
-          <h3 class="text-lg font-semibold">{app.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{app.body}</p>
-          <a href="/ai" class="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary-500 transition hover:text-primary-600">
-            Build something like this <span aria-hidden="true">→</span>
-          </a>
-        </div>
+
+        <dialog
+          id={`demo-${name}`}
+          aria-labelledby={`title-${name}`}
+          class="m-auto w-[min(64rem,94vw)] max-h-[94dvh] rounded-lg bg-white text-ink shadow-xl backdrop:bg-ink/70"
+        >
+          <div class="flex items-center justify-between gap-4 px-5 py-3">
+            <h3 id={`title-${name}`} class="text-lg font-semibold">{name} · {title}</h3>
+            <form method="dialog">
+              <button type="submit" class="btn-secondary cursor-pointer px-3 py-1.5 text-sm">Close</button>
+            </form>
+          </div>
+          <video
+            class="aspect-video max-h-[65dvh] w-full bg-ink"
+            controls muted playsinline preload="none"
+            poster={demo.poster}
+            aria-label={demo.alt}
+          >
+            <source src={demo.webm} type="video/webm" />
+            <source src={demo.src} type="video/mp4" />
+          </video>
+          <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 font-semibold text-primary-500">
+            <a class="hover:underline" href={demo.designer} target="_blank" rel="noopener">View full Designer screenshot</a>
+            <a class="hover:underline" href="/ai">Build something like this →</a>
+          </div>
+        </dialog>
       </article>
     ))}
   </div>
 </Section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-showcase]")) {
+    const dialog = document.getElementById(button.getAttribute("aria-controls")!) as HTMLDialogElement;
+    const video = dialog.querySelector("video")!;
+    button.addEventListener("click", () => {
+      dialog.showModal();
+      video.play().catch(() => { /* Native controls remain available. */ });
+    });
+    dialog.addEventListener("close", () => {
+      video.pause();
+      video.currentTime = 0;
+    });
+  }
+</script>
+
+<style>
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+</style>

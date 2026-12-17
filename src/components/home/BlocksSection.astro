@@ -1,9 +1,10 @@
 ---
-import { B } from "../../utils/base.js";
+import { DEMOS } from "../../data/demos.js";
+import DemoVideo from "../media/DemoVideo.astro";
 import Stat from "../ui/Stat.astro";
 ---
 
-<section class="section-y bg-paper">
+<section id="refine" class="section-y scroll-mt-12 bg-paper">
   <div class="mx-auto max-w-7xl px-6">
     <div class="grid items-center gap-12 lg:grid-cols-2">
       <div>
@@ -23,19 +24,7 @@ import Stat from "../ui/Stat.astro";
         </div>
       </div>
 
-      <div class="img-frame img-solid overflow-hidden rounded-md">
-        <picture>
-          <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-blocks-logic-m.jpg`} />
-          <img
-            src={`${B}images/creator/real/hero-blocks-logic.jpg`}
-            alt="Kodular Creator Blocks editor, close up on the habit tracker history list initialization and the Screen1 Initialize handler reading the streak from TinyDB and refreshing the label and history list"
-            class="w-full"
-            width="2560"
-            height="1568"
-            loading="lazy"
-          />
-        </picture>
-      </div>
+      <DemoVideo {...DEMOS.connectTimer} />
     </div>
   </div>
 </section>

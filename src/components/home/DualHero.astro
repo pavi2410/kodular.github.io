@@ -1,5 +1,5 @@
 ---
-import { B } from "../../utils/base.js";
+import { DEMOS } from "../../data/demos.js";
 import Icon from "../ui/Icon.astro";
 
 const creatorUrl = "https://creator.kodular.io/";
@@ -54,52 +54,36 @@ const creatorUrl = "https://creator.kodular.io/";
         </label>
       </div>
 
-      <div class="hero-stack">
-        <div class="hero-panel hero-panel-ai img-frame img-solid overflow-hidden rounded-md">
-          <picture>
-            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-designer-m.jpg`} />
-            <img
-              src={`${B}images/creator/real/hero-habit-designer.jpg`}
-              alt="Kodular Creator Designer showing the habit tracker phone preview beside the component tree and properties, with the Kodular AI conversation open showing the prompt and the blocks it wrote"
-              class="w-full"
-              width="1792"
-              height="1505"
-              loading="eager"
-            />
-          </picture>
-        </div>
-
-        <div class="hero-panel hero-panel-blocks img-frame img-solid overflow-hidden rounded-md" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-habit-blocks-m.jpg`} />
-            <img
-              src={`${B}images/creator/real/hero-habit-blocks.jpg`}
-              alt=""
-              class="w-full"
-              width="1792"
-              height="1505"
-              loading="lazy"
-            />
-          </picture>
-        </div>
-      </div>
-
-      <div class="hero-caption-ai absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
-        <span class="h-2 w-2 rounded-full bg-primary-500"></span>
-        <span class="text-sm font-medium">One project: describe it and AI builds the screen.</span>
-      </div>
-      <div class="hero-caption-blocks absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-md border border-hairline bg-white px-4 py-3 sm:flex">
-        <span class="h-2 w-2 rounded-full bg-primary-500"></span>
-        <span class="text-sm font-medium">Same project: read and edit every block AI wrote.</span>
+      <div class="hero-stack img-frame img-solid overflow-hidden rounded-md">
+        <figure class="hero-panel hero-panel-ai">
+          <img
+            src={DEMOS.reviewApply.poster}
+            alt="FocusFlow showing a 25-minute timer beside the four changes Kodular AI proposes for a 45-minute study session"
+            class="w-full"
+            width="1920"
+            height="1440"
+            fetchpriority="high"
+          />
+          <figcaption>Review the proposed changes for a 45-minute study session.</figcaption>
+        </figure>
+        <figure class="hero-panel hero-panel-blocks">
+          <img
+            src={DEMOS.connectTimer.poster}
+            alt="The Start button changes its label to Studying and enables the timer in FocusFlow"
+            class="w-full"
+            width="1120"
+            height="630"
+            loading="lazy"
+          />
+          <figcaption>Set the button label to “Studying” and start the timer on tap.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Panels crossfade instead of swapping: both stay rendered, stacked via
-     grid-area, and opacity/visibility toggle. The container keeps the
-     panels' height; images are lazy, so a hidden panel loads on toggle. */
+  /* Stack both views to keep the hero height stable when switching. */
   .hero-stack {
     display: grid;
   }
@@ -109,61 +93,29 @@ const creatorUrl = "https://creator.kodular.io/";
   }
 
   .hero-panel {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 300ms ease,
-      visibility 0s;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    transition: opacity 300ms ease;
   }
 
-  .hero-panel-blocks {
+  .hero-panel figcaption {
+    padding: 0.75rem 0.5rem 0.25rem;
+    border-top: 1px solid var(--color-ai-tint);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  #hero-ai:checked ~ .hero-stack .hero-panel-blocks,
+  #hero-blocks:checked ~ .hero-stack .hero-panel-ai {
     opacity: 0;
     visibility: hidden;
-    transition:
-      opacity 300ms ease,
-      visibility 0s 300ms;
   }
 
-  .hero-caption-ai,
-  .hero-caption-blocks {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 300ms ease,
-      visibility 0s;
-  }
-
-  .hero-caption-blocks {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 300ms ease,
-      visibility 0s 300ms;
-  }
-
-  #hero-blocks:checked ~ .hero-stack .hero-panel-ai,
-  #hero-blocks:checked ~ .hero-caption-ai {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 300ms ease,
-      visibility 0s 300ms;
-  }
-
-  #hero-blocks:checked ~ .hero-stack .hero-panel-blocks {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 300ms ease,
-      visibility 0s;
-  }
-
-  #hero-blocks:checked ~ .hero-caption-blocks {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 300ms ease,
-      visibility 0s;
+  #hero-ai:focus-visible ~ .hero-switch label[for="hero-ai"],
+  #hero-blocks:focus-visible ~ .hero-switch label[for="hero-blocks"] {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 3px;
   }
 
   .hero-switch label {

@@ -31,7 +31,7 @@ test("journey orders Describe before Refine and keeps both demo videos", () => {
   assert.match(text, /Refine it in blocks\./);
   assert.equal(text.indexOf("Describe it. Watch it build.") < text.indexOf("Refine it in blocks."), true);
   assert.match(html, /prompt-to-screen/);
-  assert.match(html, /hero-blocks-logic/);
+  assert.match(html, /connect-timer\.webm/);
 });
 
 test("journey ends with a visual Publish step after Test live", () => {
@@ -44,15 +44,25 @@ test("journey ends with a visual Publish step after Test live", () => {
   assert.match(html, /live-debug/);
 });
 
-test("what-you-can-build gallery shows existing app screenshots", () => {
+test("both hero views show the same timer project", () => {
+  const html = htmlFor("/");
+  assert.match(html, /<img[^>]+src="\/creator\/focus-flow\/review-changes.webp"/);
+  assert.match(html, /<img[^>]+src="\/creator\/focus-flow\/connect-timer.webp"/);
+});
+
+test("app gallery pairs each Designer screenshot with an on-demand recording", () => {
   const html = htmlFor("/");
   const text = textOf(html);
   assert.match(text, /What you can build\./);
-  for (const asset of ["hero-store-designer", "hero-event-designer"]) {
-    assert.match(html, new RegExp(asset), `missing gallery image ${asset}`);
+  for (const [app, title] of [["music", "Music player"], ["expense", "Expense tracker"], ["event", "Event check-in"]]) {
+    const card = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g)?.find(c => c.includes(`${app}-mobile.webp`));
+    assert.ok(card, `missing ${app} preview`);
+    assert.ok(textOf(card).includes(title));
+    assert.match(card, /<dialog /);
+    for (const suffix of ["-designer.webp", "-poster.webp", ".mp4", ".webm"]) {
+      assert.ok(card.includes(`/creator/showcase/${app}${suffix}`), `missing ${app}${suffix}`);
+    }
   }
-  assert.match(text, /A store catalog/);
-  assert.match(text, /An event check-in app/);
 });
 
 test("deep dives follow the journey and gallery, outcome before method", () => {

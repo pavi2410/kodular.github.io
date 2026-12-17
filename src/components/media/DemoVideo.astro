@@ -13,16 +13,16 @@ const { src, webm, poster, posterM, alt, caption, aspect = "16/9" } = Astro.prop
 const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-video";
 ---
 
-<figure>
+<figure data-demo>
   <div
     class:list={[
-      "group relative overflow-hidden rounded-md border border-hairline bg-ink",
+      "relative overflow-hidden rounded-md border border-hairline bg-ink",
       aspectClass,
     ]}
-    data-demo
   >
     <video
       class="demo-video h-full w-full object-cover"
+      controls
       muted
       loop
       playsinline
@@ -43,58 +43,88 @@ const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-video";
         loading="lazy"
       />
     </picture>
-
-    <button
-      type="button"
-      data-play-demo
-      class="absolute bottom-4 left-4 rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink"
-    >
-      Play demo
-    </button>
   </div>
-  {caption && <figcaption class="mt-3 text-sm text-muted">{caption}</figcaption>}
+  <figcaption class="mt-3 flex items-start gap-3 text-sm text-muted">
+    {caption && <span class="flex-1 self-center">{caption}</span>}
+    <div class="flex gap-1 text-primary-500" data-controls hidden>
+      <button type="button" aria-label="Play demo" data-play-demo>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path class="play" d="M6 4v16l13-8z" />
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z" />
+        </svg>
+      </button>
+      <button type="button" aria-label="Full screen" data-expand-demo>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+        </svg>
+      </button>
+    </div>
+  </figcaption>
 </figure>
 
-<script is:inline>
-  (() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
-    document.querySelectorAll("[data-demo]").forEach((demo) => {
-      const video = demo.querySelector(".demo-video");
-      const button = demo.querySelector("[data-play-demo]");
-      if (!video || !button) return;
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-demo]")) {
+    const video = demo.querySelector("video")!;
+    const toggle = demo.querySelector<HTMLButtonElement>("[data-play-demo]")!;
+    const expand = demo.querySelector<HTMLButtonElement>("[data-expand-demo]")!;
+    let pausedByUser = false;
 
-      const start = () => {
-        demo.dataset.playing = "true";
-        button.hidden = true;
-        video.play().catch(() => {});
-      };
-
-      button.addEventListener("click", start);
-      if (reduced || saveData) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              demo.dataset.playing = "true";
-              button.hidden = true;
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          });
-        },
-        { threshold: 0.4 },
-      );
-
-      observer.observe(video);
+    video.controls = false;
+    demo.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+    const start = () => video.play().catch(() => {
+      toggle.setAttribute("aria-label", "Play demo");
     });
-  })();
+    video.addEventListener("play", () => {
+      demo.dataset.started = "true";
+      toggle.setAttribute("aria-label", "Pause demo");
+    });
+    video.addEventListener("pause", () => toggle.setAttribute("aria-label", "Play demo"));
+    toggle.addEventListener("click", () => {
+      pausedByUser = !video.paused;
+      if (video.paused) start();
+      else video.pause();
+    });
+
+    const ios = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    expand.hidden = !document.fullscreenEnabled && !ios.webkitEnterFullscreen;
+    expand.addEventListener("click", () => {
+      pausedByUser = false;
+      if (video.paused) start();
+      if (document.fullscreenEnabled) video.requestFullscreen().catch(() => { video.controls = true; });
+      else ios.webkitEnterFullscreen?.();
+    });
+    video.addEventListener("fullscreenchange", () => {
+      video.controls = document.fullscreenElement === video;
+    });
+
+    reduced.addEventListener("change", () => {
+      if (reduced.matches) video.pause();
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (entry.intersectionRatio >= 0.4 && !pausedByUser && !reduced.matches && !saveData) start();
+    }, { threshold: [0, 0.4] });
+    observer.observe(demo);
+  }
 </script>
 
 <style>
+  button {
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 0.5rem;
+    border: 1px solid var(--color-ai-tint);
+    background: white;
+  }
+
+  button:hover { background: var(--color-ai-tint); }
+  button svg { width: 1.125rem; height: 1.125rem; }
+  [aria-label="Play demo"] .pause,
+  [aria-label="Pause demo"] .play { display: none; }
+
   .demo-poster {
     display: none;
   }
@@ -108,11 +138,11 @@ const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-video";
     }
   }
 
-  [data-demo][data-playing="true"] .demo-video {
+  [data-demo][data-started="true"] .demo-video {
     display: block;
   }
 
-  [data-demo][data-playing="true"] .demo-poster {
+  [data-demo][data-started="true"] .demo-poster {
     display: none;
   }
 </style>

@@ -1,8 +1,20 @@
-/**
- * Demo clip metadata. Posters are real Creator captures (`-m` is the tighter mobile crop);
- * mp4/webm are filled in when the real Creator captures are produced. Paths are relative to /public.
- */
 import { B } from "../utils/base.js";
+
+function recording(path, poster = path) {
+  return {
+    src: `${B}creator/${path}.mp4`,
+    webm: `${B}creator/${path}.webm`,
+    poster: `${B}creator/${poster}.webp`,
+  };
+}
+
+function showcase(app) {
+  return {
+    ...recording(`showcase/${app}`, `showcase/${app}-poster`),
+    designer: `${B}creator/showcase/${app}-designer.webp`,
+    preview: `${B}creator/showcase/${app}-mobile.webp`,
+  };
+}
 
 export const DEMOS = {
   promptToScreen: {
@@ -20,12 +32,27 @@ export const DEMOS = {
     posterM: `${B}videos/posters/prompt-ai-m.jpg`,
   },
   reviewApply: {
-    title: "Review before apply",
-    caption: "Check the proposed changes, then apply them.",
-    src: `${B}videos/review-apply.mp4`,
-    webm: `${B}videos/review-apply.webm`,
-    poster: `${B}videos/posters/review.jpg`,
-    posterM: `${B}videos/posters/review-m.jpg`,
+    ...recording("focus-flow/review-changes"),
+    alt: "Apply four proposed changes to turn a 25-minute focus timer into a 45-minute study session.",
+    caption: "Review the new duration, label and button style before applying them.",
+  },
+  connectTimer: {
+    ...recording("focus-flow/connect-timer"),
+    alt: "Drag Timer Enabled from Timer into StartButton.Click, then add true from Logic.",
+    caption: "Choose Timer Enabled from the palette and set it to true when Start is tapped.",
+  },
+  music: {
+    ...showcase("music"),
+    alt: "Choose a new album cover in the Picture menu and see it appear in the phone preview.",
+  },
+  expense: {
+    ...showcase("expense"),
+    alt: "Apply sample spending changes and see the amount over budget appear in red.",
+  },
+  event: {
+    ...showcase("event"),
+    alt: "Switch to Blocks and drag Do Scan from the Scanner drawer into ScanTicket.Click.",
+    caption: "Connect the Scan ticket button to the scanner in the Blocks editor.",
   },
   chatToBlocks: {
     title: "Chat to blocks",

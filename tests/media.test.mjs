@@ -22,12 +22,18 @@ test("reduced motion is checked before playback", () => {
   assert.match(html, /\.play\(\)/);
 });
 
-test("poster assets referenced by the pages exist", () => {
-  const html = htmlFor("/");
-  const posters = [...html.matchAll(/poster="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(posters.length >= 1, true);
-  for (const poster of posters) {
-    const path = poster.startsWith("/") ? `public${poster}` : `public/${poster}`;
-    assert.equal(existsSync(path), true, `missing poster ${path}`);
+test("new recordings and screenshots are included in the built site", () => {
+  for (const [route, example] of [
+    ["/", "connect-timer.webm"],
+    ["/blocks", "event.webm"],
+    ["/ai", "review-changes.webm"],
+    ["/features", "designer.webp"],
+  ]) {
+    const html = htmlFor(route);
+    assert.ok(html.includes(example), `missing ${example} on ${route}`);
+    const assets = html.matchAll(/(?:poster|src|srcset|href)="(\/creator\/[^"]+|\/videos\/posters\/[^"]+)"/gi);
+    for (const [, path] of assets) {
+      assert.ok(existsSync(`dist${path}`), `missing ${path} referenced by ${route}`);
+    }
   }
 });

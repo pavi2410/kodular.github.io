@@ -1,5 +1,7 @@
 ---
 import { B } from "../utils/base.js";
+import { DEMOS } from "../data/demos.js";
+import DemoVideo from "../components/media/DemoVideo.astro";
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
@@ -67,19 +69,7 @@ const faq = [
           </div>
         </div>
 
-        <div class="img-frame img-solid overflow-hidden rounded-md">
-          <picture>
-            <source media="(max-width: 660px)" srcSet={`${B}images/creator/real/hero-blocks-page-m.jpg`} />
-            <img
-              src={`${B}images/creator/real/hero-blocks-page.jpg`}
-              alt="Kodular Creator Blocks editor showing an event check-in app: global count and names list, Screen1.Initialize updating the count label and attendees list, CheckInButton.Click incrementing the count and appending the entered name with a timestamp, plus ScanButton and barcode scan handlers"
-              class="w-full"
-              width="2560"
-              height="1568"
-              loading="eager"
-            />
-          </picture>
-        </div>
+        <DemoVideo {...DEMOS.event} />
       </div>
     </section>
 
@@ -90,10 +80,10 @@ const faq = [
       intro="The block editor is backed by a large component catalog and generated blocks for every component you place."
     >
       <div class="grid grid-cols-2 gap-8 border-y border-hairline py-8 md:grid-cols-4">
-        <Stat value="1,200+ properties" label="to set on every component" />
-        <Stat value="200+ components" label="across 20 categories" />
-        <Stat value="174 blocks" label="plus generated blocks for every component" />
-        <Stat value="1,000+ functions" label="ready to call, plus 700+ events to handle" />
+        <Stat value="1,200+" label="properties to set on every component" />
+        <Stat value="200+" label="components across 20 categories" />
+        <Stat value="174" label="blocks plus generated blocks for every component" />
+        <Stat value="1,000+" label="functions ready to call, plus 700+ events to handle" />
       </div>
 
       <div class="mt-10 grid gap-5 md:grid-cols-3">

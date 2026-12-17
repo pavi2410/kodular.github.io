@@ -4,8 +4,8 @@ import { existsSync } from "node:fs";
 import { htmlFor, textOf } from "./helpers.mjs";
 
 const SCREENSHOTS = [
-  "images/creator/real/hero-habit-designer-alt.jpg",
-  "images/creator/real/hero-habit-designer-alt-m.jpg",
+  "creator/focus-flow/designer.webp",
+  "creator/focus-flow/designer-mobile.webp",
   "videos/posters/features-build.jpg",
   "videos/posters/features-build-m.jpg",
   "images/creator/real/hero-store-designer.jpg",
@@ -39,7 +39,7 @@ test("features page tours the platform by job, screenshot-led", () => {
 test("features screenshots carry meaningful alt text and dimensions", () => {
   const html = htmlFor("/features");
   const images = (html.match(/<img[^>]*>/g) || []).filter((img) =>
-    /creator\/real|videos\/posters/.test(img),
+    /creator\/(real|focus-flow)|videos\/posters/.test(img),
   );
   assert.equal(images.length >= 5, true, "expected at least five screenshots");
   for (const img of images) {
