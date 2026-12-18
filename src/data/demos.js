@@ -74,8 +74,9 @@ export const DEMOS = {
     title: "Live debug",
     src: `${B}videos/live-debug.mp4`,
     webm: `${B}videos/live-debug.webm`,
-    poster: `${B}videos/posters/debug.jpg`,
-    posterM: `${B}videos/posters/debug-m.jpg`,
+    poster: `${B}videos/posters/live-debug.jpg`,
+    screenshot: `${B}videos/posters/debug.jpg`,
+    screenshotM: `${B}videos/posters/debug-m.jpg`,
   },
   visualRead: {
     title: "Visual read",

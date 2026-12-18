@@ -109,6 +109,7 @@ const faq = [
           src={DEMOS.promptToScreen.src}
           webm={DEMOS.promptToScreen.webm}
           poster={DEMOS.promptAi.poster}
+          aspect="4/3"
           alt="Kodular AI proposes a title and Start button. Applying the changes adds both to the phone preview."
         />
       </div>
@@ -184,9 +185,9 @@ const faq = [
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <div class="img-frame img-solid overflow-hidden rounded-md">
           <picture>
-            <source media="(max-width: 660px)" srcSet={`${DEMOS.liveDebug.posterM}`} />
+            <source media="(max-width: 660px)" srcSet={`${DEMOS.liveDebug.screenshotM}`} />
             <img
-              src={DEMOS.liveDebug.poster}
+              src={DEMOS.liveDebug.screenshot}
               alt="Kodular AI in Creator reading live app state in the habit tracker. The chat reports global streak is 0 and history is still empty: Screen1.Initialize read the TinyDB streak tag and got the default 0, no log line shows DoneButton.Click has fired yet, and StreakLabel.Text still shows that first read."
               class="w-full"
               width="1920"
