@@ -1,131 +1,135 @@
 ---
 import { DEMOS } from "../../data/demos.js";
-import Icon from "../ui/Icon.astro";
-
-const creatorUrl = "https://creator.kodular.io/";
+import { B } from "../../utils/base.js";
+import PhonePreview from "./PhonePreview.astro";
 ---
 
-<section class="relative overflow-hidden bg-paper pb-16 pt-28 lg:pb-24 lg:pt-36">
-  <div class="bg-squares pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
-  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1.05fr_1fr]">
-    <div class="animate-reveal">
-      <p class="text-sm font-semibold text-primary-500">
-        Native Android app builder
+<section class="overflow-hidden bg-white pt-16 text-night">
+  <div class="mx-auto grid max-w-7xl items-center px-6 min-[56rem]:grid-cols-2">
+    <div class="intro">
+      <h1 class="font-bold">Build your <span class="block">Android app.</span></h1>
+      <p class="mt-6 max-w-[27rem] text-lg leading-relaxed text-pretty text-muted lg:text-xl lg:leading-relaxed">
+        Describe your idea to Kodular AI or build with visual blocks. Test on your phone, then publish to Google Play.
       </p>
-      <h1 class="hero-display mt-5 font-bold text-balance">
-        Build your Android app.
-      </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        Describe it to AI, wire it with blocks, test it live, and publish to Google Play,
-        all in one editable project. AI gets you started; blocks keep you in control.
-      </p>
-
-      <div class="mt-8">
-        <a
-          href={creatorUrl}
-          data-cta="start"
-          class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 text-base"
-        >
-          <Icon name="rocket" class="h-5 w-5" />
+      <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-4 text-sm sm:gap-x-7 sm:text-base">
+        <a href="https://creator.kodular.io/" data-cta="start" class="btn-primary px-4 py-3.5 sm:px-6">
           Start building free
         </a>
-        <p class="mt-4 text-sm text-muted">
-          Prefer to start by hand?
-          <a href="/blocks" class="font-semibold text-primary-500">Open the block editor</a>
-          <span class="mx-1.5" aria-hidden="true">·</span>
-          <a href="/ai" class="font-semibold text-primary-500">See how AI builds</a>
-        </p>
+        <a href="#app-ideas" class="font-semibold underline decoration-primary-500/30 underline-offset-4 hover:decoration-current">See examples</a>
       </div>
     </div>
 
-    <div class="relative">
-      <input class="sr-only" type="radio" name="hero-path" id="hero-ai" checked />
-      <input class="sr-only" type="radio" name="hero-path" id="hero-blocks" />
-
-      <div class="hero-switch mb-4 inline-flex rounded-md border border-hairline bg-white p-1">
-        <label for="hero-ai" class="inline-flex cursor-pointer items-center gap-1.5 rounded px-4 py-1.5 text-sm font-medium text-muted">
-          <Icon name="sparkles" class="h-4 w-4" />
-          AI view
-        </label>
-        <label for="hero-blocks" class="inline-flex cursor-pointer items-center gap-1.5 rounded px-4 py-1.5 text-sm font-medium text-muted">
-          <Icon name="blocks" class="h-4 w-4" />
-          Blocks view
-        </label>
+    <div class="scene" role="group" aria-label="FocusFlow study timer in Kodular Creator">
+      <input class="sr-only" type="radio" name="hero-path" id="hero-blocks" checked />
+      <input class="sr-only" type="radio" name="hero-path" id="hero-ai" />
+      <div class="device">
+        <PhonePreview src={`${B}creator/focus-flow/designer-mobile.webp`} alt="FocusFlow with a 45-minute study timer" eager />
       </div>
-
-      <div class="hero-stack img-frame img-solid overflow-hidden rounded-md">
-        <figure class="hero-panel hero-panel-ai">
-          <img
-            src={DEMOS.reviewApply.poster}
-            alt="FocusFlow showing a 25-minute timer beside the four changes Kodular AI proposes for a 45-minute study session"
-            class="w-full"
-            width="1920"
-            height="1440"
-            fetchpriority="high"
-          />
-          <figcaption>Review the proposed changes for a 45-minute study session.</figcaption>
-        </figure>
-        <figure class="hero-panel hero-panel-blocks">
-          <img
-            src={DEMOS.connectTimer.poster}
-            alt="The Start button changes its label to Studying and enables the timer in FocusFlow"
-            class="w-full"
-            width="1120"
-            height="630"
-            loading="lazy"
-          />
-          <figcaption>Set the button label to “Studying” and start the timer on tap.</figcaption>
-        </figure>
+      <div class="hero-panel-blocks">
+        <img
+          src={DEMOS.connectTimer.poster}
+          alt="StartButton.Click sets the button text to Studying and enables the timer"
+          width="1120" height="630"
+        />
+      </div>
+      <div class="hero-panel-ai">
+        <img
+          src={DEMOS.reviewApply.poster}
+          alt="Kodular AI proposes four changes to set up the 45-minute study session"
+          width="1920" height="1440"
+        />
+      </div>
+      <div class="hero-switch absolute bottom-[3%] flex justify-center gap-6 font-semibold">
+        <label for="hero-blocks">Blocks</label>
+        <label for="hero-ai">Kodular AI</label>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Stack both views to keep the hero height stable when switching. */
-  .hero-stack {
-    display: grid;
+  h1 {
+    font-size: clamp(3rem, 6.6vw, 5.65rem);
+    line-height: 1.02;
+    letter-spacing: -.055em;
   }
-
-  .hero-stack > * {
-    grid-area: 1 / 1;
+  .intro { padding-block: 5rem; }
+  .scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
   }
-
-  .hero-panel {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    align-items: center;
-    transition: opacity 300ms ease;
+  /* Echo the plus markers on Creator’s Blocks workspace. */
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset: 1% -15% 5% -6%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M10 13h6m-3-3v6' stroke='%23d4cfdf'/%3E%3C/svg%3E");
+    mask-image: radial-gradient(ellipse, black 42%, transparent 72%);
   }
-
-  .hero-panel figcaption {
-    padding: 0.75rem 0.5rem 0.25rem;
-    border-top: 1px solid var(--color-ai-tint);
+  .device {
+    position: absolute;
+    width: 36%;
+    top: 7%;
+    right: 11%;
+  }
+  /* Follow the outline of the connected blocks in the 16:9 poster. */
+  .hero-panel-blocks {
+    position: absolute;
+    width: 92%;
+    left: -8%;
+    top: 45%;
+    filter: drop-shadow(0 8px 10px #27114921);
+  }
+  .hero-panel-blocks img {
+    clip-path: polygon(11% 33.6%, 52% 33.6%, 52% 43.2%, 90.1% 43.2%, 90.1% 52.5%,
+      86.6% 52.5%, 86.6% 62%, 52% 62%, 52% 66.8%, 11% 66.8%, 9.9% 65.5%, 9.9% 35%);
+  }
+  .hero-panel-ai {
+    position: absolute;
+    overflow: hidden;
+    width: 64%;
+    aspect-ratio: 282 / 119;
+    left: 1%;
+    top: 55%;
+    background: white;
+    border-radius: .55rem;
+    box-shadow: 0 0 0 1px #28105122, 0 8px 28px #28105124;
+  }
+  .hero-panel-ai img {
+    position: absolute;
+    width: 230.5%;
+    max-width: none;
+    left: -126.24%;
+    top: -246.2%;
+  }
+  .hero-switch { width: 100%; right: 0; }
+  .hero-switch label {
+    cursor: pointer;
+    padding: .5rem 0;
+    border-bottom: 2px solid transparent;
     color: var(--color-muted);
-    font-size: 0.9375rem;
   }
-
-  #hero-ai:checked ~ .hero-stack .hero-panel-blocks,
-  #hero-blocks:checked ~ .hero-stack .hero-panel-ai {
-    opacity: 0;
-    visibility: hidden;
-  }
-
+  #hero-ai:checked ~ .hero-panel-blocks,
+  #hero-blocks:checked ~ .hero-panel-ai { visibility: hidden; }
   #hero-ai:focus-visible ~ .hero-switch label[for="hero-ai"],
   #hero-blocks:focus-visible ~ .hero-switch label[for="hero-blocks"] {
     outline: 2px solid var(--color-primary-500);
     outline-offset: 3px;
   }
-
-  .hero-switch label {
-    transition: background-color 200ms ease, color 200ms ease;
-  }
-
   #hero-ai:checked ~ .hero-switch label[for="hero-ai"],
   #hero-blocks:checked ~ .hero-switch label[for="hero-blocks"] {
-    background: var(--color-primary-500);
-    color: #fff;
-    font-weight: 600;
+    color: var(--color-primary-500);
+    border-color: currentColor;
+  }
+  @media (max-width: 55.999rem) {
+    .intro { padding-block: 2.25rem 0; margin-inline: auto; }
+    h1 { font-size: min(13.7vw, 4.75rem); }
+    .intro p { font-size: 1.0625rem; }
+    .scene { width: min(100%, 32rem); margin: 1.25rem auto; }
+    .hero-switch { bottom: 1%; font-size: .875rem; }
+    .device { width: 34%; right: 14%; }
+    .hero-panel-blocks { width: 109%; left: -10%; top: 43%; }
+    .hero-panel-ai { width: 77%; top: 52%; }
   }
 </style>

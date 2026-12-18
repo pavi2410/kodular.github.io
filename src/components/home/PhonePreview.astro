@@ -1,0 +1,31 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  eager?: boolean;
+}
+const { src, alt, eager } = Astro.props;
+---
+
+<!-- The *-mobile captures all use the same Pixel 3 position in the Designer. -->
+<div class="phone">
+  <img src={src} alt={alt} width="1694" height="1570" loading={eager ? "eager" : "lazy"} />
+</div>
+
+<style>
+  .phone {
+    position: relative;
+    aspect-ratio: 241 / 523;
+    overflow: hidden;
+    border-radius: 11.4% / 5.4%;
+    box-shadow: 0 0 0 2px #887a92, 0 0 0 4px #140c27, 0 30px 55px -12px #11012088;
+    background: black;
+  }
+  img {
+    position: absolute;
+    max-width: none;
+    width: 269.71%;
+    left: -19.95%;
+    top: -9.75%;
+  }
+</style>

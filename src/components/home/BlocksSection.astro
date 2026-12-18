@@ -1,30 +1,17 @@
 ---
-import { DEMOS } from "../../data/demos.js";
+import JourneyStep from "./JourneyStep.astro";
 import DemoVideo from "../media/DemoVideo.astro";
-import Stat from "../ui/Stat.astro";
+import { DEMOS } from "../../data/demos.js";
 ---
 
-<section id="refine" class="section-y scroll-mt-12 bg-paper">
-  <div class="mx-auto max-w-7xl px-6">
-    <div class="grid items-center gap-12 lg:grid-cols-2">
-      <div>
-        <p class="text-sm font-semibold text-primary-500">Step 2 of 4</p>
-        <h2 class="section-display mt-5 font-bold text-balance">Refine it in blocks.</h2>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          Every block the AI wrote lands here, ready to read and change. Blocks you write
-          by hand work exactly the same way. Snap event handlers, conditions, and procedures
-          together to make the app yours.
-        </p>
-
-        <div class="mt-9 grid grid-cols-2 gap-6">
-          <Stat value="200+" label="components" />
-          <Stat value="174" label="blocks" />
-          <Stat value="1,000+" label="functions" />
-          <Stat value="700+" label="events" />
-        </div>
-      </div>
-
-      <DemoVideo {...DEMOS.connectTimer} />
-    </div>
-  </div>
-</section>
+<JourneyStep id="refine" step={2} title="Connect the blocks" href="/blocks" link="Explore the block editor">
+  <p>
+    What should happen when someone taps Start? Open the Timer drawer and drag
+    Timer Enabled into the click handler. Then choose true from Logic.
+  </p>
+  <p>
+    You can edit the blocks AI adds the same way. The editor includes 200+ components,
+    174 blocks, 1,000+ functions and 700+ events.
+  </p>
+  <DemoVideo slot="media" {...DEMOS.connectTimer} />
+</JourneyStep>

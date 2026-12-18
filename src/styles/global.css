@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* @fontsource-variable/dm-sans 5.3.1, SIL OFL 1.1 */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -13,14 +22,16 @@ html {
   /* Creator AI chat bubble tint (Theme_Light.css --ai-chat user bubble) */
   --color-ai-tint: #ede7f6;
 
+  --color-night: #1d1036;
+
   /* Editorial neutrals */
   --color-paper: #f6f7f9;
   --color-ink: #141118;
   --color-muted: #5f5a6b;
 
   /* Font family */
-  --font-display: "Jost", sans-serif;
-  --font-sans: "Jost", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: var(--font-sans);
 }
 
 /* Custom variants */
@@ -99,23 +110,19 @@ html {
   }
 
   .section-y {
-    padding-block: clamp(3rem, 6vw, 5rem);
-  }
-
-  .section-y-flat-top {
-    padding-top: 0;
+    padding-block: clamp(3.5rem, 7vw, 6rem);
   }
 
   .hero-display {
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.625rem, 5.6vw, 4.875rem);
+    line-height: 1.06;
+    letter-spacing: -0.042em;
   }
 
   .section-display {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 3.6vw, 3.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
   }
 
   .animate-reveal {

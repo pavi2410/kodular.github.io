@@ -1,5 +1,6 @@
 ---
 import { B } from '../utils/base.js';
+import PublishPreview from "../components/media/PublishPreview.astro";
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/shared/Section.astro';
 import PathBadge from '../components/shared/PathBadge.astro';
@@ -251,16 +252,7 @@ const networks = [
           </div>
         </div>
 
-        <div class="img-frame img-solid overflow-hidden rounded-md">
-          <img
-            src={`${B}videos/posters/blocks-ship.jpg`}
-            alt="Kodular Creator export dialog offering an Android app download by QR code and recommending an Android App Bundle for Google Play"
-            class="w-full"
-            width="1280"
-            height="784"
-            loading="lazy"
-          />
-        </div>
+        <PublishPreview />
       </div>
     </Section>
 

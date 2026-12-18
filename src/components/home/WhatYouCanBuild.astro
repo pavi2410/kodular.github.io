@@ -1,5 +1,6 @@
 ---
 import { DEMOS } from "../../data/demos.js";
+import PhonePreview from "./PhonePreview.astro";
 import Section from "../shared/Section.astro";
 
 const apps = [
@@ -32,26 +33,20 @@ const apps = [
 
 <Section
   id="app-ideas"
-  class="scroll-mt-12"
+  class="scroll-mt-16 [&_header]:mx-auto [&_header]:text-center"
   tone="paper"
-  eyebrow="App ideas"
-  title="What you can build."
-  intro="See how a small change in Creator shapes each app."
+  title="Apps built in Kodular"
 >
-  <div class="grid gap-5 md:grid-cols-3">
+  <div class="grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-8">
     {apps.map(({ name, title, body, alt, duration, demo }) => (
-      <article class="relative flex flex-col overflow-hidden rounded-lg border border-hairline bg-white">
-        <img
-          src={demo.preview}
-          alt={alt}
-          class="w-full border-b border-hairline"
-          width="1694"
-          height="1570"
-          loading="lazy"
-        />
-        <div class="flex flex-1 flex-col p-5 lg:p-6">
-          <p class="text-sm font-semibold text-primary-500">{name}</p>
-          <h3 class="mt-1 text-2xl font-semibold">{title}</h3>
+      <article class="relative flex flex-col">
+        <div class="poster" data-app={name}>
+          <div class="preview">
+            <PhonePreview src={demo.preview} alt={alt} />
+          </div>
+        </div>
+        <div class="flex flex-1 flex-col pt-5">
+          <h3 class="text-2xl font-semibold tracking-tight">{title}</h3>
           <p class="mt-2 mb-5 leading-relaxed text-muted">{body}</p>
           <button
             type="button"
@@ -92,7 +87,7 @@ const apps = [
           </video>
           <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 font-semibold text-primary-500">
             <a class="hover:underline" href={demo.designer} target="_blank" rel="noopener">View full Designer screenshot</a>
-            <a class="hover:underline" href="/ai">Build something like this →</a>
+            <a class="hover:underline" href="/ai">Explore Kodular AI</a>
           </div>
         </dialog>
       </article>
@@ -116,6 +111,56 @@ const apps = [
 </script>
 
 <style>
+  .poster {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1.12;
+    overflow: hidden;
+    border-radius: .75rem;
+  }
+  .preview {
+    position: relative;
+    width: 43%;
+    transform: rotate(var(--angle, 0deg));
+    transition: transform 350ms ease;
+  }
+  article:has([data-showcase]:is(:hover,:focus-visible)) .preview {
+    transform: scale(1.05);
+  }
+  .poster::before {
+    content: "";
+    position: absolute;
+  }
+  [data-app="Vinyl"] {
+    --angle: -6deg;
+    background: #ff986c;
+  }
+  [data-app="Vinyl"]::before {
+    width: 103%;
+    left: 13%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(#361c37 0 3px, #512f4d 3px 4px);
+  }
+  [data-app="PocketLedger"] { background: #c6efce; }
+  [data-app="PocketLedger"]::before {
+    inset: 10% -4% -5%;
+    background: #65bd94;
+    clip-path: polygon(0 100%,0 76%,13% 76%,13% 58%,28% 58%,28% 68%,42% 68%,42% 46%,60% 46%,60% 25%,75% 25%,75% 36%,89% 36%,89% 8%,100% 8%,100% 100%);
+  }
+  [data-app="Doorlist"] {
+    --angle: 6deg;
+    background: #a68bee;
+  }
+  [data-app="Doorlist"]::before {
+    width: 140%;
+    height: 45%;
+    transform: rotate(-25deg);
+    background: #5e36cc;
+    border-block: 3px dashed #e7ddff;
+    box-shadow: 0 0 0 12px #5e36cc;
+  }
   :global(html:has(dialog[open])) {
     overflow: hidden;
   }

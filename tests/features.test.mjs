@@ -12,7 +12,7 @@ const SCREENSHOTS = [
   "images/creator/real/hero-store-designer-m.jpg",
   "videos/posters/debug-test.jpg",
   "videos/posters/debug-test-m.jpg",
-  "videos/posters/blocks-ship.jpg",
+  "images/creator/creator_apk_build_light.png",
 ];
 
 test("features page tours the platform by job, screenshot-led", () => {
@@ -39,7 +39,7 @@ test("features page tours the platform by job, screenshot-led", () => {
 test("features screenshots carry meaningful alt text and dimensions", () => {
   const html = htmlFor("/features");
   const images = (html.match(/<img[^>]*>/g) || []).filter((img) =>
-    /creator\/(real|focus-flow)|videos\/posters/.test(img),
+    /creator\/(real|focus-flow|creator_apk_build_light)|videos\/posters/.test(img),
   );
   assert.equal(images.length >= 5, true, "expected at least five screenshots");
   for (const img of images) {

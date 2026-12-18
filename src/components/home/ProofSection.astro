@@ -1,27 +1,17 @@
 ---
 import testimonials from "../../data/testimonials.yml";
 
-const picks = testimonials.slice(0, 3);
+const quote = testimonials.find((item: { username: string }) => item.username === "Kanishka_Developer");
 ---
 
-<section class="section-y bg-white">
-  <div class="mx-auto max-w-7xl px-6">
-    <p class="text-sm font-semibold text-primary-500">Proof</p>
-    <h2 class="section-display mt-5 max-w-3xl font-bold text-balance">
-      Millions of people have built with Kodular.
-    </h2>
-
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
-      {picks.map((item) => (
-        <figure class="rounded-lg border border-hairline bg-paper p-7">
-          <blockquote class="leading-relaxed text-ink">"{item.text}"</blockquote>
-          <figcaption class="mt-5 text-sm text-muted">
-            <span class="font-semibold text-ink">{item.name}</span>
-            <span class="mx-1">·</span>
-            <span>{item.username}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  </div>
-</section>
+{quote && (
+  <figure class="section-y mx-auto max-w-4xl px-6 text-center">
+    <blockquote class="text-night text-2xl leading-snug font-medium tracking-tight text-balance md:text-4xl md:leading-snug">
+      “{quote.text}”
+    </blockquote>
+    <figcaption class="mt-6 font-semibold text-primary-500">
+      {quote.name}
+      <span class="ml-2 text-sm font-normal text-muted">@{quote.username}</span>
+    </figcaption>
+  </figure>
+)}

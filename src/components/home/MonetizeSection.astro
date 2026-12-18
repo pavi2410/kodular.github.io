@@ -1,41 +1,27 @@
 ---
-const creatorUrl = "https://creator.kodular.io/";
-
-const points = [
-  "44 advertising components across ten ad networks",
-  "Revenue events, adaptive banners, and server-side verification",
-  "Consent and privacy controls built into the ad components",
+const networks = [
+  "Google AdMob", "Google Ad Manager", "AppLovin", "Meta Audience Network", "Unity Ads",
+  "Tapjoy", "Start.io", "Pangle", "Yandex Mobile Ads", "Torox",
 ];
 ---
 
-<section class="section-y bg-ink text-paper">
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1fr_0.9fr]">
+<section class="bg-night py-14 text-white lg:py-20">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 md:grid-cols-[1.2fr_1fr] lg:gap-24">
     <div>
-      <p class="text-sm font-semibold text-paper/70">Monetize</p>
-      <h2 class="section-display mt-5 font-bold text-balance">Monetize, included with Max.</h2>
-      <p class="mt-5 max-w-xl text-lg leading-relaxed text-paper/70">
-        Add ads and in-app purchases without a separate activation fee. Monetize is part of Max.
+      <h2 class="section-display font-bold text-balance">Earn from your app</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+        Max includes Kodular Monetize with no separate activation fee. Add in-app purchases
+        or choose from 44 advertising components across ten ad networks.
       </p>
-      <ul class="mt-7 space-y-4">
-        {points.map((point) => (
-          <li class="flex gap-3">
-            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-500/60"></span>
-            <span class="leading-relaxed text-paper/85">{point}</span>
-          </li>
-        ))}
-      </ul>
-      <a href="/pricing" class="mt-8 inline-flex items-center gap-2 font-semibold text-white transition hover:text-white">
-        See plans
-        <span aria-hidden="true">→</span>
+      <a href="/features#earn" class="mt-6 inline-block font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white">
+        Explore monetization options
       </a>
     </div>
-
-    <div class="grid grid-cols-2 gap-3">
-      {["Google AdMob", "Google Ad Manager", "AppLovin", "Meta Audience Network", "Unity Ads", "Tapjoy", "Start.io", "Pangle", "Yandex Mobile Ads", "Torox"].map((network) => (
-        <div class="rounded-md border border-white/10 bg-white/5 px-4 py-3 text-sm text-paper/80">
-          {network}
-        </div>
-      ))}
+    <div>
+      <h3 class="border-b border-white/25 pb-3 font-semibold">Supported ad networks</h3>
+      <ul class="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 text-sm text-white/80 lg:text-base">
+        {networks.map(name => <li>{name}</li>)}
+      </ul>
     </div>
   </div>
 </section>

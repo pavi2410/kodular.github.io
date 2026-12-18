@@ -37,3 +37,17 @@ test("new recordings and screenshots are included in the built site", () => {
     }
   }
 });
+
+test("inline videos have a single in-frame playback toggle with no caption or external toolbar", () => {
+  for (const route of ["/", "/ai", "/blocks"]) {
+    const html = htmlFor(route);
+    const demos = html.match(/<div data-demo\b[^>]*>[\s\S]*?<\/div>/g) ?? [];
+    assert.ok(demos.length > 0, `missing demos on ${route}`);
+    for (const demo of demos) {
+      assert.match(demo, /<video[^>]+aria-label="[^"]+"/);
+      assert.equal((demo.match(/<button\b/g) ?? []).length, 1);
+      assert.match(demo, /data-play-demo/);
+      assert.doesNotMatch(demo, /<figcaption|data-expand-demo|fullscreen/i);
+    }
+  }
+});

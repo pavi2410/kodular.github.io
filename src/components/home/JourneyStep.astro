@@ -1,0 +1,54 @@
+---
+export interface Props {
+  step: 1 | 2 | 3 | 4;
+  title: string;
+  id?: string;
+  href: string;
+  link: string;
+}
+
+const { step, title, id, href, link } = Astro.props;
+const mediaFirst = step % 2 === 0;
+const colors = {
+  1: ["#593eaf", "#e4dafc"],
+  2: ["#9e4214", "#ffdcc2"],
+  3: ["#176255", "#c8ebdf"],
+  4: ["#521d70", "#f4d5e9"],
+};
+const [ink, tint] = colors[step];
+---
+
+<section id={id} class="mx-auto max-w-7xl scroll-mt-16 px-6" style={`--ink:${ink}; --tint:${tint}`}>
+  <div class:list={[
+    "grid items-center gap-8 py-10 lg:gap-16 lg:py-14 xl:gap-24",
+    mediaFirst ? "min-[56rem]:grid-cols-[1.3fr_1fr]" : "min-[56rem]:grid-cols-[1fr_1.3fr]",
+  ]}>
+    <div class="max-w-xl">
+      <div class="relative mb-5 grid h-11 w-16 place-items-center font-bold text-white tabular-nums">
+        <svg class="absolute inset-0" viewBox="0 0 64 44" aria-hidden="true">
+          <path fill="var(--ink)" d="M5 0h7l5 4h10l5-4h27q5 0 5 5v30q0 5-5 5H32l-5 4H17l-5-4H5q-5 0-5-5V5q0-5 5-5Z"/>
+        </svg>
+        <span class="relative pb-1"><span class="sr-only">Step </span>0{step}</span>
+      </div>
+      <h2 class="section-display font-bold text-balance text-night">{title}</h2>
+      <div class="mt-5 space-y-4 text-lg leading-relaxed text-muted">
+        <slot />
+      </div>
+      <a href={href} class="mt-6 inline-block font-bold text-(--ink) underline decoration-current/35 underline-offset-4 hover:decoration-current">{link}</a>
+    </div>
+    <div class:list={["min-w-0", step !== 4 && "stage", mediaFirst && "min-[56rem]:order-first"]}>
+      <slot name="media" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    background-color: var(--tint);
+    padding: 5%;
+    border-radius: .75rem;
+  }
+  .stage :global([data-demo]) {
+    box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--ink) 26%, transparent);
+  }
+</style>

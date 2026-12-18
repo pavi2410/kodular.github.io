@@ -1,31 +1,11 @@
----
-import Icon from "../ui/Icon.astro";
-
-const creatorUrl = "https://creator.kodular.io/";
----
-
-<section class="relative overflow-hidden bg-primary-600 py-24 text-white">
-
-  <div class="relative mx-auto max-w-4xl px-6 text-center">
-    <h2 class="hero-display font-bold text-balance">Your idea can be live today.</h2>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-white/80">
-      Open Creator, describe a screen, or drag the first block. Both paths are ready.
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a
-        href={creatorUrl}
-        class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-7 py-3 text-base font-semibold text-primary-600 transition hover:bg-ai-tint"
-      >
-        <Icon name="rocket" class="h-5 w-5" />
-        Start free
-      </a>
-      <a
-        href="/pricing"
-        class="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-7 py-3 text-base font-semibold text-white transition hover:bg-white/10"
-      >
-        <Icon name="tag" class="h-5 w-5" />
-        See pricing
-      </a>
-    </div>
+<section class="bg-primary-500 text-white">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-7 px-6 py-14 lg:py-20">
+    <h2 class="section-display font-bold text-balance">Create your first project</h2>
+    <a
+      href="https://creator.kodular.io/"
+      class="rounded-md bg-white px-6 py-3 font-semibold text-primary-600 transition hover:bg-ai-tint"
+    >
+      Open Kodular Creator
+    </a>
   </div>
 </section>

@@ -16,19 +16,19 @@ import Faq from '../components/shared/Faq.astro';
 const faq = [
   {
     q: "Do I need to know how to code?",
-    a: "No. Build your app with the block editor or describe a screen to Kodular AI. Both paths work in the same project, so you can move between them whenever you want.",
+    a: "No. You can drag components onto the screen, connect blocks or ask Kodular AI to get you started.",
   },
   {
     q: "Can I edit what the AI builds?",
-    a: "Yes. AI changes land in the real project. Open the Blocks view, inspect every block, and edit it like any other block you wrote yourself.",
+    a: "Yes. Select a component in the Designer to change its properties, or open Blocks to edit its behavior.",
   },
   {
     q: "What happens to my blocks?",
-    a: "Nothing is replaced or exported. Your blocks stay in the same project, whether the AI wrote them or you did.",
+    a: "Blocks you add by hand and blocks you create with AI stay together in the same project.",
   },
   {
     q: "Do I need AI credits?",
-    a: "AI actions use credits: Advise starts at 1 credit per message, Edit and Plan at 2, plus 1 to 2 per AI step. Free includes 100 credits a month (about 35 messages), Pro 500 (about 160), and Max 2,000 to 10,000 (about 640 to 3,200). The monthly allowance resets; purchased top-ups never expire.",
+    a: "Advise starts at 1 credit per message. Edit and Plan start at 2, plus 1 to 2 per AI step. Free includes 100 credits a month (about 35 messages), Pro 500 (about 160), and Max 2,000 to 10,000 (about 640 to 3,200). The allowance resets each month. Purchased top-ups never expire.",
   },
   {
     q: "Is AI included in the free plan?",
@@ -49,10 +49,12 @@ const faq = [
   <main>
     <DualHero />
     <ProofStrip />
-    <AiSection />
-    <BlocksSection />
-    <DebugSection />
-    <ShipSection />
+    <div class="bg-white py-6 lg:py-12">
+      <AiSection />
+      <BlocksSection />
+      <DebugSection />
+      <ShipSection />
+    </div>
     <WhatYouCanBuild />
     <MonetizeSection />
     <ProofSection />
