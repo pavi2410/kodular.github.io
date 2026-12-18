@@ -1,6 +1,10 @@
 ---
 import Icon from "../ui/Icon.astro";
 
+interface Props {
+  showAndroidCredit?: boolean;
+}
+
 const product = [
   { href: "/ai", label: "Kodular AI" },
   { href: "/blocks", label: "Blocks" },
@@ -112,5 +116,15 @@ const groups = [
         ))}
       </ul>
     </div>
+    <p class="mt-5 text-xs leading-relaxed text-paper/60">
+      Android and the Android logo are trademarks of Google LLC.
+      {Astro.props.showAndroidCredit && (
+        <span class="block">
+          The <a href="https://developer.android.com/distribute/marketing-tools/brand-guidelines#android" class="underline">Android robot</a>
+          is reproduced from work created and shared by Google and used according to terms described in the
+          <a href="https://creativecommons.org/licenses/by/3.0/" class="underline">Creative Commons 3.0 Attribution License</a>.
+        </span>
+      )}
+    </p>
   </div>
 </footer>

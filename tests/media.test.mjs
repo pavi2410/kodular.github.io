@@ -51,3 +51,11 @@ test("inline videos have a single in-frame playback toggle with no caption or ex
     }
   }
 });
+
+test("the footer credits the Android name and logo and links the robot license where used", () => {
+  for (const route of ["/", "/ai", "/pricing", "/features", "/blocks"]) {
+    const footer = htmlFor(route).match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer?.includes("Android and the Android logo are trademarks of Google LLC."), route);
+    if (route === "/") assert.ok(footer.includes("https://creativecommons.org/licenses/by/3.0/"));
+  }
+});
